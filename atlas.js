@@ -6,7 +6,7 @@
   const U = window.asifUnits || {}, deepAt = m => U.us ? U.deep(m) : m + " m";      // the units of the site
   const KIND = { warm: ["#d8371f", "Warm water"], deep: ["#d8371f", "Warm water in the deep"], cold: ["#1652a8", "Cold water"], ice: ["#6a2fa0", "With the drift of the ice"] };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  fetch("data/atlas.json?v=7").then(r => { if (!r.ok) throw new Error("atlas"); return r.json(); }).then(d => {
+  fetch("data/atlas.json?v=8").then(r => { if (!r.ok) throw new Error("atlas"); return r.json(); }).then(d => {
     const on = { water: 1, currents: 1, sea: 1, strait: 1, island: 1, land: 1, river: 1, mountain: 1, glacier: 1, floor: 0, place: 1 };
     d.names.sort((a, b) => a[1] - b[1]);
     box.innerHTML = `<div class="tabs at-layers">${Object.entries(GROUPS).map(([k, n]) => `<button class="tab" data-layer="${k}" aria-selected="${!!on[k]}">${n}</button>`).join("")}</div>

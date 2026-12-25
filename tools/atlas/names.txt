@@ -165,3 +165,51 @@ place|4|Cape Chelyuskin|77.72|104.25|The northernmost point of the mainland of A
 place|4|Verkhoyansk|67.55|133.38|From −67.8 °C to +38 °C: the largest difference in temperature on earth.
 place|4|Anadyr|64.73|177.5|
 place|4|Kirkenes|69.73|30.05|
+# The northern islands and straits of Canada, after a map that a forum member drew; places and spelling from the Canadian Geographical Names Database (25 Dec 2026)
+island|5|Eglinton Island|75.80|-118.5|Between Prince Patrick Island and Melville Island, with Crozier Channel on one side and Kellett Strait on the other.
+island|5|Brock Island|77.87|-114.32|A small, low island on the edge of the Arctic Ocean. Vilhjalmur Stefansson's expedition was the first to put it on the map, in 1915.
+island|5|Emerald Isle|76.80|-114.17|A small island in the middle of the water between Melville Island and Mackenzie King Island.
+island|4|Mackenzie King Island|77.75|-112.0|Found in 1915 by Vilhjalmur Stefansson's expedition. It carries the name of the man who was prime minister of Canada for longer than anyone else.
+island|4|Borden Island|78.50|-111.27|One of the last pieces of Canada to be put on the map, in 1915. For more than thirty years people thought that it was one island together with Mackenzie King Island. The water between them is Wilkins Strait.
+island|4|Meighen Island|79.92|-99.5|Lies right on the edge of the Arctic Ocean, with an ice cap on its back. Vilhjalmur Stefansson's expedition put it on the map in 1916.
+island|4|Amund Ringnes Island|78.33|-96.42|The other brewer. Otto Sverdrup named it after the brother of Ellef Ringnes; the Oslo brewery paid for his expedition of 1898 to 1902.
+island|5|Lougheed Island|77.4|-105.2|A long, narrow island on its own in the middle of the archipelago. Found in 1916 by Vilhjalmur Stefansson's expedition.
+island|5|King Christian Island|77.80|-101.67|In 1970 a gas well blew out here and caught fire. It burned for about three months, in the dark of the polar winter.
+island|5|Cornwall Island|77.62|-94.63|South of Amund Ringnes Island, with Belcher Channel below it. Not to be confused with Cornwallis Island, further south.
+island|5|Graham Island|77.4|-90.5|Lies alone in Norwegian Bay, close to Ellesmere Island.
+island|5|Little Cornwallis Island|75.50|-96.5|Here was Polaris, for years the most northern metal mine in the world: lead and zinc, until 2002. The ore could only leave by ship, in the few weeks of summer when the ice let them through.
+island|5|Byam Martin Island|75.25|-104.25|Parry found it in 1819, on his way to the west, and named it after Thomas Byam Martin of the navy in London.
+island|5|Stefansson Island|73.4|-105.8|Lies against the north-east of Victoria Island. Named after the explorer Vilhjalmur Stefansson, whose expedition found the last large islands of Canada.
+strait|5|Crozier Channel|75.95|-119.4|Between Prince Patrick Island and Eglinton Island.
+strait|5|Kellett Strait|75.75|-117.5|Between Eglinton Island and Melville Island. Named after Henry Kellett, one of the captains who searched for Franklin.
+strait|5|Fitzwilliam Strait|76.42|-116.17|Between Prince Patrick Island and Melville Island.
+strait|5|Ballantyne Strait|77.58|-115.1|Between Prince Patrick Island and the islands north of it: a gate where ice of the Arctic Ocean can come into the archipelago.
+strait|5|Wilkins Strait|78.17|-112.0|Between Borden Island and Mackenzie King Island.
+sea|4|Prince Gustaf Adolf Sea|78.51|-106.76|The widest gate between the Arctic Ocean and the inner islands. Old ice pushes in here from the north. You also see it written as Prince Gustav Adolf Sea.
+strait|5|Peary Channel|79.67|-101.5|Between Ellef Ringnes Island and Meighen Island, open to the Arctic Ocean.
+strait|5|Sverdrup Channel|80.0|-97.75|Between Meighen Island and Axel Heiberg Island. Named after Otto Sverdrup, who mapped this part of the Arctic from 1898 to 1902.
+strait|5|Massey Sound|78.5|-94.0|Between Amund Ringnes Island and Axel Heiberg Island.
+sea|4|Norwegian Bay|77.6|-90.8|The large bay between Axel Heiberg, Ellesmere, Devon and Cornwall Island. The name comes from Otto Sverdrup's Norwegians, who spent four winters in this part of the Arctic.
+strait|5|Hassel Sound|78.30|-98.77|Between the two brewers, Ellef and Amund Ringnes Island. Named after Sverre Hassel of Sverdrup's expedition. In 1911 he stood at the South Pole with Amundsen.
+strait|6|Danish Strait|78.03|-101.75|A narrow strait between Ellef Ringnes Island and King Christian Island. The better known Denmark Strait lies between Greenland and Iceland.
+strait|5|Maclean Strait|77.50|-103.5|Between Lougheed Island and King Christian Island.
+strait|5|Hazen Strait|77.10|-110.0|South of Mackenzie King Island, on the way from the Arctic Ocean to Byam Martin Channel.
+sea|5|Hecla and Griper Bay|76.03|-111.5|The deep bay in the north of Melville Island. Hecla and Griper were the two ships of Parry, which spent the winter of 1819 to 1820 on the south side of the island.
+strait|4|Byam Martin Channel|76.25|-105.75|One of the roads that old ice takes from the north into the Northwest Passage.
+strait|6|Desbarats Strait|76.87|-104.17|South-east of Lougheed Island.
+strait|5|Belcher Channel|77.25|-95.0|South of Cornwall Island. Named after Edward Belcher, who left four ships behind in the ice in 1854 while he looked for Franklin. One of them, the Resolute, drifted away by itself.
+strait|6|Glacier Strait|76.20|-79.5|Between Ellesmere Island and Coburg Island, at the mouth of Jones Sound.
+strait|6|Lady Ann Strait|75.67|-79.83|Between Coburg Island and Devon Island, at the mouth of Jones Sound.
+strait|4|Barrow Strait|74.40|-94.17|A part of Parry Channel, the wide waterway straight through the archipelago: from the east Lancaster Sound, Barrow Strait, Viscount Melville Sound and M'Clure Strait.
+strait|5|Wellington Channel|75.47|-93.2|Franklin sailed up this channel in 1845, before his first winter in the ice, at Beechey Island near its southern end.
+strait|5|Penny Strait|76.50|-97.0|Between Bathurst Island and Devon Island. The tides run hard here, so parts of it stay open in winter.
+strait|6|Austin Channel|75.43|-103.27|Between Byam Martin Island and Bathurst Island.
+strait|6|Byam Channel|75.25|-105.25|Between Melville Island and Byam Martin Island.
+strait|4|M'Clintock Channel|72.5|-103.0|Between Victoria Island and Prince of Wales Island. Heavy old ice collects here, and it makes the Northwest Passage difficult.
+strait|5|Peel Sound|73.0|-96.33|Between Prince of Wales Island and Somerset Island. Most likely the way that Franklin's ships took to the south in 1846. They never came back.
+strait|5|Prince Regent Inlet|72.9|-90.5|Between Somerset Island and Baffin Island. Parry lost his ship Fury here in 1825. The food he left on the beach saved John Ross and his men years later.
+sea|5|Admiralty Inlet|72.9|-86.0|A long fjord into the north of Baffin Island, famous for its narwhals. Arctic Bay lies on it.
+strait|6|McDougall Sound|75.17|-97.0|Between Bathurst Island and Cornwallis Island.
+strait|4|Nansen Sound|81.0|-90.58|Between Axel Heiberg Island and Ellesmere Island, open to the Arctic Ocean. Its mouth was for a long time closed by a plug of ice many years old.
+sea|5|Greely Fiord|80.50|-81.67|Cuts deep into Ellesmere Island. Named after Adolphus Greely, whose expedition of 1881 to 1884 ended in a disaster: only six men came home.
+strait|4|Eureka Sound|79.0|-85.0|The long, winding strait between Axel Heiberg Island and Ellesmere Island. The weather station Eureka lies near its northern end.

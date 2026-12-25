@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "Map of the Arctic: the islands and straits of northern Canada",
+    "note": "47 new names in the Canadian Archipelago, each with a few words about it.",
+    "more": "From Borden Island to Eureka Sound, after a map that was once drawn on the forum. Nearly all were checked against the official Canadian database of place names. Zoom in on the islands to see them all, or type a name in the search box.",
+    "page": "map.html"
+   },
+   {
     "what": "HYCOM looks like the weather map now",
     "note": "The name of the map and the day stand on the map itself, and the value under your mouse is in the bar at the bottom, next to the scale.",
     "more": "The speed is one button in the bar: click it for the next speed. The buttons to save a picture or a GIF moved below the map.",
