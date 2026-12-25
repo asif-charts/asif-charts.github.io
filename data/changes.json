@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "HYCOM looks like the weather map now",
+    "note": "The name of the map and the day stand on the map itself, and the value under your mouse is in the bar at the bottom, next to the scale.",
+    "more": "The speed is one button in the bar: click it for the next speed. The buttons to save a picture or a GIF moved below the map.",
+    "page": "hycom.html#maps"
+   },
+   {
     "what": "The menu can slide away in full screen",
     "note": "Switch it on in the menu of the weather map or HYCOM. Move your mouse to that side, and the menu comes back.",
     "more": "It stands at the top of the menu in full screen: \"The menu slides away by itself\". You only have to choose it once, for both maps. On a phone or a tablet a tap on the small strip at the side brings the menu back.",
