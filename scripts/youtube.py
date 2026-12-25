@@ -5,7 +5,7 @@ YT_PRIVACY: private (the standard), unlisted or public. YouTube locks everything
 so first the audit form (support.google.com/youtube/contact/yt_api_form), then public."""
 import datetime as dt, json, os, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
-KEYS = [os.environ.get(k, "") for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")]; PRIVACY = os.environ.get("YT_PRIVACY") or "private"; SITE = "https://freegrasss.github.io/asif-charts-demo/weather.html"
+KEYS = [os.environ.get(k, "") for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")]; PRIVACY = os.environ.get("YT_PRIVACY") or "private"; SITE = "https://asif-charts.github.io/weather.html"
 TEXT = {"1": ("Arctic storms of the last two weeks", "Temperature and wind over the Arctic, with every low and high. The number pops up when a storm is at its deepest."), "2": ("The jet stream around the globe", "The wind at ten kilometres, the river of air that steers the storms, in the coming days."),
         "3": ("Atmospheric rivers", "Where the wind carries the most water vapour, in the coming days."), "4": ("The polar vortex this month", "The wind at thirty kilometres. In winter this ring keeps the cold locked in.")}
 def main():

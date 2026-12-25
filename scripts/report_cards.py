@@ -21,7 +21,7 @@ from matplotlib.patches import FancyBboxPatch, Rectangle
 
 INK, BG, RED, BLUE, MUTED = "#13293d", "#eaf3f8", "#e10600", "#2b6cb0", "#5b7083"
 W, H, DPI = 1778, 1181, 150  # same pixel size as the season charts
-SITE = "https://freegrasss.github.io/asif-charts-demo/"
+SITE = "https://asif-charts.github.io/"
 REPORTS = {  # text report name -> chart file name, CSV file, tab on the page
     "NSIDC_Extent": ("NSIDC Extent", "NSIDC_Extent", "nsidc-extent"), "NSIDC_Area": ("NSIDC Area", "NSIDC_Area", "nsidc-area"),
     "OSI SAF_Extent": ("OSI SAF Extent", "OSI_SAF_Extent", "osisaf-extent"), "OSI SAF_Area": ("OSI SAF Area", "OSI_SAF_Area", "osisaf-area"),

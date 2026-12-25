@@ -1,6 +1,6 @@
 # Contributing to ASIF Charts
 
-Thanks for helping! The plain-language version is on the site: https://freegrasss.github.io/asif-charts-demo/contribute.html
+Thanks for helping! The plain-language version is on the site: https://asif-charts.github.io/contribute.html
 
 **Ask, share or discuss:** in the ASIG thread on the Arctic Sea Ice Forum: https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html
 

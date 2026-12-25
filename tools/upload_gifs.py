@@ -77,7 +77,7 @@ def main():
     index_json = json.dumps({"updated": dt.datetime.now().isoformat(timespec="minutes"), "items": index}, indent=1)
     tree.append({"path": "index.json", "mode": "100644", "type": "blob", "sha": blob(index_json.encode())})
     readme = ("# ASIF animations\n\nFull-quality Arctic weather animations by Freegrass, shown on "
-              "[ASIF Charts](https://freegrasss.github.io/asif-charts-demo/).\nReplaced every day; "
+              "[ASIF Charts](https://asif-charts.github.io/).\nReplaced every day; "
               "the archive is on YouTube. This repository keeps no history on purpose.\n")
     tree.append({"path": "README.md", "mode": "100644", "type": "blob", "sha": blob(readme.encode())})
 

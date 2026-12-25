@@ -18,7 +18,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 
-UA = {"User-Agent": "ASIF-Charts (Arctic Sea Ice Forum members; mailto via GitHub FreeGrasss/asif-charts-demo)"}
+UA = {"User-Agent": "ASIF-Charts (Arctic Sea Ice Forum members; mailto via GitHub asif-charts/asif-charts.github.io)"}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FEEDS = {
     "research": [

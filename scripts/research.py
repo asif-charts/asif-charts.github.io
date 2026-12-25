@@ -17,7 +17,7 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "research.json"
 API = "https://api.crossref.org/works?"
-AGENT = "ASIF-Charts/1.0 (https://freegrasss.github.io/asif-charts-demo/)"
+AGENT = "ASIF-Charts/1.0 (https://asif-charts.github.io/)"
 LOOK, KEEP = 45, 120
 ASK = ["arctic sea ice", "antarctic sea ice", "sea ice thickness", "marginal ice zone", "greenland ice sheet", "antarctic ice sheet", "ice shelf", "glacier",
        "permafrost", "snow cover", "arctic ocean", "arctic amplification warming", "atlantic meridional overturning circulation", "polar vortex"]

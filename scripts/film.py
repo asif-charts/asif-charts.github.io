@@ -2,7 +2,7 @@
 # film.py <name> <width> <height> <pictures> <pictures a second> <gif|mp4|test>: a film drawn by the weather map of the site itself, on a page that nobody sees
 import os,sys,base64,time,subprocess,urllib.request
 from playwright.sync_api import sync_playwright as P
-name=sys.argv[1]; W,H,N,FPS=map(int,sys.argv[2:6]); how=sys.argv[6]; SITE='https://freegrasss.github.io/asif-charts-demo/'
+name=sys.argv[1]; W,H,N,FPS=map(int,sys.argv[2:6]); how=sys.argv[6]; SITE='https://asif-charts.github.io/'
 SHOT={'storms':('temp','S',[-45,90,1.12],[-45,90,1.12],'w2',None,'air-hl-ice'),
  'jet':('jet','O',[-150,38,.86],[190,38,.86],'all',(0,96),'air'),
  'river':('river','S',[-70,46,1.0],[-15,56,1.0],'all',(-24,96),'air-hl-ice'),

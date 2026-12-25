@@ -21,7 +21,7 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent.parent / "data"
 OUT, DAYS = DATA / "forum-threads.json", DATA / "forum-views.json"
 BASE = "https://forum.arctic-sea-ice.net/index.php"
-UA = {"User-Agent": "ASIF-Charts (companion site of the forum; github.com/FreeGrasss/asif-charts-demo)"}
+UA = {"User-Agent": "ASIF-Charts (companion site of the forum; github.com/asif-charts/asif-charts.github.io)"}
 PAUSE, KEEP = 2, 9
 ZONE = dt.timezone.utc
 

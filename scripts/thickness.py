@@ -33,7 +33,7 @@ import xarray as xr
 
 OUT = "thickness"
 FTP = "ftp://ftp.awi.de/sea_ice/product/cryosat2_smos/v300/nh/"
-AGENT = "ASIF-Charts/1.0 (https://freegrasss.github.io/asif-charts-demo/)"
+AGENT = "ASIF-Charts/1.0 (https://asif-charts.github.io/)"
 INK, LAND = "#13293d", "#b9b4a8"
 CELL = 12.5 * 12.5                                          # km2; the grid has cells of equal area
 ROWS = COLS = slice(172, 692)                               # the part of the grid with sea ice in it: 3250 km to every side of the Pole

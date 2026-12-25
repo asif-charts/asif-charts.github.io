@@ -19,7 +19,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "data" / "webcams.json"
-UA = {"User-Agent": "ASIF-Charts/1.0 (https://freegrasss.github.io/asif-charts-demo/)"}
+UA = {"User-Agent": "ASIF-Charts/1.0 (https://asif-charts.github.io/)"}
 AAD, BAS, FOTO = "https://www.antarctica.gov.au/antarctic-operations/webcams/{}/", "https://files.bas.ac.uk/webcams/pub/{}/latest/latest.jpg", "https://www.foto-webcam.eu/webcam/{}/"
 ANT, ARC, ALP = "Antarctica", "Arctic", "Glaciers in the Alps"
 A, B, N, G = "Australian Antarctic Program", "British Antarctic Survey", "NOAA Global Monitoring Laboratory", "foto-webcam.eu"
