@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "The menu can slide away in full screen",
+    "note": "Switch it on in the menu of the weather map or HYCOM. Move your mouse to that side, and the menu comes back.",
+    "more": "It stands at the top of the menu in full screen: \"The menu slides away by itself\". You only have to choose it once, for both maps. On a phone or a tablet a tap on the small strip at the side brings the menu back.",
+    "page": "weather.html#map"
+   },
+   {
     "what": "The site has a home of its own",
     "note": "The new address is asif-charts.github.io, and the word \"demo\" is gone.",
     "more": "The old address will send everybody on to the same page here, so the links on the forum keep working. Everything else stays the same: free, no accounts and no advertising, and all talk about the ice is on the forum.",
