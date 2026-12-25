@@ -3,6 +3,12 @@
   "date": "2026-12-25",
   "items": [
    {
+    "what": "The site has a home of its own",
+    "note": "The new address is asif-charts.github.io, and the word \"demo\" is gone.",
+    "more": "The old address will send everybody on to the same page here, so the links on the forum keep working. Everything else stays the same: free, no accounts and no advertising, and all talk about the ice is on the forum.",
+    "page": "index.html"
+   },
+   {
     "what": "Read the site in your own language",
     "note": "At the bottom of every page is \"Translate\": pick a language, and an automatic translator shows the page in it.",
     "more": "The maps keep working, and so does the menu: every page you go to stays in your language. It is a machine, so it makes mistakes, and names on the maps and words inside pictures stay in English. The English page is always the right one.",
