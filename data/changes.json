@@ -3,6 +3,12 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "The short daily text for the forum: no old numbers",
+    "note": "When an institute has no new day yet, the text says \"No data\" with its name.",
+    "more": "It used to give the number of the day before, with that date behind it, and that was easy to miss. The other numbers and sentences come from the newest day only.",
+    "page": "index.html#ice-today"
+   },
+   {
     "what": "With or without snow, on all the ice maps",
     "note": "One click changes every map on the page, and your choice is kept.",
     "more": "The button used to work on the large map only. Without snow you see the mountains, the forests and the tundra. The nine small maps of earlier years are always without it.",
