@@ -3,9 +3,15 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "Weather map: search a place",
+    "note": "Click the magnifying glass, type a name, and the map flies there.",
+    "more": "Every town with more than 15,000 people, and the seas, islands and glaciers of the Arctic. Other names work too, like Cologne for Köln. The number of the map stands next to the place and moves along with the time.",
+    "page": "weather.html#map"
+   },
+   {
     "what": "Weather map: currents deep in the sea",
-    "note": "Under Currents you can now go down, from the surface to 100 metres, 400 metres, 1 kilometre and 2 kilometres.",
-    "more": "The great streams go on far below the surface, and in the Arctic you see the warm water from the Atlantic follow the edge of the deep basins. Dark grey is land, or a place where the sea isn't that deep. A map a day from NOAA's ocean model RTOFS, five days ahead.",
+    "note": "Under Currents you can now go down, from the surface to 5.5 kilometres deep, in eight steps.",
+    "more": "The great streams go on far below the surface, and in the Arctic you see the warm water from the Atlantic follow the edge of the deep basins. The deeper you go, the more the mountains under the sea come through. Dark grey is land, or a place where the sea isn't that deep. A map a day from NOAA's ocean model RTOFS, five days ahead.",
     "page": "weather.html#cur400/-45,72,0.92,0,O/72/air-ice"
    },
    {
