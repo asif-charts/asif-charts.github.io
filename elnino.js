@@ -35,9 +35,9 @@
       ["Above the warmest water the air rises, and there the great [r|rains] fall. Every cloud in this film stands where it really rained.", "1996-12-01", "1996-12-16", "rain"],
       ["So the [a|wind] holds up a hill of [w|warm water]. And as long as it keeps blowing, the hill stays where it is.", "1996-12-05", "1996-12-14", "all"]] },
     { name: "The push", head: "The wind turns around", src: `${S1.mc}, ${S1.nasa}, ${S1.godas}`, says: [
-      ["That year the hill was very high. For more than a year the [w|warm water] had been piling up in the west.", "1996-12-05", "1996-12-14", "west"],
+      ["That year the hill was very high. For more than a year the [w|warm water] had been piling up at Indonesia.", "1996-12-05", "1996-12-14", "west"],
       ["And then, just before Christmas, the [a|wind] near Indonesia turned around.", "1996-12-14", "1997-01-04", "left"],
-      ["In March it did so again, and much harder. For weeks it blew the wrong way: to the east.", "1997-02-22", "1997-03-14", "left"],
+      ["In March it did so again, and much harder. For weeks it blew the wrong way: towards America.", "1997-02-22", "1997-03-14", "left"],
       ["That was the push. A wave left for America. Not over the sea, but inside it.", "1997-03-14", "1997-03-30", "wave", { tag: 1 }],
       ["From a ship you wouldn't notice a thing. On top the wave is no higher than your hand is long.", "1997-03-30", "1997-04-12", "wave", { tag: 1 }],
       [`But where the sea rises by ${us ? "one inch, the [c|cold] under it goes down by 200 inches" : "one centimetre, the [c|cold] under it goes down by two metres"}. Watch the white line sink.`, "1997-04-12", "1997-04-28", "wave", { tag: 1 }],
@@ -45,8 +45,8 @@
     { name: "The circle", head: "The sea and the air push each other on", src: `${S1.mc}, ${a("https://climate.gov/news-features/blogs/enso/rise-el-ni%C3%B1o-and-la-ni%C3%B1a", "NOAA climate.gov")}, ${S1.godas}`, says: [
       [`Then it was there. In December the [c|cold] began at ${m_(20)}. At the end of May it began at ${m_(110)}.`, "1997-05-20", "1997-06-03", "peru", { norm: 1 }],
       ["The sea still came up at the coast, as always. But now what came up was [w|warm].", "1997-06-03", "1997-06-20", "peru"],
-      ["And now comes the trick of El Niño. Why does the [a|trade wind] blow? Because the west is [w|warm] and the east is [c|cold].", "1997-06-20", "1997-07-05", "all"],
-      ["When the east warms up, that difference gets smaller, and the [a|wind] gets weaker.", "1997-07-05", "1997-07-25", "all"],
+      ["And now comes the trick of El Niño. Why does the [a|trade wind] blow? Because the sea is [w|warm] at Indonesia and [c|cold] at South America.", "1997-06-20", "1997-07-05", "all"],
+      ["When the sea at South America warms up, that difference gets smaller, and the [a|wind] gets weaker.", "1997-07-05", "1997-07-25", "all"],
       ["A weaker [a|wind] can't hold the hill, so more [w|warm water] comes. Then the difference gets smaller still, and the wind weaker still.", "1997-07-25", "1997-09-01", "all"],
       ["Round and round it goes. The sea pushes the air, and the air pushes the sea.", "1997-09-01", "1997-10-05", "all"],
       ["The [r|rain] goes along with the [w|warm water]. It leaves Indonesia, and falls into the empty ocean.", "1997-10-05", "1997-11-10", "mid"]] },
@@ -72,7 +72,7 @@
       [`In spring the waves came again. In May the [c|cold] lay ${m_(100)} deep at South America, just as in 1997.`, "2026-03-20", "2026-05-14", "east", { film: "2026", norm: 1 }],
       ["The [a|trade winds] got weaker and weaker, and the [r|rain] left Asia. It's the same story all over again.", "2026-05-14", "2026-11-10", "all", { film: "2026" }],
       ["At the beginning of December 2026 the white line lay flat, from Asia to America. The hill is gone.", "2026-11-16", "2026-12-06", "all", { film: "2026", norm: 1 }],
-      ["How long will it last? Nobody knows. But now you know where to look: under the surface, in the middle of the ocean. When the white line comes up there, the end has begun.", "2026-12-01", "newest", "all", { film: "2026" }]] }];
+      ["How long will it last? Nobody knows. But you know where to look now: under the middle of the ocean. When the white line rises there, the end has begun.", "2026-12-01", "newest", "all", { film: "2026" }]] }];
   const plain = t => t.replace(/\[\w\|(.*?)\]/g, "$1"), long = t => 2300 + plain(t).replace(/<.*?>/g, "").split(" ").length * 330;
   const FULL = `<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>`;
   // full screen for a whole block: the real thing where the browser can, otherwise it lies over the page (iPhone)
