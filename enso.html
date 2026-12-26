@@ -6,7 +6,7 @@
 <title>El Niño and La Niña | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="El Niño and La Niña right now: the Oceanic Niño Index, the four Niño regions, ocean heat content, the Southern Oscillation, and how this event compares with the strongest since 1950.">
-<link rel="stylesheet" href="style.css?v=20261248">
+<link rel="stylesheet" href="style.css?v=20261249">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=4"></script>
 </head>
@@ -39,6 +39,13 @@
   <div class="card" id="en-cut"></div>
   </section>
 
+  <section id="real">
+  <div class="panel-head"><h2>The same, but measured</h2><span class="src">Source: NOAA GODAS</span></div>
+  <p class="intro">This is the real water under the equator, down to <span class="dp">300 metres</span>. Choose an El Niño and press play: the warm water flattens out and slides to the east, and later the cold comes up from below. The dashed line is <span class="t20">20 °C</span>, the border that oceanographers use.</p>
+  <div class="card" id="en-real"></div>
+  <p class="al-note">Made from the measurements of buoys, floats and ships, with an ocean model that fills the space between them. A map a month, the mean of two degrees on both sides of the equator.</p>
+  </section>
+
   <section id="four">
   <div class="panel-head"><h2>The four great ones</h2><span class="src">Source: NOAA OISST, measured from satellites, buoys and ships</span></div>
   <p class="intro">1982, 1997, 2015 and now, on the same day of the year. Click a globe or the play button, and watch how they grow and how they end. This one has no end yet.</p>
@@ -53,8 +60,15 @@
   <div id="en-two"></div>
   <div class="links al-four" style="margin-top:1rem">
     <section class="card"><h2>Why the coast goes its own way</h2><p>After a very strong El Niño the rain band moves to the equator in spring. The wind blows together there and hardly pushes any water away, so the cold water can't come up, and the coast stays warm for months longer (<a href="https://doi.org/10.1007/s00382-018-4290-4">Hu and others, 2019</a>).</p></section>
-    <section class="card"><h2>What the forecasts say</h2><p>For the middle, NOAA expects the peak in December or January, and after that a slow end in spring (<a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml">10 December 2026</a>). For the coast, the European model shows a second peak around April and May (<a href="https://www.ecmwf.int/node/37665">1 December 2026</a>). Peru's own experts think that the warm water stays there until July (<a href="https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-21-2026-2/">30 November 2026</a>).</p></section>
+    <section class="card"><h2>What the forecasts say</h2><p>For the middle, NOAA expects the peak in December or January, and after that a slow end in spring (<a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml">10 December 2026</a>). For the coast, the European model shows a second peak around April and May (<a href="https://www.ecmwf.int/node/37665">1 December 2026</a>). Three of the five models in the <a href="#next">chart below</a> showed that second peak in December as well. Peru's own experts think that the warm water stays there until July (<a href="https://enfen.imarpe.gob.pe/download/comunicado-oficial-enfen-n-21-2026-2/">30 November 2026</a>).</p></section>
   </div>
+  </section>
+
+  <section id="next">
+  <div class="panel-head" style="margin-top:2.2rem"><h2>What five models expect</h2><span class="src">Source: NMME, NOAA Climate Prediction Center · <span id="en-issued"></span></span></div>
+  <p class="intro">Every model is run many times, each time with a slightly different start. Where the lines stay together, the models are sure. Where they fan out, nobody knows. One warning: in December the coast was already warmer than all five models had expected.</p>
+  <div class="card" id="en-next"></div>
+  <p class="note">All the great forecast models in one chart: the <a href="https://dashboard.theclimatebrink.com/#enso">Climate Dashboard</a> of climate scientist Zeke Hausfather.</p>
   </section>
 
   <section id="people">
@@ -106,15 +120,6 @@
     <figure class="card" style="margin:0"><img src="charts/climate/ENSO%20and%20global%20temperature.png" alt="El Niño and global temperature" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>El Niño and the global temperature since 1980</figcaption></figure>
   </div>
 
-  <div class="panel-head" style="margin-top:2rem"><h2>Where is it going?</h2><span class="src">Source: NOAA CFSv2</span></div>
-  <figure class="card" style="margin:0" data-watch="cpc_cfs"><img src="https://www.cpc.ncep.noaa.gov/products/CFSv2/imagesInd3/nino34Mon.gif" alt="Forecast of Niño 3.4 by NOAA's climate model CFSv2" loading="lazy" referrerpolicy="no-referrer"><figcaption>NOAA's own climate model for the coming months. Every thin line is one run of the model</figcaption></figure>
-  <p class="note">All the great forecast models in one chart: the <a href="https://dashboard.theclimatebrink.com/#enso">Climate Dashboard</a> of climate scientist Zeke Hausfather.</p>
-
-  <div class="panel-head" style="margin-top:2rem"><h2>Live from NOAA</h2><span class="src">Source: NOAA Climate Prediction Center</span></div>
-  <div class="grid">
-    <figure class="card" style="margin:0" data-watch="cpc_sstanim"><img src="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_update/sstanim.gif" alt="Tropical Pacific sea surface temperature anomaly animation" loading="lazy" referrerpolicy="no-referrer"><figcaption>Sea surface temperature anomalies across the tropical Pacific, last weeks (animation)</figcaption></figure>
-    <figure class="card" style="margin:0" data-watch="cpc_heat"><img src="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_update/heat-last-year.gif" alt="Equatorial Pacific upper-ocean heat content, last year" loading="lazy" referrerpolicy="no-referrer"><figcaption>Heat under the equatorial Pacific over the last year: watch it travel east</figcaption></figure>
-  </div>
   <div class="panel-head" style="margin-top:2rem"><h2>How the numbers are made</h2></div>
   <div class="links">
     <div class="card"><h3>Relative index (RONI)</h3><p>NOAA's official measure <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/announcement.php">since February 2026</a>. The whole tropical ocean has become warmer, so an old El Niño and a new one cannot be compared fairly with the bare temperature. RONI takes the warming of all the tropics off first: what is left is how much warmer the middle of the Pacific is than the rest.</p></div>
@@ -152,7 +157,7 @@
   }).catch(() => document.getElementById("enso-status").remove());
 </script>
 <script src="gif.js?v=3"></script>
-<script src="elnino.js?v=2"></script>
+<script src="elnino.js?v=3"></script>
 <script src="timechart.js?v=27"></script>
 <script src="lightbox.js?v=14"></script>
 <script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

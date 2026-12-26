@@ -3,6 +3,18 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "El Niño: the forecast of five models",
+    "note": "Every run of the five North American climate models in one chart, for the middle of the Pacific and for the coast of Peru.",
+    "more": "It takes the place of a picture from NOAA with one model. The numbers come from the NMME, once a month, around the 8th.",
+    "page": "enso.html#next"
+   },
+   {
+    "what": "El Niño under the surface",
+    "note": "The real temperature of the water under the equator, down to 300 metres, month by month, for the four great ones.",
+    "more": "Watch the warm water flatten out and slide to the east, and the cold come up again at the end. From NOAA's GODAS: measurements of buoys, floats and ships, filled in by an ocean model.",
+    "page": "enso.html#real"
+   },
+   {
     "what": "Map of the Arctic: the same look as the weather map and HYCOM",
     "note": "One bar at the bottom, with the speed of the water and the place under your mouse, and in full screen the same menu.",
     "more": "In full screen you can now switch the names, the rivers and the currents on and off, in the menu. The menu can slide away there too.",
