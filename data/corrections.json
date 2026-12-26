@@ -1,6 +1,17 @@
 [
  {
   "date": "2026-12-26",
+  "where": "Regional seas, MASIE",
+  "what": "The page said that our own count of MASIE was at most 0.05% away from MASIE's total. It is 0.3% on average, and 0.6% at most.",
+  "found": "By our own daily check",
+  "why": "The 0.05% was measured on the whole map. When the map is cut into seas, our borders miss narrow strips along the coast.",
+  "effect": "Only the sentence was wrong, for about an hour and a half. The numbers did not change, and MASIE's own borders show MASIE's own numbers.",
+  "fix": "The sentence now gives the difference on all 7,247 days from 2006 to 2025.",
+  "page": "regional.html#seas",
+  "code": "https://github.com/asif-charts/asif-charts.github.io/commits/main/seas.js"
+ },
+ {
+  "date": "2026-12-26",
   "where": "News",
   "what": "Old articles stood between the news as if they were new.",
   "found": "By looking at the date of an article before sharing it on the forum: a story about Atlantification from 2021.",
