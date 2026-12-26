@@ -3,6 +3,12 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "Regional seas: the official numbers first",
+    "note": "All seas at a glance opens with NSIDC's own numbers. What we count ourselves says so.",
+    "more": "NSIDC and OSI SAF each publish numbers for one kind of borders. For the other borders, and for Bremen and MASIE per sea, there are no official numbers, so we count those ourselves from the maps.",
+    "page": "regional.html#seas"
+   },
+   {
     "what": "The sharp ice maps have real land, with today's snow",
     "note": "Mountains, forests and ice sheets in place of a flat brown, and the snow as it lies now.",
     "more": "The land comes from NASA's Blue Marble, a picture of the Earth without clouds made from many satellite photos. The light on the mountains comes from NOAA's map of heights. Where snow lies is measured every day by the US National Ice Center, so in spring you can watch it melt. With one button you take the snow away.",

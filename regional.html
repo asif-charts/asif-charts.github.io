@@ -27,14 +27,14 @@
   <div id="seas-box"></div>
 
   <div class="panel-head" style="margin-top:2.2rem"><h2>The numbers of the institutes themselves</h2><span class="src" id="src-label">Source: NSIDC Sea Ice Index v4, regional data</span></div>
-  <p class="intro">NSIDC and OSI SAF publish numbers per sea too, each with its own method and <a href="#masks">its own borders</a>, so they differ from each other (<a href="differences.html">why?</a>) and a little from the charts above. NSIDC's are averages of the last five days.</p>
+  <p class="intro">NSIDC and OSI SAF publish numbers per sea too, each with its own method and <a href="#masks">its own borders</a>, so they differ from each other (<a href="differences.html">why?</a>) and from what we count ourselves above. NSIDC's are averages of the last five days.</p>
   <nav class="tabs" id="src-tabs" style="margin-bottom:.75rem"><button class="tab" data-src="nsidc" aria-selected="true">NSIDC</button><button class="tab" data-src="osi">OSI SAF</button></nav>
 <span id="region-status" hidden></span>
   <nav class="tabs" role="tablist" id="tabs"></nav>
   <div class="grid" id="region"></div>
   <div class="extras" style="margin-top:1rem"><a href="https://noaadata.apps.nsidc.org/NOAA/G02135/seaice_analysis/">Regional data from NSIDC</a> <a href="https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/">Regional data from OSI SAF</a></div>
   <div class="panel-head" style="margin-top:2rem" id="masks"><h2>Where does one sea end?</h2><span class="src">Five masks, one ice record</span></div>
-  <p class="intro">There is no line in the water between the Beaufort Sea and the Central Arctic. Somebody has to draw it, and everybody drew it somewhere else. Such a map of borders is called a <b>mask</b>. The total of the Arctic hardly changes with it, but a single sea can become twice as large. So never compare a number of one mask with a number of another. Pick a mask, and the map, the table and the charts change with it.</p>
+  <p class="intro">There is no line in the water between the Beaufort Sea and the Central Arctic. Somebody has to draw it, and everybody drew it somewhere else. Such a map of borders is called a <b>mask</b>. The total of the Arctic hardly changes with it, but a single sea can become twice as large. So never compare a number of one mask with a number of another. Pick a mask, and the map, the table and the charts change with it. <b>These are our own counts</b>, to compare the borders; for the official numbers, look at <a href="#seas">the charts at the top</a>.</p>
   <div id="masks-box"></div>
   <details class="card mk-more"><summary><b>How is it counted, and are there more masks?</b></summary>
     <p>The ice is the same in all five: the climate record of NOAA and NSIDC (daily, 25 km, since 1978), the newest days from its fast version. Extent counts every cell with at least 15% ice. So every difference you see here comes from the borders alone. The numbers differ a little from the charts higher on this page, because those come from the institutes themselves, with other methods.</p>
@@ -58,7 +58,7 @@
 <script src="rows.js?v=5"></script>
 <script src="sunlight.js?v=2"></script>
 <script src="masks.js?v=3"></script>
-<script src="seas.js?v=6"></script>
+<script src="seas.js?v=7"></script>
 <script>
   fetch("charts/updated.txt", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())

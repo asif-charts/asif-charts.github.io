@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-26",
+  "where": "Regional seas, all seas at a glance",
+  "what": "Our own count was simply called \"NSIDC\".",
+  "found": "By asking whether every number on the site can be laid beside the official one.",
+  "why": "To show five kinds of borders we count the ice ourselves, from the climate record of NOAA and NSIDC. That record is made in another way than NSIDC's daily numbers and sees more ice, above all in the area. The button said only \"NSIDC\".",
+  "effect": "The extent of a sea was close to NSIDC's own number, but the area was too high to compare: 3.08 against 2.82 million km² in the Central Arctic on 24 December.",
+  "fix": "The charts open with NSIDC's own numbers now. What we count ourselves says so.",
+  "page": [
+   "Regional seas",
+   "regional.html"
+  ],
+  "code": [
+   "seas.js",
+   "https://github.com/asif-charts/asif-charts.github.io/blob/main/seas.js"
+  ]
+ },
+ {
+  "date": "2026-12-26",
   "where": "Regional seas, all seas at a glance and the masks",
   "what": "Three days in September 1984 had about a million km² too much ice.",
   "found": "By laying our own count beside the totals of four institutes, for every day since 1978.",
