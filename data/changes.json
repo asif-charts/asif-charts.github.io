@@ -3,6 +3,12 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "Full screen beside the title of the chart",
+    "note": "The charts where you choose the period have their Full screen button at the top now.",
+    "more": "It used to stand under the chart, where hardly anybody saw it. A double click on the chart still works too.",
+    "page": "charts.html#years"
+   },
+   {
     "what": "Cyclones in the story of El Niño",
     "note": "The cyclones that came with the push are now in the picture, seen from above.",
     "more": "They turn where they really were, day by day, from the official storm tracks (NOAA IBTrACS): Fern and Fergus in December 1996, Maila, Vaianu and Sinlaku in April 2026. North of the equator they turn against the clock, south of it with the clock. Only the speed of the turning is ours.",

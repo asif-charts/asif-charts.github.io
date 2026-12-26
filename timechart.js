@@ -254,14 +254,14 @@
     const store = "tc-years-" + name;           // the chosen years stay in this visitor's own browser, nowhere else
     try { const v = JSON.parse(localStorage.getItem(store)); if (Array.isArray(v) && v.length) sel = v.filter(Number.isInteger); } catch (e) { /* no storage: start with the usual years */ }
     el.classList.add("card");
-    el.innerHTML = `<h3>${c.title}</h3><div class="tc-menu" hidden><label hidden><span>Where</span><select data-m="p"></select></label><label hidden><span>What</span><select data-m="i"></select></label><label><span>Period</span><select data-m="r"></select></label></div><div class="tc-years" hidden></div><div class="tc-box"></div><div class="tc-zoom"></div>`;
+    el.innerHTML = `<div class="tc-top"><h3>${c.title}</h3>${el.requestFullscreen ? '<button class="tc-full">Full screen</button>' : ""}</div><div class="tc-menu" hidden><label hidden><span>Where</span><select data-m="p"></select></label><label hidden><span>What</span><select data-m="i"></select></label><label><span>Period</span><select data-m="r"></select></label></div><div class="tc-years" hidden></div><div class="tc-box"></div><div class="tc-zoom"></div>`;
     const places_ = c.regions ? Object.keys(c.regions) : [], loaded = {}; let place = places_.includes(el.dataset.region) ? el.dataset.region : places_[0];
     const [regs, names, periods] = el.querySelectorAll(".tc-menu select"), box = el.querySelector(".tc-box"), yearBox = el.querySelector(".tc-years"), zoomBox = el.querySelector(".tc-zoom");
     // zoom: drag over the chart with the mouse, or use the buttons; a zoom in goes to the day last pointed at, else to the newest days
     const setZoom = (a, b) => { const least = Math.min(1, ((good[now].gap || 10) > 25 ? 370 : 10) / whole); let w = Math.min(1, Math.max(least, b - a)); a = Math.max(0, Math.min(1 - w, (a + b) / 2 - w / 2)); zoom = w > .995 ? [0, 1] : [a, a + w]; show(); };
     const after = () => {
       const svg = box.querySelector("svg"), full = zoom[1] - zoom[0] > .995, w = zoom[1] - zoom[0];
-      zoomBox.innerHTML = !svg ? "" : `<button data-z="in">+ Zoom in</button><button data-z="out"${full ? " disabled" : ""}>− Zoom out</button><button data-z="left"${zoom[0] <= 0 ? " disabled" : ""} aria-label="Earlier">◀</button><button data-z="right"${zoom[1] >= 1 ? " disabled" : ""} aria-label="Later">▶</button>${full ? "" : '<button data-z="all">Whole period</button>'}${el.requestFullscreen ? `<button data-z="screen">${document.fullscreenElement === el ? "Leave full screen" : "Full screen"}</button>` : ""}<span>${!full ? "Double-click to leave the zoom" : "Drag over a part to see it closer" + (el.requestFullscreen ? `, double-click ${document.fullscreenElement === el ? "to leave full screen" : "for full screen"}` : "")}</span>`;
+      zoomBox.innerHTML = !svg ? "" : `<button data-z="in">+ Zoom in</button><button data-z="out"${full ? " disabled" : ""}>− Zoom out</button><button data-z="left"${zoom[0] <= 0 ? " disabled" : ""} aria-label="Earlier">◀</button><button data-z="right"${zoom[1] >= 1 ? " disabled" : ""} aria-label="Later">▶</button>${full ? "" : '<button data-z="all">Whole period</button>'}<span>${!full ? "Double-click to leave the zoom" : "Drag over a part to see it closer" + (el.requestFullscreen ? `, double-click ${document.fullscreenElement === el ? "to leave full screen" : "for full screen"}` : "")}</span>`;
       if (!svg) return;
       const plot = svg.querySelector("rect"), at = e => { const q = plot.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - q.left) / q.width)); };
       let from = null, sel2 = null;
@@ -276,9 +276,10 @@
       if (z === "in") { const m = focus != null && focus >= a && focus <= c ? focus : c - w / 4; setZoom(m - w / 4, m + w / 4); }
       else if (z === "out") setZoom(a - w / 2, c + w / 2); else if (z === "left") setZoom(a - w / 2, c - w / 2); else if (z === "right") setZoom(a + w / 2, c + w / 2);
       else if (z === "all") { focus = null; setZoom(0, 1); }
-      else toggleFull(); });
+    });
     function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
-    document.addEventListener("fullscreenchange", () => { if (good.length) show(); });
+    const fullBtn = el.querySelector(".tc-full"); if (fullBtn) fullBtn.onclick = toggleFull;      // beside the title: people open it large first, and explore then (Freegrass, 26 December 2026)
+    document.addEventListener("fullscreenchange", () => { if (fullBtn) fullBtn.textContent = document.fullscreenElement === el ? "Leave full screen" : "Full screen"; if (good.length) show(); });
     let whole = 365;
     const show = () => { paint(); after(); };
     const paint = () => {
