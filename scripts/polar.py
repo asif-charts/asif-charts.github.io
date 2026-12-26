@@ -2,6 +2,7 @@
 One grid for all of them: polar stereographic, true at 70 N, 45 W down, 6.25 km a cell, the whole width of NSIDC's map. Used by ice_maps.py and ice_age.py.
   data/land-arctic-wide.webp, -snow.webp    NASA Blue Marble and NOAA ETOPO (tools/atlas/polar_wide_fetch.py and polar_land.py)
   the coast, the lakes and the snow         the daily map of the US National Ice Center (IMS, 4 km, NSIDC G02156), of the day of the ice
+  data/land-antarctica.webp, -mask.png      the same for the south (class South)
 A map is painted in steps: Canvas(day), ice(...), done(...)."""
 import datetime as dt
 import gzip
@@ -76,24 +77,27 @@ class Canvas:
         self.rgb = np.empty((H, W, 3), np.uint8); self.rgb[:] = SEA; self.rgb[self.land] = g[self.land]; tiny = self.lake & (big[n] * D * D < 700); self.rgb[tiny] = g[tiny]; self.rgb[self.lake & ~tiny & (v == 3)] = PALE * .93 if snow else SEA
         self.sea = ~self.land & ~self.lake; self.coast = self.land & ndimage.binary_dilation(self.sea)
 
+    X, Y, X0, Y1, box = X, Y, X0, Y1, WIDE
+
     def take(self, a, x0, y1, d, known, order=1, reach=60):
         """numbers of another map of the same projection (x0, y1: its upper left corner, d: its cells, in km) on this grid; where it has land, the nearest sea counts, up to `reach` km away"""
-        far, near = ndimage.distance_transform_edt(~known, return_indices=True); b = np.nan_to_num(a.astype(np.float32))[tuple(near)]; i, j = (y1 - Y) / d - .5, (X - x0) / d - .5; out = ndimage.map_coordinates(b, [i, j], order=order, mode="nearest"); away = ndimage.map_coordinates(far.astype(np.float32) * d, [i, j], order=1, mode="nearest"); out[(away > reach) | (i < -.5) | (j < -.5) | (i > a.shape[0] - .5) | (j > a.shape[1] - .5)] = np.nan; return out
+        far, near = ndimage.distance_transform_edt(~known, return_indices=True); b = np.nan_to_num(a.astype(np.float32))[tuple(near)]; i, j = (y1 - self.Y) / d - .5, (self.X - x0) / d - .5; out = ndimage.map_coordinates(b, [i, j], order=order, mode="nearest"); away = ndimage.map_coordinates(far.astype(np.float32) * d, [i, j], order=1, mode="nearest"); out[(away > reach) | (i < -.5) | (j < -.5) | (i > a.shape[0] - .5) | (j > a.shape[1] - .5)] = np.nan; return out
 
     def paint(self, where, colour):
         """colour: one colour, or a picture of them"""
         w = where & self.sea; c = np.asarray(colour); self.rgb[w] = c if c.ndim == 1 else c[w]
 
     def cut(self, box):
-        a, b, c, d = box; return slice(round((Y1 - d) / D), round((Y1 - c) / D)), slice(round((a - X0) / D), round((b - X0) / D))
+        a, b, c, d = box; return slice(round((self.Y1 - d) / D), round((self.Y1 - c) / D)), slice(round((a - self.X0) / D), round((b - self.X0) / D))
 
     def picture(self, bare=False):
         p = self.rgb.copy()
         if bare: p[self.land] = self.bare[self.land]
         p[self.coast] = (p[self.coast] * .55).astype(np.uint8); return p
 
-    def done(self, name, title, credit, note="", box=WIDE, scale=None, legend=None, more=None, bare=False):
+    def done(self, name, title, credit, note="", box=None, scale=None, legend=None, more=None, bare=False):
         """twice, with the snow and without it ("... no snow", for the button on maps.html; Freegrass, 26 December 2026: "should work on all maps together"). name.png for old links and the forum, and for the page name.webp (large) and name small.webp. scale: (cmap, from, to, ticks, words); legend: [(colour, words)]; more(ax): dots and arrows, in km"""
+        box = box or self.box
         if self.bare is not None and not bare: self.done(f"{name} no snow", title, credit.replace(" · Snow: IMS", ""), note, box, scale, legend, more, True)
         im = self.picture(bare)[self.cut(box)]; im = np.asarray(Image.fromarray(im).resize((1500, round(1500 * im.shape[0] / im.shape[1])), Image.LANCZOS)); h, w = im.shape[:2]; top, low = 66, 128 if not legend or len(legend) < 4 else 150; hh = h + top + low; fig = plt.figure(figsize=(w / 100, hh / 100), dpi=100, facecolor="white"); T = lambda x, y, s, **k: fig.text(x, y / hh, s, color=INK, va="center", **k)
         ax = fig.add_axes([0, low / hh, 1, h / hh]); ax.imshow(im, extent=box, interpolation="nearest", aspect="auto"); ax.set_xlim(box[0], box[1]); ax.set_ylim(box[2], box[3]); ax.axis("off")
@@ -102,6 +106,15 @@ class Canvas:
         if scale: cmap, lo, hi, ticks, unit = scale; c = fig.add_axes([.27, (low - 32) / hh, .32, 14 / hh]); c.imshow(np.linspace(0, 1, 512)[None], cmap=cmap, aspect="auto", extent=[lo, hi, 0, 1]); c.set_yticks([]); c.set_xticks(ticks); c.tick_params(labelsize=11.5, length=0, pad=3, colors=INK); [s.set_visible(False) for s in c.spines.values()]; T(.605, low - 25, unit, ha="left", fontsize=12)
         if legend: fig.legend([plt.Rectangle((0, 0), 1, 1, fc=c, ec="#8fa3b3", lw=.8) for c, _ in legend], [t for _, t in legend], loc="center", bbox_to_anchor=(.5, (low - 34) / hh), ncol=5 if len(legend) > 4 else len(legend), fontsize=12, frameon=False, labelcolor=INK, handlelength=1.6, columnspacing=1.8)
         b = io.BytesIO(); fig.savefig(b, dpi=100, facecolor="white"); plt.close(fig); im = Image.open(b).convert("RGB"); im.save(f"{name}.webp", quality=88, method=6); s = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS); s.save(f"{name} small.webp", quality=86, method=6); (None if bare else s.quantize(256, dither=Image.Dither.FLOYDSTEINBERG).save(f"{name}.png", optimize=True))
+
+
+class South(Canvas):
+    """the same for Antarctica (Freegrass, 27 December 2026: "make it better"): NSIDC's southern map, 0 degrees up, cut as the sharp map of own_maps.py. No snow: the land is ice already"""
+    X0, Y1 = -3300., 3650.; box = (-3300, 3500, -3350, 3650); X, Y = np.meshgrid(-3300 + (np.arange(1088) + .5) * D, 3650 - (np.arange(1120) + .5) * D)
+
+    def __init__(self, day=None):
+        g = np.asarray(Image.open(DATA / "land-antarctica.webp").convert("RGB").resize((1088, 1120), Image.LANCZOS)); self.land = np.asarray(Image.open(DATA / "land-antarctica-mask.png").convert("L")) > 127
+        self.rgb = np.empty((1120, 1088, 3), np.uint8); self.rgb[:] = SEA; self.rgb[self.land] = g[self.land]; self.bare = None; self.sea = ~self.land; self.lake = np.zeros_like(self.land); self.coast = self.land & ndimage.binary_dilation(self.sea)
 
 
 # more ice (blue, away from the dark blue of the sea) and less ice (red)

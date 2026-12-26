@@ -128,8 +128,9 @@
       apply();
       new MutationObserver(apply).observe(document.querySelector("main"), { childList: true, subtree: true });
       const box = document.getElementById("source-status");
+      const niceDay = d => /^\d{4}-\d\d-\d\d$/.test(d) ? new Date(d + "T12:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : d;
       if (box) box.innerHTML = Object.values(src).map(s => `<li><span class="dot ${s.stale ? "bad" : s.last ? "good" : "unknown"}"></span>
-        <strong>${s.name}</strong> <span>${s.stale ? "paused since " + (s.stale_since || s.last) : s.last ? "last update " + s.last : (s.note || "")}${s.resumed ? " · updating again since " + s.resumed : ""}</span></li>`).join("");
+        <strong>${s.name}</strong> <span>${s.stale ? "paused since " + niceDay(s.stale_since || s.last) : s.last ? "last update " + niceDay(s.last) : (s.note || "")}${s.resumed ? " · updating again since " + niceDay(s.resumed) : ""}</span></li>`).join("");
     }).catch(() => {});
 })();
 
@@ -139,7 +140,7 @@
   b.className = "to-top"; b.setAttribute("aria-label", "Back to the top"); b.textContent = "↑ Top";
   b.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
   document.body.appendChild(b);
-  const toggle = () => b.classList.toggle("show", window.scrollY > 600);
+  let was = window.scrollY, up = 0; const toggle = () => { const y = window.scrollY; up = y < was ? up + was - y : 0; if (y > was || up > 60) b.classList.toggle("show", y > 600 && up > 60); was = y; };      // only on the way back up: it lay on the buttons of the maps
   window.addEventListener("scroll", toggle, { passive: true }); toggle();
 })();
 

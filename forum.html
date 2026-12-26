@@ -6,7 +6,7 @@
 <title>Forum search | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Search every thread of the Arctic Sea Ice Forum by title, see the most read and most discussed ones, and the newest posts.">
-<link rel="stylesheet" href="style.css?v=20261320">
+<link rel="stylesheet" href="style.css?v=20261321">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=4"></script>
 </head>
@@ -48,7 +48,8 @@
   let threads = [], posts = [], boards = {}, week = null, view = "new", board = "ice", most = STEP;
   const VIEWS = { new: "New posts", active: "Active threads", read: "Most read", talk: "Most discussed", week: "Read most this week", old: "The oldest" };
   const words = () => flat($("find").value).split(/[^a-z0-9]+/).filter(Boolean);
-  const inBoard = name => board === "all" || (board === "ice" ? ICE.includes(name) : name === board);
+  // "Ice and science" leaves out the threads that are about something else, the same words as NOT_ICE in scripts/reading.py; a search, a board and "The whole forum" still show them
+  const NOT = new RegExp(String.raw`\b(ai|robots?|artificial intelligence|gemini|data cent(er|re)s?|covid\S*|pathogens?|population|human extinction|catastrophe chat|risk report|water wars|livable|refugees?|trump|biden|musk|tesla|spacex|crypto\S*|capitalism|war|gop|foul language|caf[eé]|humor)\b`, "i"), inBoard = (name, title) => board === "all" || (board === "ice" ? ICE.includes(name) && (words().length || !NOT.test(title || "")) : name === board);
   const mark = (t, ws) => { let s = esc(t); if (ws.length) s = s.replace(new RegExp("(" + ws.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a, b) => b.length - a.length).join("|") + ")(?![^&]*;)", "gi"), "<mark>$1</mark>"); return s; };
   const postCard = (p, ws) => `<a class="card ff-row" href="${esc(p.url)}"><span class="ff-title">${mark(p.topic, ws)}</span><span class="ff-text">${mark(p.excerpt, ws)}</span><span class="paper-meta">${esc(p.board || "")}${p.board ? " · " : ""}${ago(p.date)}</span></a>`;
   const threadRow = (t, ws, extra) => `<div class="card ff-row"><a class="ff-title" href="${FORUM}topic,${t.id}.0.html">${mark(t.title, ws)}</a><span class="paper-meta">${esc(t.board)} · ${num(t.replies)} ${t.replies === 1 ? "reply" : "replies"} · read ${num(t.views)} times${extra ? " · " + extra : ""}</span><span class="paper-meta">Last post ${day(t.last)} · <a href="${FORUM}topic,${t.id}.new.html#new">go to the newest post →</a></span></div>`;
@@ -63,13 +64,13 @@
     let rows, line;
     if (ws.length) {                                         // a search: threads whose title has all the words, the best first; then the newest posts with all the words
       const hit = t => { let s = 0; for (const w of ws) { const i = (" " + t.find).indexOf(" " + w); if (i >= 0) s += 3 + (i === 0 ? 1 : 0); else if (w.length > 2 && t.find.includes(w)) s += 1; else return 0; } return s; };
-      const found = threads.filter(t => inBoard(t.board)).map(t => [hit(t), t]).filter(x => x[0]).sort((a, b) => b[0] - a[0] || Math.log10(b[1].views + 10) + (b[1].last > recent ? 1 : 0) - Math.log10(a[1].views + 10) - (a[1].last > recent ? 1 : 0)).map(x => x[1]);
-      const fresh = posts.filter(p => inBoard(p.board) && ws.every(w => flat(p.topic + " " + p.excerpt).includes(w)));
+      const found = threads.filter(t => inBoard(t.board, t.title)).map(t => [hit(t), t]).filter(x => x[0]).sort((a, b) => b[0] - a[0] || Math.log10(b[1].views + 10) + (b[1].last > recent ? 1 : 0) - Math.log10(a[1].views + 10) - (a[1].last > recent ? 1 : 0)).map(x => x[1]);
+      const fresh = posts.filter(p => inBoard(p.board, p.topic) && ws.every(w => flat(p.topic + " " + p.excerpt).includes(w)));
       rows = [...found.map(t => threadRow(t, ws)), ...(fresh.length ? [`<h2 class="ff-head">In the newest posts</h2>`, ...fresh.map(p => postCard(p, ws))] : [])];
       line = `${num(found.length)} ${found.length === 1 ? "thread has" : "threads have"} ${ws.length === 1 ? "this word" : "these words"} in the title${fresh.length ? `, and ${fresh.length} of the newest posts` : ""}.${!found.length && board !== "all" ? " Try the whole forum, or fewer words." : ""}`;
-    } else if (view === "new") { const p = posts.filter(p => inBoard(p.board)); rows = p.map(x => postCard(x, [])); line = `The newest ${p.length} posts.`; }
+    } else if (view === "new") { const p = posts.filter(p => inBoard(p.board, p.topic)); rows = p.map(x => postCard(x, [])); line = `The newest ${p.length} posts.`; }
     else {
-      const t = threads.filter(t => inBoard(t.board)), by = { active: (a, b) => b.last.localeCompare(a.last), read: (a, b) => b.views - a.views, talk: (a, b) => b.replies - a.replies, old: (a, b) => a.id - b.id, week: (a, b) => (week[b.id] || 0) - (week[a.id] || 0) }[view];
+      const t = threads.filter(t => inBoard(t.board, t.title)), by = { active: (a, b) => b.last.localeCompare(a.last), read: (a, b) => b.views - a.views, talk: (a, b) => b.replies - a.replies, old: (a, b) => a.id - b.id, week: (a, b) => (week[b.id] || 0) - (week[a.id] || 0) }[view];
       const list = (view === "week" ? t.filter(x => week[x.id] > 0) : t).slice().sort(by);
       rows = list.map(x => threadRow(x, [], view === "week" ? `<b>${num(week[x.id])} times in the last ${week.days} days</b>` : "")); line = `${num(list.length)} threads.`;
     }
@@ -92,7 +93,7 @@
     show();
   });
 </script>
-<script src="lightbox.js?v=15"></script>
+<script src="lightbox.js?v=16"></script>
 <script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

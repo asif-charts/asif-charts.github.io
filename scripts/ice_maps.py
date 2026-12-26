@@ -128,16 +128,9 @@ def nsidc_maps(status, hemi="north"):
     north = hemi == "north"
     place, prefix, key = ("Arctic", "NSIDC", "nsidc") if north else ("Antarctic", "Antarctic", "nsidc_south")
     day, (conc, land) = latest_nsidc(hemi)
-    credit = f"Data: NSIDC Sea Ice Index v4 (25 km), {'Northern' if north else 'Southern'} Hemisphere · Map: ASIF Charts"
     ext = np.nansum(conc >= 15) * 625 / 1e6
-    if north:
-        base = polar.Canvas(day); fine = on_map(base, conc, land); full = "Ice: NSIDC Sea Ice Index v4 (25 km) · Land: NASA, NOAA · Snow: IMS · Map: ASIF Charts"
-        base.paint(fine >= 15, polar.rgb(polar.FULL, fine / 100)); base.done(OUT / "NSIDC concentration", f"Arctic sea ice concentration | {day:%d %b %Y}", full, "Less than 15% ice counts as open water", scale=(polar.FULL, 0, 100, [0, 25, 50, 75, 100], "% ice"))
-    else:
-      fig, ax = base_map(land, f"{place} sea ice concentration | {day:%d %b %Y}")
-      im = ax.imshow(np.where(conc >= 15, conc, np.nan), cmap=ICE, vmin=15, vmax=100, interpolation="nearest")
-      fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02, shrink=.7).set_label("Ice concentration (%)", color=INK)
-      save(fig, f"{prefix} concentration.png", credit, "Dark blue: open water. Grey: land.")
+    C = polar.Canvas if north else polar.South; base = C(day); lay = on_map if north else (lambda c, v, l: c.take(v, -3950, 4350, 25, ~l & np.isfinite(v))); fine = lay(base, conc, land); full = "Ice: NSIDC Sea Ice Index v4 (25 km) · Land: NASA, NOAA" + (" · Snow: IMS" if north else "") + " · Map: ASIF Charts"
+    base.paint(fine >= 15, polar.rgb(polar.FULL, fine / 100)); base.done(OUT / f"{prefix} concentration", f"{place} sea ice concentration | {day:%d %b %Y}", full, "Less than 15% ice counts as open water", scale=(polar.FULL, 0, 100, [0, 25, 50, 75, 100], "% ice"))
 
     def diff_map(other, name, title, note):
         got = nsidc(other, hemi)
@@ -150,17 +143,8 @@ def nsidc_maps(status, hemi="north"):
         d[land] = np.nan
         gained = np.nansum((a >= 15) & (b < 15)) * 625 / 1e3
         lost = np.nansum((a < 15) & (b >= 15)) * 625 / 1e3
-        if north:
-            c = polar.Canvas(day); u, v = fine, on_map(c, c0, got[1]); w = u - v; ice = (np.nan_to_num(u) >= 15) | (np.nan_to_num(v) >= 15); c.paint(ice & (np.abs(np.nan_to_num(w)) < 10) & (np.nan_to_num(u) >= 15), polar.PALE); c.paint(ice & (np.abs(np.nan_to_num(w)) >= 10), polar.rgb(polar.CHANGE, w / 160 + .5))
-            c.done(OUT / name[:-4], title, full, note.format(g=gained, l=lost), scale=(polar.CHANGE, -80, 80, [-80, -40, 0, 40, 80], "points of concentration"))
-            return round(gained), round(lost)
-        fig, ax = base_map(land, title)
-        ax.imshow(np.where((a >= 15) & (np.abs(np.nan_to_num(d)) < 10), 1, np.nan),
-                  cmap=mcolors.ListedColormap(["#e8eef2"]), interpolation="nearest")
-        im = ax.imshow(np.where(np.abs(d) >= 10, d, np.nan), cmap="RdBu", vmin=-80, vmax=80, interpolation="nearest")
-        cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.02, shrink=.7, extend="both")
-        cb.set_label("Change in concentration (percentage points)", color=INK)
-        save(fig, name, credit, note.format(g=gained, l=lost))
+        c = C(day); u, v = fine, lay(c, c0, got[1]); w = u - v; ice = (np.nan_to_num(u) >= 15) | (np.nan_to_num(v) >= 15); c.paint(ice & (np.abs(np.nan_to_num(w)) < 10) & (np.nan_to_num(u) >= 15), polar.PALE); c.paint(ice & (np.abs(np.nan_to_num(w)) >= 10), polar.rgb(polar.CHANGE, w / 160 + .5))
+        c.done(OUT / name[:-4], title, full, note.format(g=gained, l=lost), scale=(polar.CHANGE, -80, 80, [-80, -40, 0, 40, 80], "points of concentration"))
         return round(gained), round(lost)
 
     wk = diff_map(day - dt.timedelta(days=7), f"{prefix} change 7 days.png",

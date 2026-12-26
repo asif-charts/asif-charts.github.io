@@ -950,3 +950,6 @@ footer { max-width: 900px; margin: 0 auto; }
 
 /* a Full screen button beside the title of a part (Freegrass, 26 December 2026) */
 .panel-head.with-full { justify-content: flex-start; align-items: center; gap: .4rem .9rem; } .panel-head.with-full .src { margin-left: auto; } .panel-head.with-full h2 { margin-bottom: 0; }
+/* four cards in one row, or two by two; and cards of a different height, each as high as it needs (27 December 2026) */
+.links.four { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); } @media (min-width: 761px) and (max-width: 1060px) { .links.four { grid-template-columns: 1fr 1fr; } }
+.grid.even { align-items: start; }

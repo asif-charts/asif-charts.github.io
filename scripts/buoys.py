@@ -22,6 +22,7 @@ import numpy as np
 import pandas as pd
 
 import ice_maps
+import polar
 
 OUT = Path("buoys")
 INK = "#13293d"
@@ -60,14 +61,14 @@ def km(lat1, lon1, lat2, lon2):
 
 
 def track_map(tracks, days, conc, land, ice_day):
+    """on the good map with the real land (polar.py), since 27 December 2026"""
     end = tracks.date.max()
     start = (pd.Timestamp(end) - pd.Timedelta(days=days)).date().isoformat()
     sel = tracks[tracks.date >= start]
-    fig, ax = ice_maps.base_map(land, f"Where the buoys drifted: the last {days} days | to {pd.Timestamp(end):%d %b %Y}")
-    ax.imshow(np.where(conc >= 15, 1, np.nan), cmap=mcolors.ListedColormap(["#e8eef2"]), interpolation="nearest")
+    base = polar.Canvas(ice_day); base.paint(ice_maps.on_map(base, conc, land) >= 15, polar.PALE)
     cmap = plt.get_cmap("turbo")
-    shown, far = 0, []
-    for k, (bid, g) in enumerate(sel.groupby("id")):
+    ways, far = [], []
+    for bid, g in sel.groupby("id"):
         g = g.sort_values("date")
         if len(g) < 3 or g.lat.iloc[-1] < 66 or g.date.iloc[-1] < (pd.Timestamp(end) - pd.Timedelta(days=3)).date().isoformat():
             continue
@@ -75,21 +76,13 @@ def track_map(tracks, days, conc, land, ice_day):
         gap = np.diff(pd.to_datetime(g.date).values).astype("timedelta64[D]").astype(int)
         if (step / np.maximum(gap, 1) > 90).any():                 # more than 90 km a day: a position error or a buoy on a ship
             continue
-        col, row = grid(g.lat, g.lon)
-        colour = cmap((sum(ord(ch) * (i + 3) for i, ch in enumerate(bid)) % 97) / 96)     # the same colour for a buoy on every run
-        ax.plot(col, row, color=colour, lw=1.5, alpha=.9, zorder=4)
-        ax.scatter(col[-1:], row[-1:], s=22, color=colour, edgecolor=INK, linewidth=.6, zorder=5)
-        shown += 1
+        ways.append((*polar.km(g.lat, g.lon), cmap((sum(ord(ch) * (i + 3) for i, ch in enumerate(bid)) % 97) / 96)))     # the same colour for a buoy on every run
         far.append(float(step.sum()))
-    ax.set_xlim(40, land.shape[1] - 30)
-    ax.set_ylim(land.shape[0] - 110, 60)
-    ice_maps.OUT, old = OUT, ice_maps.OUT
-    try:
-        ice_maps.save(fig, f"Buoy tracks {days} days.png", CREDIT,
-                      f"{shown} buoys north of 66°N. The dot is where a buoy is now, the line where it came from. Pale: ice cover on {ice_day:%d %b}.")
-    finally:
-        ice_maps.OUT = old
-    return shown, (round(float(np.median(far))) if far else None)
+
+    def draw(ax):
+        for x, y, c in ways: ax.plot(x, y, color=INK, lw=3, alpha=.35, zorder=3); ax.plot(x, y, color=c, lw=1.9, zorder=4); ax.scatter(x[-1:], y[-1:], s=42, color=c, edgecolor=INK, linewidth=.8, zorder=5)
+    base.done(OUT / f"Buoy tracks {days} days", f"Where the buoys drifted: the last {days} days | to {pd.Timestamp(end):%d %b %Y}", CREDIT + " · Land: NASA, NOAA · Snow: IMS", f"{len(ways)} buoys north of 66°N. The dot is where a buoy is now, the line where it came from. Pale: ice on {ice_day:%d %b}", box=polar.INNER, more=draw)
+    return len(ways), (round(float(np.median(far))) if far else None)
 
 
 def base_picture(conc, land):

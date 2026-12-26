@@ -6,7 +6,7 @@
 <title>Ice maps | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Daily Arctic sea ice maps drawn from the data: where the ice grew and retreated, drift, old and young ice, thickness measured by satellites.">
-<link rel="stylesheet" href="style.css?v=20261320">
+<link rel="stylesheet" href="style.css?v=20261321">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=4"></script>
 </head>
@@ -32,7 +32,7 @@
     <figure class="card wide" style="margin:0"><img id="sharp-arctic" src="charts/maps/Sharp%20ice%20Arctic%20small.webp" data-full="charts/maps/Sharp%20ice%20Arctic.webp" alt="Sea ice concentration of the Arctic, sharp" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This map is being made. Check back soon.'}))"><figcaption>Ice and snow of the newest day. One point of the map is about 3 km. Snow: US National Ice Center. Land: NASA and NOAA · <a href="antarctica.html#sharp">Antarctica</a></figcaption></figure>
   </div>
 
-  <div class="panel-head"><h2>Where the ice is, and where it changed</h2><span class="src">Source: NSIDC Sea Ice Index (25 km), OSI SAF, IABP · land: NASA, NOAA · snow of the day: IMS</span></div>
+  <div class="panel-head" style="margin-top:2rem"><h2>Where the ice is, and where it changed</h2><span class="src">Source: NSIDC Sea Ice Index (25 km), OSI SAF, IABP · land: NASA, NOAA · snow of the day: IMS</span></div>
   <nav class="tabs snow-on" aria-label="Snow on land" style="margin-bottom:.75rem"><button class="tab" data-snow="1" aria-selected="true">With snow on land</button><button class="tab" data-snow="0">Without</button></nav>
   <div class="grid">
     <figure class="card" style="margin:0"><img src="charts/maps/NSIDC%20change%207%20days%20small.webp" data-full="charts/maps/NSIDC%20change%207%20days.webp" alt="Where the ice grew and retreated in the last 7 days" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Where the ice grew (blue) and retreated (red) in the last 7 days</figcaption></figure>
@@ -69,7 +69,7 @@
     <figcaption><strong>Forty-two years of ice, every second week</strong><br>Click to play (75 seconds, 7 MB). Red is ice older than four years. <button class="linkbtn" data-speed>speed 1×</button> · GIFs for the forum: <a href="charts/iceage/March.gif">every March</a>, <a href="charts/iceage/September.gif">every September</a></figcaption>
   </figure>
   <nav class="tabs snow-on" aria-label="Snow on land" style="margin-bottom:.75rem"><button class="tab" data-snow="1" aria-selected="true">With snow on land</button><button class="tab" data-snow="0">Without</button></nav>
-  <div class="grid">
+  <div class="grid even">
     <figure class="card" style="margin:0"><img src="charts/iceage/Ice%20age%20map%20small.webp" data-full="charts/iceage/Ice%20age%20map.webp" alt="Sea ice age map" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>The newest weekly map of the age of the ice, with the snow of that week on land. White on the sea: ice without a known age</figcaption></figure>
     <figure class="card" style="margin:0"><img src="charts/iceage/Ice%20age%20history.png" alt="Sea ice by age since 1984" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice of every age at the end of winter and at the end of summer, every year since 1984</figcaption></figure>
   </div>
@@ -118,7 +118,7 @@
   });
 </script>
 <script src="player.js?v=9"></script>
-<script src="lightbox.js?v=15"></script>
+<script src="lightbox.js?v=16"></script>
 <script>document.querySelectorAll(".age-film").forEach(animPlayer);</script>
 <script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
