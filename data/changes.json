@@ -3,6 +3,12 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "El Niño: Full screen beside the title",
+    "note": "The story of 1997 has a Full screen button next to its title.",
+    "more": "The story is at its best in full screen, and the small button at the bottom of the picture was easy to miss. The story starts to play when you click it.",
+    "page": "enso.html#how"
+   },
+   {
     "what": "The maps tell new visitors about full screen",
     "note": "\"Double click for full screen\" appears on a map for a few seconds, the first time you see it.",
     "more": "Every kind of map says it once. If you have been in full screen before, you won't see it again. On a phone it doesn't appear, because a double click doesn't work there.",
