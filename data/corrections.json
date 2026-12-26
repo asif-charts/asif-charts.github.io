@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-26",
+  "where": "Map of the Arctic, water at the surface",
+  "what": "Parts of the shallow sea along Siberia were grey and looked like land.",
+  "found": "A forum member saw it.",
+  "why": "Our map of the currents starts at 15 metres deep. Where the sea is shallower there is no number, and those places got a grey colour that was meant for the deeper maps.",
+  "effect": "Only the colour was wrong. The currents and the coast lines were right.",
+  "fix": "At the surface those places have the colour of water now, without moving lines. At 80 metres and deeper they stay grey, with \"Too shallow\" in the legend.",
+  "page": [
+   "Map of the Arctic",
+   "map.html"
+  ],
+  "code": [
+   "seaflow.js",
+   "https://github.com/asif-charts/asif-charts.github.io/blob/main/seaflow.js"
+  ]
+ },
+ {
+  "date": "2026-12-26",
   "where": "Tara Polar Station, all charts",
   "what": "The charts stood still at 23 December, and the page did not say so.",
   "found": "While going through the older pages one by one.",
