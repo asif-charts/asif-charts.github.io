@@ -9,6 +9,12 @@
     "page": "weather.html#map"
    },
    {
+    "what": "Why the numbers differ: one day, two satellites",
+    "note": "The same day counted from OSI SAF's old and new satellite: 14.37 against 13.92 million km².",
+    "more": "We read all the daily maps of OSI SAF since 1978 to count them per sea. Up to 2024 they fit OSI SAF's own numbers almost perfectly. From 2025 on the maps come from a sharper satellite and show less ice along the edge, so we don't put them in one series with the older ones. OSI SAF's own totals don't show that step.",
+    "page": "differences.html"
+   },
+   {
     "what": "A chart says so when its source is silent",
     "note": "When an institute's server doesn't answer, the chart now shows a notice after a few days.",
     "more": "Before, only a source that answered with old data was noticed. Now the last date is kept and counted from, for every source on the site. The list of all sources and their last day is on the page with links.",
