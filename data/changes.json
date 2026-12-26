@@ -3,6 +3,12 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "The sharp ice maps have real land",
+    "note": "Mountains, forests, snow and the ice sheets, in place of a flat brown.",
+    "more": "The land comes from NASA's Blue Marble, a picture of the Earth without clouds made from many satellite photos. The light on the mountains comes from NOAA's map of heights. The snow on the land is that of the photos, not of today. The ice on the sea is measured every day.",
+    "page": "maps.html#sharp"
+   },
+   {
     "what": "The film of the buoys fills the whole screen",
     "note": "In full screen a part of the map was missing at the bottom.",
     "more": "The film kept room for a text that it doesn't have. Wide screens now also show the buoys north of Greenland and Canada, which fell off the bottom of the map.",
