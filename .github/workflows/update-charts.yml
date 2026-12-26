@@ -88,6 +88,7 @@ jobs:
           timeout 15m python ../scripts/elnino_deep.py || echo "::warning::El Niño under the surface or its forecast failed"
           python ../scripts/look.py ../scripts/temperature_more.py || echo "::warning::Extra temperature charts failed"
           python ../scripts/look.py ../scripts/ice_maps.py || echo "::warning::Ice maps failed"
+          timeout 10m python ../scripts/look.py ../scripts/own_maps.py || echo "::warning::Sharp ice maps or the sea temperature failed"
           python ../scripts/look.py ../scripts/worldview.py || echo "::warning::Worldview picture failed"
           python ../scripts/leads.py || echo "::warning::Picture of leads failed"
           timeout 15m python ../scripts/look.py ../scripts/ice_age.py || echo "::warning::Ice age failed"

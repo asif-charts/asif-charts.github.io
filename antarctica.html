@@ -6,7 +6,7 @@
 <title>Antarctica & global sea ice | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Antarctic sea ice right now: extent, area, how far below normal, yearly minimum and maximum, daily maps and live images.">
-<link rel="stylesheet" href="style.css?v=20261300">
+<link rel="stylesheet" href="style.css?v=20261310">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=4"></script>
 </head>
@@ -65,7 +65,7 @@
     <figure class="card" style="margin:0"><img src="charts/antarctic/Antarctic%20change%207%20days.png" alt="Where Antarctic ice grew and retreated in 7 days" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Where the ice grew (blue) and retreated (red) in the last 7 days</figcaption></figure>
     <figure class="card" style="margin:0"><img src="charts/antarctic/Antarctic%20vs%20last%20year.png" alt="Antarctic sea ice compared with last year" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Today compared with the same date last year</figcaption></figure>
     <figure class="card" style="margin:0"><img src="charts/antarctic/Antarctic%20concentration.png" alt="Antarctic sea ice concentration" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This chart is being generated. Check back soon.'}))"><figcaption>Ice concentration today</figcaption></figure>
-    <figure class="card" style="margin:0" data-watch="bremen"><img src="https://seaice.uni-bremen.de/data/amsr2/today/Antarctic_AMSR2_nic.png" alt="AMSR2 Antarctic sea ice concentration" loading="lazy" referrerpolicy="no-referrer"><figcaption>AMSR2 concentration at 6 km · <a href="https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/">University of Bremen</a></figcaption></figure>
+    <figure class="card" id="sharp" style="margin:0"><img src="charts/maps/Sharp%20ice%20Antarctica%20small.webp" data-full="charts/maps/Sharp%20ice%20Antarctica.webp" alt="Sea ice concentration around Antarctica at 3 kilometres" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'missing',textContent:'This map is being made. Check back soon.'}))"><figcaption>The same at 3 kilometres: click and zoom in · data: <a href="https://seaice.uni-bremen.de/sea-ice-concentration/amsre-amsr2/">University of Bremen</a></figcaption></figure>
   </div>
 
   <div class="night">
@@ -73,10 +73,9 @@
   <p class="intro">Wind, temperature, storms, snow and the polar vortex: the same map as for the Arctic. <a href="weather.html#antarctica">The weather map over Antarctica →</a></p>
   </div>
 
-  <div class="panel-head" style="margin-top:2rem" id="institutes"><h2>From the institutes</h2><span class="src">Shown straight from the source</span></div>
+  <div class="panel-head" style="margin-top:2rem" id="institutes"><h2>Radar (ASCAT)</h2><span class="src">Source: NOAA OSPO</span></div>
+  <p class="intro">Radar sees through clouds and the polar night. The bright shapes that drift along the coast are icebergs; sea ice is grey, and rough ice is lighter.</p>
   <div class="grid">
-    <figure class="card" style="margin:0" data-watch="nsidc_antarctic_maps"><img src="https://nsidc.org/data/seaice_index/images/daily_images/S_daily_concentration.png" data-full="https://nsidc.org/data/seaice_index/images/daily_images/S_daily_concentration_hires.png" alt="NSIDC Antarctic concentration" loading="lazy" referrerpolicy="no-referrer"><figcaption>Sea ice concentration today · <a href="https://nsidc.org/data/seaice_index">NSIDC</a></figcaption></figure>
-    <figure class="card" style="margin:0" data-watch="nsidc_graphs"><img src="https://nsidc.org/data/seaice_index/images/daily_images/S_stddev_timeseries.png" alt="NSIDC Antarctic extent graph" loading="lazy" referrerpolicy="no-referrer"><figcaption>Extent compared with the 1981-2010 average · <a href="https://nsidc.org/data/seaice_index">NSIDC</a></figcaption></figure>
     <figure class="card" style="margin:0" data-watch="ascat"><img src="charts/ascat/ANT.gif" alt="ASCAT radar, Antarctic" loading="lazy" referrerpolicy="no-referrer"><figcaption>ASCAT radar: Antarctica <span class="ascat-date"></span> · <a href="https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html">NOAA OSPO</a></figcaption></figure>
     <figure class="card" style="margin:0" data-watch="ascat"><img src="charts/ascat/ROS.gif" alt="ASCAT radar, Ross Sea" loading="lazy" referrerpolicy="no-referrer"><figcaption>ASCAT radar: Ross Sea <span class="ascat-date"></span> · <a href="https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html">NOAA OSPO</a></figcaption></figure>
     <figure class="card" style="margin:0" data-watch="ascat"><img src="charts/ascat/WED.gif" alt="ASCAT radar, Weddell Sea" loading="lazy" referrerpolicy="no-referrer"><figcaption>ASCAT radar: Weddell Sea <span class="ascat-date"></span> · <a href="https://www.ospo.noaa.gov/products/atmosphere/ascat/ascat_nccf/ice.html">NOAA OSPO</a></figcaption></figure>

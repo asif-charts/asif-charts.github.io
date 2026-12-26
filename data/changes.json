@@ -9,6 +9,18 @@
     "page": "weather.html#map"
    },
    {
+    "what": "Drifting buoys: a film",
+    "note": "More than a hundred buoys that drift with the ice, day by day, with their speed and their temperature.",
+    "more": "Point at a buoy for its speed, click it for its whole story. The list under it is short now, with a button for the rest, and a barometer that says something very different from the buoys around it gets a question mark.",
+    "page": "buoys.html#film"
+   },
+   {
+    "what": "The ice at 3 kilometres",
+    "note": "Our own map from the sharpest satellite data there is every day, for the Arctic and for Antarctica.",
+    "more": "Made from the open data of the University of Bremen. Click it and zoom in: one point is one cell of the satellite map. It takes the place of pictures that we borrowed from Bremen and NSIDC. The map of the world's sea temperature is our own now too.",
+    "page": "maps.html#sharp"
+   },
+   {
     "what": "Weather map: currents deep in the sea",
     "note": "Under Currents you can now go down, from the surface to 5.5 kilometres deep, in eight steps.",
     "more": "The great streams go on far below the surface, and in the Arctic you see the warm water from the Atlantic follow the edge of the deep basins. The deeper you go, the more the mountains under the sea come through. Dark grey is land, or a place where the sea isn't that deep. A map a day from NOAA's ocean model RTOFS, five days ahead.",
