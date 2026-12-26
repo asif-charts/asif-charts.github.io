@@ -3,6 +3,12 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "El Niño: Niño 3.4 in the story",
+    "note": "The story of El Niño shows the piece of sea that the whole world looks at, and how warm it is there week by week.",
+    "more": "Niño 3.4 lies in the middle of the Pacific, from 170 to 120 degrees west, close to the equator. The box is drawn on the sea now, and the number beside it is NOAA's official one for that week. You can watch it climb in 1997, fall in 1998 and climb again in 2026. The film to download gets it too, as soon as it is recorded again.",
+    "page": "enso.html#how"
+   },
+   {
     "what": "HYCOM: a circle every 5 degrees",
     "note": "The circles of latitude on the HYCOM maps come every 5 degrees now, up to 85° N.",
     "more": "They used to come every 10 degrees. The new ones in between are a little thinner, so the map stays easy to read. You can switch them off under \"Lines\".",

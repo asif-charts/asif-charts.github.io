@@ -32,9 +32,14 @@ title  The story of El Niño. || How the largest ocean on Earth... tipped over.
 3.5  And round and round it goes. | The sea pushes the air, and the air pushes the sea.
 3.6  And the rain? It goes along with the warm water. | It leaves Indonesia, and falls far out at sea.
 4.0  From June to December, every single month was the warmest ever measured there, until then.
-4.1  And at Christmas, the hill was gone. | Look at the white line. From Asia to America, it lies almost flat.
-4.2  The dotted line shows you where it lies in a normal December.
-4.3  At South America, the cold now lay deeper than at Indonesia. || The whole ocean had tipped over.
+4.1  But how do you measure an El Niño? | The whole world looks at the same piece of sea. Right in the middle of the ocean.
+4.2  It's called Niño three point four. And it's wider than the United States, from coast to coast! | The number is how much warmer it is there than normal, that week.
+4.3  Why there? | Because that's where the sea and the air push each other on the most.
+4.4  If it stays half a degree warmer than normal for months, and the air joins in, it's an El Niño. | And from two degrees, they call it a very strong one.
+4.5  Now watch the number, from the beginning of our story. | First, it was a little colder than normal. | At the end of May it passed half a degree. || And in September, two.
+4.6  And at Christmas, the hill was gone. | Look at the white line. From Asia to America, it lies almost flat.
+4.7  The dotted line shows you where it lies in a normal December.
+4.8  At South America, the cold now lay deeper than at Indonesia. || The whole ocean had tipped over.
 5.0  An ocean this large doesn't keep its heat to itself. | When the rain moves, the weather of half the world moves along.
 5.1  In Indonesia, the rain stayed away for months. | And the forests burned.
 5.2  In Peru, it rained in the desert! | The town of Tumbes got one thousand, seven hundred and fifty millimetres, in four months.
@@ -49,6 +54,8 @@ title  The story of El Niño. || How the largest ocean on Earth... tipped over.
 7.1  In April came the push. | This time, there were three cyclones within a few days, on both sides of the equator. | And the wind turned around.
 7.2  The wave crossed the ocean. | In May, the cold lay a hundred metres deep at South America. Just as in nineteen ninety-seven.
 7.3  The trade winds got weaker and weaker, and the rain left Asia. | It's the same story, all over again.
-7.4  At the beginning of December, twenty twenty-six, the white line lay flat, from Asia to America. || The hill is gone.
-7.5  How long will it last? | Nobody knows. || But you know where to look now. Under the middle of the ocean. | When the white line rises there, the end has begun.
+7.4  And Niño three point four? | In nineteen ninety-seven, the highest week was two point three degrees above normal. | This time it passed that at the end of July. And it went on, to more than three!
+7.5  But that isn't all El Niño. | The whole tropical ocean has become warmer since nineteen ninety-seven, and that is in the number too.
+7.6  At the beginning of December, twenty twenty-six, the white line lay flat, from Asia to America. || The hill is gone.
+7.7  How long will it last? | Nobody knows. || But you know where to look now. Under the middle of the ocean. | When the white line rises there, the end has begun.
 end  Thank you for watching.
