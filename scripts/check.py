@@ -205,19 +205,27 @@ def main():
     except Exception as e:
         print(f"[check] global: {e}")
 
-    # 5. what we count ourselves from the maps, against the institute's own total: the mean of the last thirty days that both have
-    for label, ours, own, room, source in (("NSIDC", "now.json", "NSIDC_Extent.csv", .35, "https://nsidc.org/data/g02202"), ("Bremen", "now-bremen.json", "more/bremen_extent.csv", .2, "https://seaice.uni-bremen.de/"),
-                                           ("MASIE", "now-masie.json", "more/masie.csv", .45, "https://nsidc.org/data/g02186")):
-        try:
-            seas = json.load(open("masks/" + ours))["days"]; total = {}
-            for row in csv.reader(open(own)):
-                try: total[row[0][:10]] = float(row[1]) / 1e6
-                except (ValueError, IndexError): pass
-            days = [d for d in sorted(seas) if d in total][-30:]
-            add("Counted by ourselves", f"{label}: extent of the 14 seas, mean of {len(days)} days to {dt.date.fromisoformat(days[-1]):%-d %B %Y}", round(sum(sum(v or 0 for v in seas[d]["nsidc2023"][::2]) for d in days) / len(days) / 1000, 3),
-                round(sum(total[d] for d in days) / len(days), 3), room, "million km²", source)
-        except Exception as e:
-            print(f"[check] counted ourselves, {label}: {e}")
+    # 5. what we count ourselves from NSIDC's map, with NSIDC's borders, against the numbers per sea that NSIDC publishes (means of five days)
+    try:
+        now = json.load(open("masks/now.json"))["days"]; table = {r["date"]: r for r in csv.DictReader(open("regional/regional_seas_nsidc_5day_average.csv"))}
+        names = ["central_arctic", "canadian_archipelago", "beaufort_sea", "chukchi_sea", "bering_sea", "east_siberian_sea", "laptev_sea", "kara_sea", "barents_sea", "greenland_sea", "baffin_bay", "gulf_of_st_lawrence", "hudson_bay", "sea_of_okhotsk"]
+        day = max(d for d in now if d in table and all(str(dt.date.fromisoformat(d) - dt.timedelta(k)) in now for k in range(5))); five = [now[str(dt.date.fromisoformat(day) - dt.timedelta(k))]["nsidc2007"] for k in range(5)]; when = f"{dt.date.fromisoformat(day):%-d %B %Y}"
+        for w, q in enumerate(("extent", "area")):
+            ours = [sum(v[2 * i + w] for v in five) / 5000 for i in range(14)]; theirs = [float(table[day][f"{n}_{q}_km2"]) / 1e6 for n in names]; worst = max(range(14), key=lambda i: abs(ours[i] - theirs[i]))
+            add("Counted by ourselves", f"NSIDC {q}, the 14 seas together, five days to {when}", round(sum(ours), 3), round(sum(theirs), 3), .006, "million km²", "https://nsidc.org/data/g02135")
+            add("Counted by ourselves", f"NSIDC {q}, the sea with the largest difference: {names[worst].replace('_', ' ').title().replace('Of', 'of')}", round(ours[worst], 4), round(theirs[worst], 4), .0015, "million km²", "https://nsidc.org/data/g02135")
+    except Exception as e:
+        print(f"[check] counted ourselves: {e!r}")
+    # MASIE and Bremen: counted from their maps, the mean of thirty days
+    try:
+        ours, own = json.load(open("masks/now-masie.json"))["days"], json.load(open("masks/now-mas.json"))["days"]; days = [d for d in sorted(ours) if d in own][-30:]; mean = lambda q: round(sum(sum(v or 0 for v in q[d]["masie"][::2]) for d in days) / len(days) / 1000, 3)
+        add("Counted by ourselves", f"MASIE extent, all seas together, {len(days)} days to {dt.date.fromisoformat(days[-1]):%-d %B %Y}", mean(ours), mean(own), .05, "million km²", "https://nsidc.org/data/g02186")
+    except Exception as e: print(f"[check] MASIE: {e!r}")
+    try:
+        ours = json.load(open("masks/now-bremen.json"))["days"]; own = {r[0][:10]: float(r[1]) / 1e6 for r in csv.reader(open("more/bremen_extent.csv")) if r[0][:1] in "12"}; days = [d for d in sorted(ours) if d in own][-30:]
+        add("Counted by ourselves", f"Bremen extent, all seas together, {len(days)} days to {dt.date.fromisoformat(days[-1]):%-d %B %Y}", round(sum(sum(v or 0 for v in ours[d]["nsidc2023"][::2]) for d in days) / len(days) / 1000, 3), round(sum(own[d] for d in days) / len(days), 3), .15, "million km²",
+            "https://seaice.uni-bremen.de/", "Close, not exact: Bremen adjusts its total to older satellites")
+    except Exception as e: print(f"[check] Bremen: {e!r}")
 
     if not checks:
         print("[check] nothing could be checked; keeping the previous result")

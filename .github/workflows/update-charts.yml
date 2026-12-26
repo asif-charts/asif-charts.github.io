@@ -43,7 +43,7 @@ jobs:
 
       - name: Install packages
         run: |
-          pip install pandas numpy matplotlib openpyxl xarray netCDF4 scipy pillow tifffile eccodes
+          pip install pandas numpy matplotlib openpyxl xarray netCDF4 scipy pillow tifffile imagecodecs eccodes
           sudo apt-get update -qq; sudo apt-get install -y -qq fonts-inter >/dev/null || echo "::warning::no Inter: the charts get the usual letters"
           which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
 

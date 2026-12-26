@@ -14,7 +14,7 @@
   const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], START = [0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335, 366];
   const num = v => v == null ? "–" : (v * 1000).toLocaleString("en-US"), get = u => fetch(u, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(u); return r.json(); }), kept = {}, hist = (m, s) => kept[m + s] = kept[m + s] || get(`charts/masks/history/${m}/${s}.json`);
   const nth = d => { const [y, m, q] = d.split("-").map(Number); return START[m - 1] + q - 1; }, open = r => { const o = []; for (let i = 0; i < r.length; i += 2) for (let n = 0; n < r[i + 1]; n++) o.push(r[i]); return o; };
-  Promise.all([get("data/masks/masks.json?v=1"), get("charts/masks/now.json")]).then(([d, now]) => {
+  Promise.all([get("data/masks/masks.json?v=2"), get("charts/masks/now.json")]).then(([d, now]) => {
     const land = open(d.land), grid = Object.fromEntries(Object.entries(d.masks).map(([k, v]) => [k, open(v)])), days = Object.keys(now.days).sort(), last = days[days.length - 1], year = last.slice(0, 4); let mask = "ct", sea = 1, kind = "e", month = 9, turn = 0;
     const dayName = new Date(last + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }), at = d => now.days[last][d][2 * (sea - 1) + (kind === "a")];
     box.innerHTML = `<nav class="tabs mk-tabs">${Object.entries(M).map(([k, v]) => `<button class="tab" data-m="${k}">${v[0]}</button>`).join("")}</nav><p class="intro mk-say"></p>

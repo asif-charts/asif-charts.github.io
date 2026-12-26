@@ -34,7 +34,15 @@
   <div class="grid" id="region"></div>
   <div class="extras" style="margin-top:1rem"><a href="https://noaadata.apps.nsidc.org/NOAA/G02135/seaice_analysis/">Regional data from NSIDC</a> <a href="https://osisaf-hl.met.no/archive/osisaf/sea-ice-index/v3p0/timeseries/">Regional data from OSI SAF</a></div>
   <div class="panel-head" style="margin-top:2rem" id="masks"><h2>Where does one sea end?</h2><span class="src">Five masks, one ice record</span></div>
-  <p class="intro">There is no line in the water between the Beaufort Sea and the Central Arctic. Somebody has to draw it, and everybody drew it somewhere else. Such a map of borders is called a <b>mask</b>. The five masks side by side are being counted again, from the map behind NSIDC's official numbers, so that they add up to those numbers. They come back here when they do.</p>
+  <p class="intro">There is no line in the water between the Beaufort Sea and the Central Arctic. Somebody has to draw it, and everybody drew it somewhere else. Such a map of borders is called a <b>mask</b>. The total of the Arctic hardly changes with it, but a single sea can become twice as large. So never compare a number of one mask with a number of another. Pick a mask, and the map, the table and the charts change with it. The ice is the map behind NSIDC's official numbers, and every day adds up to them.</p>
+  <div id="masks-box"></div>
+  <details class="card mk-more"><summary><b>How is it counted, and are there more masks?</b></summary>
+    <p>The ice is the same in all five: the daily map of NSIDC's Sea Ice Index (25 km), the one behind its official numbers. We count every cell with at least 15% ice, as NSIDC does. The hole around the Pole counts for the extent and not for the area. So every difference you see here comes from the borders alone.</p>
+    <p><b>Is it right?</b> We counted every day since October 1978, and laid each total beside NSIDC's own number: all are equal. With NSIDC's borders of 2007 the 14 seas come out on NSIDC's regional numbers too, which are means of five days. A day that doesn't match is not shown.</p>
+    <p>All masks were put on the same 25 km grid. A cell on the coast that a mask left without a sea was given to the sea next to it. Water outside the borders of a mask is not counted.</p>
+    <p>There are more. NASA's first mask, from the 1980s, had one large Arctic Ocean without coastal seas; NSIDC's mask of 2007 grew out of it. JAXA doesn't give numbers per sea on its extent page. Many scientists draw their own borders for one study.</p>
+    <p class="links">Read more: <a href="https://nsidc.org/sites/default/files/documents/technical-reference/nsidc-special-report-25.pdf">how NSIDC made the mask of 2023</a> · <a href="https://nsidc.org/data/user-resources/help-center/are-same-regions-used-sea-ice-index-and-masie-nh">NSIDC on MASIE and the Sea Ice Index</a> · <a href="https://forum.arctic-sea-ice.net/index.php/topic,417.150.html">the two CABs, on the forum</a></p>
+    <p class="note">Data: NSIDC Sea Ice Index v4 (G02135), daily concentration maps. Masks: Cryosphere Today (University of Illinois), picture adapted by Neven; NSIDC (Meier et al. 2007; NSIDC-0780, Meier and Stewart 2023; MASIE, G02186); IHO sea areas v3, Marine Regions, Flanders Marine Institute (CC BY 4.0).</p></details>
   <div class="panel-head" style="margin-top:2rem"><h2 id="sunlight-head">Extra sunlight</h2><span class="src">Our own estimate</span></div>
   <p class="intro">Ice sends most of the sunlight back; dark water takes nearly all of it in. So a sea that loses its ice early, when the sun is high, soaks up much more warmth. This shows how much more (or less) than normal, from 20 March to 22 September.</p>
   <div id="sunlight"></div>
@@ -50,7 +58,8 @@
 
 <script src="rows.js?v=5"></script>
 <script src="sunlight.js?v=2"></script>
-<script src="seas.js?v=8"></script>
+<script src="masks.js?v=4"></script>
+<script src="seas.js?v=9"></script>
 <script>
   fetch("charts/updated.txt", { cache: "no-store" })
     .then(r => r.ok ? r.text() : Promise.reject())

@@ -68,6 +68,17 @@ def year_chart(s, title, credit, name, status_key, status):
     status[status_key] = {"date": f"{last:%Y-%m-%d}", "value": round(float(today), 3), "rank_low": rank, "years": int(len(same))}
 
 
+def masie_seas(lines):
+    """MASIE's own numbers per sea, in the form of the files of regional.py, for masks_more.py (it counts the Gulf of St. Lawrence with Baffin Bay; the Baltic, the Yellow Sea and Cook Inlet are left out)"""
+    seas = ["beaufort_sea", "chukchi_sea", "east_siberian_sea", "laptev_sea", "kara_sea", "barents_sea", "greenland_sea", "baffin_bay", "canadian_archipelago", "hudson_bay", "central_arctic", "bering_sea", None, "sea_of_okhotsk"]
+    out = ["date," + ",".join(f"{n}_extent_km2" for n in seas if n)]
+    for l in lines:
+        p = [x.strip() for x in l.split(",")]
+        try: out.append(f"{dt.datetime.strptime(p[0], '%Y%j'):%Y-%m-%d}," + ",".join(str(round(float(v))) for n, v in zip(seas, p[2:16]) if n))
+        except (ValueError, IndexError): continue
+    if len(out) > 5000: Path("regional").mkdir(exist_ok=True); Path("regional/regional_seas_masie.csv").write_text("\n".join(out) + "\n")
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     status = {}
@@ -83,6 +94,7 @@ def main():
             except (ValueError, IndexError):
                 continue
         m = pd.Series(dict(rows)).sort_index()
+        masie_seas(lines)
         year_chart(m, "MASIE Arctic sea ice extent (4 km)", "Data: NSIDC/NIC MASIE-NH, Multisensor Analyzed Sea Ice Extent · Chart: ASIF Charts",
                    "MASIE extent.png", "masie", status)
     except Exception as e:

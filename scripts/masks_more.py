@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""The five masks of masks.py over the ice maps of other institutes, and the small charts "All seas at a glance" (regional.html, seas.js).
-
-A mask can only be laid over a map, not over a number. So this reads the daily maps:
-  bremen  AMSR2, ASI method, 6.25 km, University of Bremen (NetCDF), since July 2012
+"""The small charts "All seas at a glance" (regional.html, seas.js). First the official numbers per sea, each with the borders of the institute itself (regional.py and more_ice.py save the files):
+  nsi  NSIDC, borders of 2007, means of five days          osi  OSI SAF, borders of 2023          mas  MASIE, its own borders, extent only
+Then what we count ourselves, because the institute gives no numbers for those borders:
+  cdr     from the map behind NSIDC's official numbers, by masks.py: equal to NSIDC's total, every day (the name is from before 26 December 2026, when it was the climate record)
   masie   where the analysts of the US National Ice Center draw ice, 4 km, NSIDC G02186 (NetCDF), since 2006: ice or no ice, so extent only
-Every cell of such a map takes the sea of the 25 km cell of data/masks/masks25.npz it lies in; along the coast, where that cell is land, of the nearest sea.
-OSI SAF: its own numbers per sea, with its own mask (NSIDC 2023), from the file regional.py saves; its maps (1 MB a day since 1978) are not read yet.
+  bremen  AMSR2, ASI method, 6.25 km, University of Bremen (NetCDF), since July 2012. Bremen gives no numbers per sea. Its own total is adjusted to older satellites; over 5,261 days ours is 0.03 million
+          km2 away on average and 0.25 at most (checked 26 December 2026). The page says so.
+The rule (Freegrass, 26 December 2026): "Our Ice numbers have to match the official numbers", and "If it's not possible to get them right, explain it, but don't remove data".
+
+A mask can only be laid over a map, not over a number. For masie and bremen every cell takes the sea of the 25 km cell of data/masks/masks25.npz it lies in; along the coast, where that cell is land, of the nearest sea.
 JAXA: its server for the maps (G-Portal) does not answer GitHub's machines.
 
-Run from inside charts/, after masks.py. Writes masks/now-<source>.json (this year, every day) and masks/glance/<source>-<mask>.json (lowest, highest and the
+Run from inside charts/, after masks.py, regional.py and more_ice.py. Writes masks/now-<source>.json (this year, every day) and masks/glance/<source>-<mask>.json (lowest, highest and the
 average of the 2010s for every day of the year; changes once a year). `--history bremen` or `--history masie` reads all earlier years once, in the test lane
-(4 GB each), and writes masks/<source>/<mask>/<sea>.json, like masks/history/ for the climate record; in January `--history bremen 2026` for one year."""
+(4 GB each), and writes masks/<source>/<mask>/<sea>.json, like masks/history/; in January `--history bremen 2026` for one year."""
 import base64
 import concurrent.futures as cf
 import datetime as dt
@@ -24,8 +27,9 @@ import netCDF4
 import numpy as np
 from scipy.ndimage import distance_transform_edt
 
-from masks import KEYS, MASKS as FILE, OUT, SEAS, TMP, get
+from masks import KEYS, OUT, SEAS, TMP, get
 
+FILE = np.load(Path(__file__).resolve().parent.parent / "data/masks/masks25.npz")
 MASKS = {k: FILE[k] for k in FILE.files}          # read it once, before the work is shared out over several hands: they cannot read one file together
 
 BREMEN = "https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/n6250/netcdf/"
@@ -199,27 +203,27 @@ def recent(src, all_=False):
 OSI = ["central_arctic", "canadian_archipelago", "beaufort_sea", "chukchi_sea", "bering_sea", "east_siberian_sea", "laptev_sea", "kara_sea", "barents_sea", "greenland_sea", "baffin_bay", "gulf_of_st_lawrence", "hudson_bay", "sea_of_okhotsk"]
 
 
-OFFICIAL = {"osi": ("regional/regional_seas_osisaf.csv", "nsidc2023"), "nsi": ("regional/regional_seas_nsidc_5day_average.csv", "nsidc2007")}
+OFFICIAL = {"osi": ("regional/regional_seas_osisaf.csv", "nsidc2023"), "nsi": ("regional/regional_seas_nsidc_5day_average.csv", "nsidc2007"), "mas": ("regional/regional_seas_masie.csv", "masie")}
 
 
 def official(src):
-    """The numbers per sea that OSI SAF and NSIDC publish themselves (regional.py saves them), each with its own mask, in the form of the others. NSIDC's are means of five days."""
+    """The numbers per sea that OSI SAF, NSIDC and MASIE publish themselves (regional.py saves them), each with its own mask, in the form of the others. NSIDC's are means of five days."""
     file, mask = OFFICIAL[src]
     import csv
-    years, days = {}, {}; start = str(min(dt.date(dt.date.today().year, 1, 1), dt.date.today() - dt.timedelta(45))); num = lambda v: None if v in ("", "nan") else round(float(v) / 1000)
+    years, days = {}, {}; start = str(min(dt.date(dt.date.today().year, 1, 1), dt.date.today() - dt.timedelta(45))); num = lambda v: None if v in ("", "nan", None) else round(float(v) / 1000)
     with open(file) as f:
         for r in csv.DictReader(f):
-            v = [num(r[f"{n}_{q}_km2"]) for n in OSI for q in ("extent", "area")]; d = r["date"]
+            v = [num(r.get(f"{n}_{q}_km2", "")) for n in OSI for q in ("extent", "area")]; d = r["date"]
             if sum(x or 0 for x in v[::2]) < 2000: continue                          # a day without a measurement stands there as 0
             for q in (0, 1):
                 y = years.setdefault(d[:4], {"e": [[None] * 366 for _ in SEAS], "a": [[None] * 366 for _ in SEAS]})
                 for i in range(14): y["ea"[q]][i][nth(d)] = v[2 * i + q]
-            if d >= start and None not in v: days[d] = {mask: v}
+            if d >= start and v[::2].count(None) <= (src == "mas"): days[d] = {mask: v}
     day = max(days); n = nth(day); place = []
     for i in range(14):
         row = []
         for w, q in enumerate("ea"):
-            v = [years[y][q][i][n] for y in years if "1978" < y != day[:4] and years[y][q][i][n] is not None]; now = days[day][mask][2 * i + w]; row += [sum(x < now for x in v) + 1, sum(x == now for x in v), len(v) + 1, 0]
+            v = [years[y][q][i][n] for y in years if "1978" < y != day[:4] and years[y][q][i][n] is not None]; now = days[day][mask][2 * i + w]; row += [sum(x < now for x in v) + 1, sum(x == now for x in v), len(v) + 1, 0] if v and now is not None else [None] * 4
         place.append(row)
     (OUT / f"now-{src}.json").write_text(json.dumps({"place": {mask: place}, "days": days}, separators=(",", ":"))); print(f"[masks] {src}: newest", day)
     return years
@@ -233,7 +237,7 @@ def glance(src):
         for q in "ea":
             rows = []
             for s in SEAS:
-                h = {y: {q: own[y][q][s - 1]} for y in own} if own else json.loads((OUT / ("history" if src == "cdr" else src) / k / f"{s}.json").read_text()); ys = [y for y in h if "1978" < y < str(dt.date.today().year) and q in h[y]]
+                h = {y: {q: own[y][q][s - 1]} for y in own} if own else json.loads((OUT / ("history" if src == "cdr" else src) / k / f"{s}.json").read_text()); ys = [y for y in h if "1978" < y < str(dt.date.today().year) and q in h[y] and (src != "mas" or q == "e")]
                 if not ys: continue
                 span = [min(ys), max(ys)]
                 a = np.array([h[y][q] for y in ys], float); a[:, 59] = np.where(np.isnan(a[:, 59]), (a[:, 58] + a[:, 60]) / 2, a[:, 59])                  # 29 February: in other years the middle of its neighbours
@@ -249,7 +253,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "--history": history(*a[1:]); recent(a[1], True); glance(a[1])
     else:
-        for s in ("nsi", "cdr", "osi", "bremen", "masie"):
+        for s in ("nsi", "osi", "mas", "cdr", "bremen", "masie"):
             try:
                 if s in FIRST and not (OUT / s).exists(): continue                        # its history has not been counted yet
                 if s in FIRST: recent(s)

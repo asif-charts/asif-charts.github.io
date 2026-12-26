@@ -19,18 +19,18 @@
  {
   "date": "2026-12-26",
   "where": "Regional seas, all seas at a glance",
-  "what": "Our own count was simply called \"NSIDC\".",
+  "what": "Our own count per sea did not match NSIDC's numbers, and was called \"NSIDC\".",
   "found": "By asking whether every number on the site can be laid beside the official one.",
-  "why": "To show five kinds of borders we count the ice ourselves, from the climate record of NOAA and NSIDC. That record is made in another way than NSIDC's daily numbers and sees more ice, above all in the area. The button said only \"NSIDC\".",
+  "why": "To show five kinds of borders we count the ice ourselves. We counted another ice map of NSIDC, its climate record, than the one behind its official numbers. That record sees more ice, above all in the area. Along the coast a few dozen cells also belonged to the wrong sea or to none.",
   "effect": "The extent of a sea was close to NSIDC's own number, but the area was too high to compare: 3.08 against 2.82 million km² in the Central Arctic on 24 December.",
-  "fix": "The charts open with NSIDC's own numbers now. What we count ourselves says so.",
+  "fix": "All days since 1978 are counted again, from the right map and with NSIDC's own file of the borders. Every total is equal to NSIDC's, and every sea to the rounding. A day that doesn't match is not shown, and the check page compares it every day.",
   "page": [
    "Regional seas",
    "regional.html"
   ],
   "code": [
-   "seas.js",
-   "https://github.com/asif-charts/asif-charts.github.io/blob/main/seas.js"
+   "scripts/masks.py",
+   "https://github.com/asif-charts/asif-charts.github.io/blob/main/scripts/masks.py"
   ]
  },
  {
