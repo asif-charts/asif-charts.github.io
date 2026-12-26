@@ -1,0 +1,43 @@
+name: Film of El Niño (by hand)
+# The story on enso.html as a video of seven minutes, for the button "Download the film". Start it again after a change in the text (elnino.js), or once a year for the last chapter.
+# The film is not in the repository but with the releases (tag "films"), so it costs no room and no traffic of the website.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: film-elnino
+  cancel-in-progress: true
+jobs:
+  chapter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    strategy:
+      matrix:
+        n: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: site }
+      - run: |
+          pip install -q playwright
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          python3 -m http.server 8140 >/dev/null 2>&1 &
+          sleep 2; mkdir -p out; python tools/film/elnino.py chapter ${{ matrix.n }} out/1${{ matrix.n }}.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: "chapter-${{ matrix.n }}", path: out, retention-days: 3 }
+  join:
+    needs: chapter
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: site }
+      - uses: actions/download-artifact@v4
+        with: { path: parts, merge-multiple: true }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          pip install -q playwright
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          python tools/film/elnino.py join parts The_story_of_El_Nino.mp4; ls -la The_story_of_El_Nino.mp4
+          gh release view films >/dev/null 2>&1 || gh release create films --title "Films" --notes "Films made with the website, free to use in every classroom." --latest=false
+          gh release upload films The_story_of_El_Nino.mp4 --clobber

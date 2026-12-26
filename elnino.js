@@ -34,9 +34,10 @@
       [`...and at South America only ${m_(20)}. There the [c|cold water] comes up, with the food for all those fish.`, "1996-12-05", "1996-12-14", "peru"],
       ["Above the warmest water the air rises, and there the great [r|rains] fall. Every cloud in this film stands where it really rained.", "1996-12-01", "1996-12-16", "rain"],
       ["So the [a|wind] holds up a hill of [w|warm water]. And as long as it keeps blowing, the hill stays where it is.", "1996-12-05", "1996-12-14", "all"]] },
-    { name: "The push", head: "The wind turns around", src: `${S1.mc}, ${S1.nasa}, ${S1.godas}`, says: [
+    { name: "The push", head: "The wind turns around", src: `${a("https://www.atmos.albany.edu/facstaff/chris/9798ElNino.pdf", "Slingo 1998, on the two cyclones")}, ${S1.mc}, ${S1.nasa}, ${S1.godas}`, says: [
       ["That year the hill was very high. For more than a year the [w|warm water] had been piling up at Indonesia.", "1996-12-05", "1996-12-14", "west"],
-      ["And then, just before Christmas, the [a|wind] near Indonesia turned around.", "1996-12-14", "1997-01-04", "left"],
+      ["And then, just before Christmas, the [a|wind] near Indonesia turned around.", "1996-12-14", "1996-12-25", "left"],
+      ["Two cyclones were turning there at the same time, one north and one south of the equator. Between them the [a|wind] was swept along, towards America.", "1996-12-25", "1997-01-04", "left"],
       ["In March it did so again, and much harder. For weeks it blew the wrong way: towards America.", "1997-03-01", "1997-03-14", "left"],
       ["That was the push. A wave left for America. Not over the sea, but inside it.", "1997-03-14", "1997-03-30", "wave", { tag: 1 }],
       ["From a ship you wouldn't notice a thing. On top the wave is no higher than your hand is long.", "1997-03-30", "1997-04-12", "wave", { tag: 1 }],
@@ -67,9 +68,10 @@
       ["In May the [a|trade winds] came back, and blew the thin warm layer away.", "1998-04-20", "1998-05-22", "midcold"],
       [`At one place the sea became <b>${us ? "14 °F" : "8 °C"} colder in thirty days</b>. That is ten times faster than normal.`, "1998-05-22", "1998-06-14", "midcold"],
       ["El Niño was gone. In his place came his [c|cold] sister: La Niña.", "1998-06-14", "1998-08-20", "all"]] },
-    { name: "Now", head: "And this one?", src: `${S1.godas}, the newest days are from December 2026`, says: [
-      ["Now our own. This was December 2025. The hill stood at Indonesia, where it belongs.", "2025-12-01", "2025-12-14", "all", { film: "2026", norm: 1 }],
-      [`In spring the waves came again. In May the [c|cold] lay ${m_(100)} deep at South America, just as in 1997.`, "2026-03-20", "2026-05-14", "east", { film: "2026", norm: 1 }],
+    { name: "Now", head: "And this one?", src: `${a("https://weather.com/news/climate/news/2026-04-08-super-el-nino-forecast-2026-hurricane-season-summer-winter", "The Weather Channel")} and ${a("https://weatherwest.com/archives/43818", "Weather West")} on the cyclones of April 2026, ${S1.godas}, the newest days are from December 2026`, says: [
+      ["Now to today's El Niño. In December 2025 the hill still stood at Indonesia, where it belongs.", "2025-12-01", "2025-12-14", "all", { film: "2026", norm: 1 }],
+      ["In April came the push. This time there were three cyclones at once, on both sides of the equator, and the [a|wind] turned around.", "2026-03-30", "2026-04-18", "left", { film: "2026" }],
+      [`The wave crossed the ocean. In May the [c|cold] lay ${m_(100)} deep at South America, just as in 1997.`, "2026-04-18", "2026-05-14", "east", { film: "2026", norm: 1 }],
       ["The [a|trade winds] got weaker and weaker, and the [r|rain] left Asia. It's the same story all over again.", "2026-05-14", "2026-11-10", "all", { film: "2026" }],
       ["At the beginning of December 2026 the white line lay flat, from Asia to America. The hill is gone.", "2026-11-16", "2026-12-06", "all", { film: "2026", norm: 1 }],
       ["How long will it last? Nobody knows. But you know where to look now: under the middle of the ocean. When the white line rises there, the end has begun.", "2026-12-01", "newest", "all", { film: "2026" }]] }];
