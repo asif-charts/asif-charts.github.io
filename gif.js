@@ -1,4 +1,5 @@
 // Makes a GIF in the page, for globe.js and hycom.js: 256 colours chosen from a few of its own pictures (median cut), then the usual LZW.
+// flat: true keeps the first of the sure colours without the light pattern (a plain background)
 // makeGif({ W, H, n, pic: async i => the pixels (RGBA), wait: i => hundredths of a second, taste: [some pictures], still: true to leave out what did not change, sure: [colours that always get a place], said: part => {} }) gives a Blob
 (() => {
   // colours are counted in steps of 4 (64 a channel): in steps of 8 a smooth map gets bands. n: a list of keys with their counts
@@ -14,7 +15,7 @@
     const { W, H, n } = o, out = [], parts = [], w16 = v => out.push(v & 255, v >> 8), most = o.still ? 255 : 256, pal = [...(o.sure || []), ...colours(o.taste, most - (o.sure || []).length)].slice(0, 256), near = new Int16Array(262144).fill(-1); let last = null;
     for (const c of "GIF89a") out.push(c.charCodeAt(0)); w16(W); w16(H); out.push(247, 0, 0); for (const c of pal) out.push(...c); out.push(33, 255, 11, ...[..."NETSCAPE2.0"].map(c => c.charCodeAt(0)), 3, 1, 0, 0, 0);
     for (let i = 0; i < n; i++) { const d = await o.pic(i), q = new Uint8Array(W * H);
-      for (let y = 0, j = 0, p = 0; y < H; y++) for (let x = 0; x < W; x++, j++, p += 4) { const e0 = DOT[(y & 3) << 2 | x & 3], c = v => v < 0 ? 0 : v > 255 ? 255 : v, r = c(d[p] + e0), g = c(d[p + 1] + e0), b = c(d[p + 2] + e0), k = KEY(r, g, b); let v = near[k]; if (v < 0) { let best = 1e9; for (let z = 0; z < most; z++) { const e = (pal[z][0] - r) ** 2 + 1.5 * (pal[z][1] - g) ** 2 + (pal[z][2] - b) ** 2; if (e < best) { best = e; v = z; } } near[k] = v; } q[j] = v; }
+      for (let y = 0, j = 0, p = 0; y < H; y++) for (let x = 0; x < W; x++, j++, p += 4) { if (o.flat) { const u = o.sure[0]; if (d[p] === u[0] && d[p + 1] === u[1] && d[p + 2] === u[2]) { q[j] = 0; continue; } } const e0 = DOT[(y & 3) << 2 | x & 3], c = v => v < 0 ? 0 : v > 255 ? 255 : v, r = c(d[p] + e0), g = c(d[p + 1] + e0), b = c(d[p + 2] + e0), k = KEY(r, g, b); let v = near[k]; if (v < 0) { let best = 1e9; for (let z = 0; z < most; z++) { const e = (pal[z][0] - r) ** 2 + 1.5 * (pal[z][1] - g) ** 2 + (pal[z][2] - b) ** 2; if (e < best) { best = e; v = z; } } near[k] = v; } q[j] = v; }
       const now = q.slice(); if (o.still && last) for (let j = 0; j < q.length; j++) if (q[j] === last[j]) q[j] = 255;
       out.push(33, 249, 4, o.still ? last ? 5 : 4 : 4); last = now; w16(o.wait(i)); out.push(o.still ? 255 : 0, 0, 44); w16(0); w16(0); w16(W); w16(H); out.push(0); lzw(q, out); parts.push(new Uint8Array(out)); out.length = 0; o.said?.((i + 1) / n); await new Promise(r => setTimeout(r)); }
     parts.push(new Uint8Array([59])); return new Blob(parts, { type: "image/gif" });
