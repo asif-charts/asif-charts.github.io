@@ -16,8 +16,8 @@
    },
    {
     "what": "Map of the Arctic: the same look as the weather map and HYCOM",
-    "note": "One bar at the bottom, with the speed of the water and the place under your mouse, and in full screen the same menu.",
-    "more": "In full screen you can now switch the names, the rivers and the currents on and off, in the menu. The menu can slide away there too.",
+    "note": "One bar at the bottom, with the speed of the water, the depth of the sea and the place under your mouse, and in full screen the same menu.",
+    "more": "In full screen you can now switch the names, the rivers and the currents on and off, in the menu. The menu can slide away there too. On land you see how high it is.",
     "page": "map.html"
    },
    {
