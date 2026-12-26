@@ -152,3 +152,16 @@
   for (const e of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(e, stop, { once: true, passive: true });
   setTimeout(stop, 6000);
 })();
+
+// "Double click for full screen": every kind of map says it once to a new visitor, a few seconds long, and never again; who has been in full screen once doesn't see it on the other maps either (Freegrass, 26 December 2026).
+// Only with a mouse: a phone has no double click. Never in the film of El Niño (filmClock)
+(function () {
+  if (window.filmClock || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const KEY = "asif-full-hint", KINDS = [".gl-stage", ".hy-stage", ".at-stage", ".us-map", ".en-stage", ".anim-view"]; let known; try { known = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return; }
+  const keep = v => { known = v; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { } }; if (known === "done") return;
+  let pill = null, met = new Set(); const away = () => { if (!pill) return; const p = pill; p.classList.remove("show"); setTimeout(() => { p.remove(); if (pill === p) pill = null; }, 700); };
+  document.addEventListener("fullscreenchange", () => { if (document.fullscreenElement) { keep("done"); away(); clearInterval(look); eye.disconnect(); } });
+  const eye = new IntersectionObserver(list => list.forEach(q => { const el = q.target, kind = el.dataset.fullHint; clearTimeout(el.hintAt); if (q.intersectionRatio < .5 || known === "done" || known.includes(kind)) return;
+    el.hintAt = setTimeout(() => { if (pill || known === "done" || known.includes(kind) || document.fullscreenElement) return; keep([...known, kind]); pill = document.createElement("div"); pill.className = "full-hint"; pill.setAttribute("aria-hidden", "true"); pill.textContent = "Double click for full screen"; el.append(pill); const p = pill; requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add("show"))); setTimeout(() => { if (pill === p) away(); }, 6000); }, 2500); }), { threshold: [0, .5, .9] });
+  const find = () => KINDS.forEach(k => { if (!known.includes(k)) document.querySelectorAll(k).forEach(el => { if (!met.has(el)) { met.add(el); el.dataset.fullHint = k; eye.observe(el); } }); }), look = setInterval(find, 1000); setTimeout(() => clearInterval(look), 30000); find();      // the maps are put on the page by their own scripts, a little later
+})();

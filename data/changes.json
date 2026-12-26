@@ -3,6 +3,12 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "The maps tell new visitors about full screen",
+    "note": "\"Double click for full screen\" appears on a map for a few seconds, the first time you see it.",
+    "more": "Every kind of map says it once. If you have been in full screen before, you won't see it again. On a phone it doesn't appear, because a double click doesn't work there.",
+    "page": "weather.html#map"
+   },
+   {
     "what": "The short daily text for the forum: no old numbers",
     "note": "When an institute has no new day yet, the text says \"No data\" with its name.",
     "more": "It used to give the number of the day before, with that date behind it, and that was easy to miss. The other numbers and sentences come from the newest day only.",
