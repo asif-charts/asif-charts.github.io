@@ -3,6 +3,12 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "With or without snow, on all the ice maps",
+    "note": "One click changes every map on the page, and your choice is kept.",
+    "more": "The button used to work on the large map only. Without snow you see the mountains, the forests and the tundra. The nine small maps of earlier years are always without it.",
+    "page": "maps.html"
+   },
+   {
     "what": "The ice maps lie on real land, with the snow of the day",
     "note": "The changes of a week and a year, the concentration, the drift, the buoys, the ice type and the age of the ice have the same good map under them now.",
     "more": "The land is NASA's photo with the light of NOAA's height map on it, and the snow comes from the daily map of the US National Ice Center. The map of the age of the ice has the snow of its own week, and Greenland lies at the bottom now, as on all our maps. The ice data and the numbers under the maps are the same as before; only the drawing is new, with the edges between the 25 kilometre squares made smooth. The nine small maps of earlier years show the land without snow, because we don't have the snow of 1980.",
