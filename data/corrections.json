@@ -7,8 +7,14 @@
   "why": "The 0.05% was measured on the whole map. When the map is cut into seas, our borders miss narrow strips along the coast.",
   "effect": "Only the sentence was wrong, for about an hour and a half. The numbers did not change, and MASIE's own borders show MASIE's own numbers.",
   "fix": "The sentence now gives the difference on all 7,247 days from 2006 to 2025.",
-  "page": "regional.html#seas",
-  "code": "https://github.com/asif-charts/asif-charts.github.io/commits/main/seas.js"
+  "page": [
+   "Regional seas",
+   "regional.html#seas"
+  ],
+  "code": [
+   "seas.js",
+   "https://github.com/asif-charts/asif-charts.github.io/blob/main/seas.js"
+  ]
  },
  {
   "date": "2026-12-26",
