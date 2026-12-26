@@ -113,7 +113,7 @@ def same_story(a, b):
 
 
 # Noise that matches the search words but isn't news about the subject
-BLOCK_SOURCES = {"maxpreps", "fws.gov", "zillow", "tripadvisor", "eventbrite", "yelp", "etsy", "amazon.com", "ebay", "change.org", "britannica"}
+BLOCK_SOURCES = {"maxpreps", "fws.gov", "zillow", "tripadvisor", "eventbrite", "yelp", "etsy", "amazon.com", "ebay", "change.org", "britannica", "howl.link", "notrickszone", "wattsupwiththat", "climatedepot", "infomance", "newscord", "tradingview", "newsbreak", "biggo"}
 BLOCK_WORDS = {"basketball", "football", "soccer", "volleyball", "hockey", "baseball", "softball", "wrestling",
                "obituary", "obituaries", "real estate", "for sale", "coupon", "horoscope", "recipe", "national park lodge",
                "glacier national park hotel", "wolfpack", "varsity", "playoff"}
@@ -123,6 +123,27 @@ BLOCK_WORDS = {"basketball", "football", "soccer", "volleyball", "hockey", "base
 # rank as a "top story" (seen 21 Dec 2026)
 BLOCK_STARTS = ("letters:", "letter:", "letters to the editor", "letter to the editor", "your letters", "readers' letters",
                 "reader letters", "opinion roundup", "crossword", "quiz:", "puzzle")
+
+
+# The search machines also send what only has the words somewhere in the text: on 26 December 2026 the top stories were crocodiles, a former prime minister and "It's a bag full of assurances".
+# So the headline itself has to be about it, and politics stay out (a rule of the site)
+ICE_TITLE = re.compile(r"\b(sea[- ]ice|arctic|antarctic\w*|glaci\w+|ice[- ](sheets?|shel(f|ves)|caps?|cores?|loss|melt\w*|ages?|cover|free|fields?)|icebergs?|melting ice|greenland\w*|svalbard|permafrost|cryosphere|snow(pack|melt|pack|s|fall| cover)?|"
+                       r"polar (bears?|regions?|vortex|night|station|research\w*)|(north|south) pole|himalaya\w*|meltwater|sea[- ]levels?|narwhals?|walrus\w*|penguins?|thwaites|beaufort sea|barents sea)\b", re.I)
+CLIMATE_TITLE = re.compile(r"\b(climate|warming|el ni[nñ]o|la ni[nñ]a|enso|heat ?waves?|(record|extreme) (heat|warmth|rain\w*|low|high)|hottest|warmest|emissions?|co2|carbon dioxide|methane|greenhouse gas\w*|ocean (heat|temperatures?)|coral\w*|wildfires?|droughts?|floods?|flooding|geoengineering)\b", re.I)
+NATURE_TITLE = re.compile(r"\b(species|wildlife|biodivers\w*|ecosystems?|forests?|\w*deforest\w*|coral\w*|reefs?|extinct\w*|animals?|birds?|whales?|fish\w*|insects?|bees?|amazon|habitats?|nature)\b", re.I)
+POLITICS = re.compile(r"\b(trump|biden|white house|president|prime minister|ministers?|parliament|senat\w+|congress|republicans?|democrats?|elections?|nato|military|navy|army|troops|tariffs?|annex\w*|sovereignty|pleads?|guilty|court|lawsuits?|police|stocks?|shares|nasdaq|drugs?|birthday|market cap|otc|investors?|motorsport|truckwash)\b", re.I)
+THIN = re.compile(r"^(dear editor|op-?ed|commentary-|opinion:)|filepic|^[\w .']{3,24} extreme weather$", re.I)
+
+
+def about(it, kind):
+    t = it.get("title", "")
+    if THIN.search(t) or len(t.split()) < 4 or POLITICS.search(t): return False
+    return bool({"news": ICE_TITLE, "climate": CLIMATE_TITLE, "nature": NATURE_TITLE}.get(kind, re.compile("")).search(t) or ICE_TITLE.search(t))
+
+
+def weight(x):
+    """how much a story belongs at the top of this site: the ice first, then the climate, and a story that many outlets tell counts more"""
+    t = x.get("title", ""); return (4 if ICE_TITLE.search(t) else 0) + (2 if CLIMATE_TITLE.search(t) else 0) + 1.5 * (min(x.get("outlets", 1), 6) - 1)
 
 
 def is_noise(it):
@@ -474,7 +495,7 @@ def main():
                 seen.add(key)
                 unique.append(it)
         if kind != "research":
-            unique = cluster([u for u in unique if not is_noise(u)])
+            unique = cluster([u for u in unique if not is_noise(u) and (kind == "tara" or about(u, kind))])
             for st in unique:
                 st["topic"] = kind
             unique.sort(key=lambda x: (x.get("time") or x["date"], x["outlets"]), reverse=True)
@@ -492,15 +513,17 @@ def main():
                 except Exception as e:
                     print(f"[reading] DOI {it['doi']} failed: {e}")
     out["picks"] = picks["sections"]
-    # Top stories: the biggest stories of the last few days across all topics,
-    # ranked by how many different outlets cover them, then by date.
+    # Top stories: the ice first, then the climate, and what many outlets write about (weight()).
     recent = []
     newest = max((x["date"] for k in TOPIC_LABELS for x in out.get(k, []) if x.get("date")), default="")
-    for k in TOPIC_LABELS:
+    for k in ("news", "climate", "nature"):
         for x in out.get(k, []):
-            if x.get("date") and newest and (pd_date(newest) - pd_date(x["date"])).days <= 3:
+            if x.get("date") and newest and (pd_date(newest) - pd_date(x["date"])).days <= 5:
                 recent.append(x)
-    out["top"] = sorted(recent, key=lambda x: (x.get("outlets", 1), x["date"]), reverse=True)[:12]
+    top, per = [], {}
+    for x in sorted((x for x in recent if weight(x) >= 3.5), key=lambda x: (weight(x), x["date"]), reverse=True):
+        if per.get(x["source"], 0) < 2: per[x["source"]] = per.get(x["source"], 0) + 1; top.append(x)      # no paper more than twice
+    out["top"] = top[:12] or old.get("top", [])
     out["topics"] = TOPIC_LABELS
     try:
         enrich_news(out)

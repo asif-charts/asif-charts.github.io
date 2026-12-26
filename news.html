@@ -6,7 +6,7 @@
 <title>News and research | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="News, new research papers and good reads about Arctic sea ice and the cryosphere.">
-<link rel="stylesheet" href="style.css?v=20261310">
+<link rel="stylesheet" href="style.css?v=20261311">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=4"></script>
 </head>
@@ -63,7 +63,7 @@
       </section>`).join("");
     // Only what members share in the ice and science boards is shown: the other boards (AI, politics, money) are not this site's subject.
     const topics = Object.assign({ top: "Top stories", shared: "Shared on the forum" }, d.topics || { news: "Ice & cryosphere" });
-    const notes = { top: "The biggest stories of the last few days, ranked by how many news outlets are covering them. Click the number to see them all.",
+    const notes = { top: "The last few days: the ice first, then the climate, and what many news outlets write about counts more. Click the number to see them all.",
                     shared: "Articles that forum members posted in the ice, climate and science threads, newest first." };
     const asItem = a => ({ title: a.title, url: a.url, source: a.site, date: (a.date || "").slice(0, 10), time: a.date, via: a.post, topic: a.topic, image: a.image, summary: a.summary });
     d.shared = (window.__shared || []).map(asItem);

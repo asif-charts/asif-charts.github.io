@@ -9,6 +9,18 @@
     "page": "weather.html#map"
    },
    {
+    "what": "A chart says so when its source is silent",
+    "note": "When an institute's server doesn't answer, the chart now shows a notice after a few days.",
+    "more": "Before, only a source that answered with old data was noticed. Now the last date is kept and counted from, for every source on the site. The list of all sources and their last day is on the page with links.",
+    "page": "links.html"
+   },
+   {
+    "what": "News: better top stories",
+    "note": "The headline has to be about the ice or the climate now, and politics stay out.",
+    "more": "The search machines also send articles that only have the words somewhere in the text. This night the top stories were crocodiles and a former prime minister. Now the ice comes first, then the climate, and a story that many outlets tell counts more.",
+    "page": "news.html"
+   },
+   {
     "what": "Drifting buoys: a film",
     "note": "More than a hundred buoys that drift with the ice, day by day, with their speed and their temperature.",
     "more": "Point at a buoy for its speed, click it for its whole story. The list under it is short now, with a button for the rest, and a barometer that says something very different from the buoys around it gets a question mark.",

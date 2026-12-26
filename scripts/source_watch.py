@@ -31,7 +31,6 @@ IMAGES = {
     "bremen": ("University of Bremen AMSR2 maps", "https://seaice.uni-bremen.de/data/amsr2/today/Arctic_AMSR2_nic.png", 4),
     "cpc_ao": ("NOAA CPC Arctic Oscillation graphs", "https://www.cpc.ncep.noaa.gov/products/precip/CWlink/daily_ao_index/ao.obs.gif", 5),
     "seaice_de": ("seaice.de AMSR2 leads animation", "https://seaice.de/AMSR2_Central_Arctic_SIC-LEADS.gif", 4),
-    "tara_map": ("meereisportal Tara expedition map", "https://data.meereisportal.de/maps/buoys/X/exped_map_Tara_Polaris_1_2026.png", 5),
 }
 
 
@@ -68,6 +67,9 @@ DATA = {
 }
 
 
+KNOWN = {"tara_buoys": "2026-12-23"}  # read off the charts: the script had lost the date when AWI's server stopped answering
+
+
 def last_modified(url):
     for method in ("HEAD", "GET"):
         try:
@@ -100,6 +102,10 @@ def main():
                 entry.update({"last": f"{when:%Y-%m-%d}", "age_days": round(age, 1), "stale": age > max_age})
         except Exception as e:
             entry.update({"last": None, "stale": False, "note": "not reached at the last check"})
+            known = old.get(key, {}).get("last") or KNOWN.get(key)  # a source that doesn't answer keeps its last date, so an old chart can't pass for a new one
+            if known:
+                age = (now - pd.Timestamp(known)).total_seconds() / 86400
+                entry.update({"last": known, "age_days": round(age, 1), "stale": age > max_age})
         prev = old.get(key, {})
         if prev.get("stale") and entry.get("stale") is False and entry.get("last"):
             entry["resumed"] = f"{now:%Y-%m-%d}"

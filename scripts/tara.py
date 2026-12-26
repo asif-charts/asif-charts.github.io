@@ -99,7 +99,7 @@ def polar_xy(lat, lon, lon0):
 
 def drift_chart(tracks):
     lon0 = np.mean([t["df"]["lon"].iloc[-1] for t in tracks.values()])
-    fig, ax = plt.subplots(figsize=(9, 8))
+    fig, ax = plt.subplots(figsize=(10, 7.5))
     style(ax, "Tara Polar Station: buoy drift since deployment")
     all_x, all_y = [], []
     for i, (buoy, tr) in enumerate(tracks.items()):
@@ -114,6 +114,8 @@ def drift_chart(tracks):
         all_x += list(x); all_y += list(y)
     pad = 60
     xmin, xmax, ymin, ymax = min(all_x) - pad, max(all_x) + pad, min(all_y) - pad, max(all_y) + pad
+    if xmax - xmin < 1.35 * (ymax - ymin):  # a wide map, so the picture has no empty side
+        mid, half = (xmin + xmax) / 2, 1.35 * (ymax - ymin) / 2; xmin, xmax = mid - half, mid + half
     # graticule
     for lat in np.arange(70, 90, 0.5):
         lons = np.linspace(lon0 - 40, lon0 + 40, 400)
@@ -135,7 +137,7 @@ def drift_chart(tracks):
     ax.legend(loc="upper left", frameon=True, fontsize=9)
     ax.text(0.99, 0.99, "○ start   ● latest position\nNorth Pole is up", transform=ax.transAxes, fontsize=8, color=INK,
             ha="right", va="top", bbox=dict(facecolor="white", edgecolor="none", alpha=0.85))
-    credit(fig)
+    ax.text(1, -0.015, CREDIT, transform=ax.transAxes, ha="right", va="top", fontsize=8, style="italic", color=INK)
     fig.savefig(OUT / "Tara drift.png", dpi=150, bbox_inches="tight", facecolor="white")
     plt.close(fig)
 
@@ -230,8 +232,10 @@ def main():
         if ctd is not None and "salinity_at_10m (psu)" in ctd:
             ocean_chart(ctd, buoy)
         print(f"[Tara] {buoy} ({kind}): latest {status[-1]['time']}")
-    if tracks:
-        drift_chart(tracks)
+    if not status:
+        print("[Tara] nothing could be read: the charts and the last positions stay as they are")
+        return
+    drift_chart(tracks)
     (OUT / "tara_status.json").write_text(json.dumps(status, indent=1))
 
 

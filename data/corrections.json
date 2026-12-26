@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-26",
+  "where": "Tara Polar Station, all charts",
+  "what": "The charts stood still at 23 December, and the page did not say so.",
+  "found": "While going through the older pages one by one.",
+  "why": "The server of the Alfred Wegener Institute with the measurements stopped answering. Our script then saved an empty list of positions, and the check for old data took a missing date for a good one.",
+  "effect": "The numbers in the charts were right, but they were older than a visitor could think. The positions at the top of the page were gone.",
+  "fix": "When a source does not answer, its last date is kept and counted from. After four days a chart of Tara says by itself that it is paused. This goes for every source on the site.",
+  "page": [
+   "Tara Polar Station",
+   "tara.html"
+  ],
+  "code": [
+   "scripts/source_watch.py",
+   "https://github.com/asif-charts/asif-charts.github.io/blob/main/scripts/source_watch.py"
+  ]
+ },
+ {
   "date": "2026-12-25",
   "where": "Regional seas, the numbers of OSI SAF",
   "what": "On 151 days between 1984 and 1988 the ice of every sea stood at zero.",
