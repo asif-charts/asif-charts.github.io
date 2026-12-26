@@ -3,6 +3,12 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "The weather map opens as a globe",
+    "note": "You see the Earth as from space now, with Greenland down, and you turn it with your mouse or finger.",
+    "more": "The flat map of before is still there: open Projection in the menu and choose Stereographic. Your browser remembers what you choose. Old links open the way they always did.",
+    "page": "weather.html#map"
+   },
+   {
     "what": "El Niño: the forecast of five models",
     "note": "Every run of the five North American climate models in one chart, for the middle of the Pacific and for the coast of Peru.",
     "more": "It takes the place of a picture from NOAA with one model. The numbers come from the NMME, once a month, around the 8th.",

@@ -31,7 +31,7 @@
     <section class="card"><h2>Looking back</h2><p>Under "Look back" you play the last week, two weeks, a month, or days of your own choice. It is the same map: push it around, zoom in on a storm, and make a GIF of it. These are not forecasts but the first hours of every run of NOAA's model, so close to what really happened. The archive holds the last three months.</p></section>
     <section class="card"><h2>How to use it</h2><p>Drag the map wherever you like. A click plays or pauses, a double click is full screen. After a click the wheel of your mouse zooms in on the place you point at; on a phone two fingers do. Dragging never turns the map. For that there is the compass: drag it round. A click puts the map the usual way up, in the Arctic with Greenland down, and a double click puts north up. The pin keeps the place you like best: the map opens there from then on.</p></section>
     <section class="card"><h2>Other maps of the world</h2><p>Under "Projection" you find eight other ways to lay the ball flat: a globe, five maps of the whole world, one with the oceans in one piece, a cone and a butterfly. On the globe and the ocean map you can turn the Earth any way you like. On the others left and right turns the Earth, and north stays up. A link and the pin remember your choice.</p></section>
-    <section class="card"><h2>Why not a normal world map?</h2><p>You can't lay a ball flat without stretching it somewhere. Most maps on the internet stretch the north: Greenland looks as big as Africa, but Africa is fourteen times bigger, and the North Pole isn't even on the map. This one is drawn again for every place you look at. The method is called stereographic, and it is more than two thousand years old.</p></section>
+    <section class="card"><h2>Why not a normal world map?</h2><p>You can't lay a ball flat without stretching it somewhere. Most maps on the internet stretch the north: Greenland looks as big as Africa, but Africa is fourteen times bigger, and the North Pole isn't even on the map. That's why this one opens as a globe: the Earth as you see it from space. Do you want to see more of the Earth at once? Under "Projection" you find flat maps too.</p></section>
     <section class="card"><h2>The weather</h2><p>A map every three hours: two days back, five days ahead. Four weather models make their own forecast: NOAA (America), ECMWF (Europe), Canada and the UK. Switch between them. Where they agree, the forecast is more certain; where they don't, wait and see.</p></section>
     <section class="card"><h2>The sea</h2><p>Currents and water temperature from NOAA's ocean model RTOFS, a map a day, also under the ice. It shows the great streams and their eddies, not the tides. The temperature anomaly is NOAA's OISST, made from satellites, buoys and ships: a year of maps, against the normal of 1971 to 2000. The wave period comes from NOAA's wave model. For the currents of the Arctic from close by there is the <a href="map.html">map of the Arctic</a>.</p></section>
     <section class="card"><h2>The gases, smoke and dust</h2><p>From NASA's GEOS-CF, once a day, five days ahead. NASA calls it a test. It is a model that works with weather, emissions and satellites: good for seeing where the air goes, not for reading the exact amount at one spot.</p></section>
@@ -144,8 +144,8 @@
 <script src="rows.js?v=5"></script>
 <script src="floatmenu.js?v=3"></script>
 <script src="gif.js?v=3"></script>
-<script src="projections.js?v=1"></script>
-<script src="moving.js?v=31"></script>
+<script src="projections.js?v=2"></script>
+<script src="moving.js?v=32"></script>
 <script>
   // The forecast in words: from forecast.py in the asif-gifs repository.
   fetch("https://freegrasss.github.io/asif-gifs/forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {

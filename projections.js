@@ -13,10 +13,10 @@
   const world = o => ({ kind: "world", ...o, f: (x, y, z) => { const [a, b] = o.flat(atan2(x, z), asin(S1(y))); return [a, b, 1, 1]; }, i: (x, y) => { const q = o.round(x, y); return !q || abs(q[0]) > PI + 1e-6 || abs(q[1]) > HP + 1e-6 ? null : ball(q[0], q[1]); },
     F: `${o.glF} vec4 fwd(vec3 p){ vec2 q = ll(p); return vec4(flat2(q.x, q.y), 1., 1.); }`, I: `${o.glI} vec4 inv(vec2 q){ vec3 s = round2(q); if (s.z < .5 || abs(s.x) > PI || abs(s.y) > HP) return ${OUT}; return vec4(onball(s.x, s.y), 1.); }` });
   const P = {
-    S: { n: "Stereographic", x: "The standard: the place you look at has its true shape, and the map has no edge.", kind: "free", box: null, home: [-45, 90, 1.25],
+    S: { n: "Stereographic", x: "The place you look at has its true shape, and the map has no edge: you see far more than half the Earth.", kind: "free", box: null, home: [-45, 90, 1.25],
       f: (x, y, z) => { const k = 2 / max(.02, 1 + z); return [x * k, y * k, k, z > -.9 ? 1 : 0]; }, i: (x, y) => { const d = x * x + y * y; return [4 * x / (4 + d), 4 * y / (4 + d), (4 - d) / (4 + d)]; },
       F: `vec4 fwd(vec3 p){ float k = 2. / max(.02, 1. + p.z); return vec4(p.xy * k, k, smoothstep(-.96, -.9, p.z)); }`, I: `vec4 inv(vec2 q){ float d = dot(q, q); return vec4(4. * q, 4. - d, 4. + d) / (4. + d); }` },
-    O: { n: "Globe", x: "The Earth as you see it from space (orthographic).", kind: "free", box: [0, 0, 1, 1], home: [-45, 72, .92], disc: 1,
+    O: { n: "Globe", x: "The standard: the Earth as you see it from space (orthographic).", kind: "free", box: [0, 0, 1, 1], home: [-45, 72, .92], disc: 1,
       f: (x, y, z) => [x, y, 1, z > 0 ? 1 : 0], i: (x, y) => { const d = x * x + y * y; return d > 1 ? null : [x, y, sqrt(1 - d)]; },
       F: `vec4 fwd(vec3 p){ return vec4(p.xy, 1., smoothstep(0., .06, p.z)); }`, I: `vec4 inv(vec2 q){ float d = dot(q, q); return d > 1. ? ${OUT} : vec4(q, sqrt(1. - d), 1.); }` },
     A: (() => { const R = 2 * Math.SQRT2 / PI, th = p => { const k = PI * sin(p); let t = p; if (abs(p) > HP - 1e-5) return p > 0 ? HP : -HP; for (let n = 0; n < 12; n++) t -= (2 * t + sin(2 * t) - k) / max(1e-4, 2 + 2 * cos(2 * t)); return t; };
@@ -62,5 +62,5 @@
         I: `${G} vec4 inv(vec2 q){ for (int j = 0; j < 32; j++) { vec4 t = wT[j]; vec2 u = q - t.zw, s = vec2(t.x * u.x + t.y * u.y, t.x * u.y - t.y * u.x) / dot(t.xy, t.xy); if (dot(s, s) > 4.) continue; vec3 w = normalize(wB[j] * vec3(s, 1.)); if (which(w) == j) return vec4(w, 1.); } return ${OUT}; }`,
         set: (gl, u) => { gl.uniformMatrix3fv(u("wB[0]") ?? u("wB"), false, new Float32Array(faces.flatMap(f => [...f.e, ...f.n, ...f.c]))); gl.uniform4fv(u("wT[0]") ?? u("wT"), new Float32Array(faces.flatMap(f => f.t))); gl.uniform3fv(u("wN[0]") ?? u("wN"), new Float32Array(N.flat())); } }; })() };
   for (const p of Object.values(P)) { if (p.F) { p.F = LL + p.F; p.I = LL + p.I; } }
-  (typeof window === "undefined" ? globalThis : window).asifProjections = P;
+  (typeof window === "undefined" ? globalThis : window).asifProjections = { O: P.O, ...P };      // the globe first: it is the standard
 })();
