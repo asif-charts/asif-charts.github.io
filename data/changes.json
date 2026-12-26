@@ -3,6 +3,12 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "Weather map: currents deep in the sea",
+    "note": "Under Currents you can now go down, from the surface to 100 metres, 400 metres, 1 kilometre and 2 kilometres.",
+    "more": "The great streams go on far below the surface, and in the Arctic you see the warm water from the Atlantic follow the edge of the deep basins. Dark grey is land, or a place where the sea isn't that deep. A map a day from NOAA's ocean model RTOFS, five days ahead.",
+    "page": "weather.html#cur400/-45,72,0.92,0,O/72/air-ice"
+   },
+   {
     "what": "El Niño: the story in 3D, and full screen",
     "note": "The Pacific cut open at the equator, with a camera that goes to the place the sentence is about.",
     "more": "The land and the sea floor are real, from NOAA. The water, the clouds and the wind are drawn, and they do what the text says, sentence by sentence. In full screen you can use the space bar and the arrow keys. The measured water and the four globes go full screen too. The whole text with its sources is still under it.",
