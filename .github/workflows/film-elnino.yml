@@ -3,6 +3,8 @@ name: Film of El Niño (every month, or by hand)
 # The film is not in the repository but with the releases (tag "films"), so it costs no room and no traffic of the website.
 on:
   workflow_dispatch:
+    inputs:
+      voice: {description: "With the voice (voice-elnino.zip)? yes or no", default: "no"}      # Freegrass, 26 December 2026: "The voice is good, but the reading sucks"
   schedule:
     - cron: '23 2 16 * *'          # the last chapter grows with the newest days; the words are written by hand in elnino.js
 permissions:
@@ -24,7 +26,7 @@ jobs:
         run: |
           pip install -q playwright
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter && fc-match Inter          # the font of the website
-          gh release download films -p voice-elnino.zip -R ${{ github.repository }} && unzip -q voice-elnino.zip -d voice || echo '::warning::no voice'
+          [ "${{ inputs.voice }}" = yes ] && gh release download films -p voice-elnino.zip -R ${{ github.repository }} && unzip -q voice-elnino.zip -d voice || echo 'without a voice'
           python3 -m http.server 8140 >/dev/null 2>&1 &
           sleep 2; mkdir -p out; python tools/film/elnino.py chapter ${{ matrix.n }} out/1${{ matrix.n }}.mp4
       - uses: actions/upload-artifact@v4
@@ -42,7 +44,7 @@ jobs:
         run: |
           pip install -q playwright numpy
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter && fc-match Inter          # the font of the website
-          gh release download films -p voice-elnino.zip -R ${{ github.repository }} && unzip -q voice-elnino.zip -d voice || echo '::warning::no voice'
+          [ "${{ inputs.voice }}" = yes ] && gh release download films -p voice-elnino.zip -R ${{ github.repository }} && unzip -q voice-elnino.zip -d voice || echo 'without a voice'
           python tools/film/elnino.py join parts The_story_of_El_Nino.mp4; ls -la The_story_of_El_Nino.mp4
           gh release view films >/dev/null 2>&1 || gh release create films --title "Films" --notes "Films made with the website. Teachers can show them as often as they like." --latest=false
           gh release upload films The_story_of_El_Nino.mp4 --clobber
