@@ -25,7 +25,7 @@ NUM = {"1997": "nineteen ninety seven", "1998": "nineteen ninety eight", "2025":
 
 
 def bare(t):
-    t = re.sub(r"(\d),(\d)", r"\1\2", t.lower()); t = re.sub(r"\d+", lambda q: NUM.get(q[0], q[0]), t); t = t.replace("ñ", "n").replace("-", " ").replace("meters", "metres").replace("centimeter", "centimetre").replace("kilometers", "kilometres").replace("millimeters", "millimetres")
+    t = re.sub(r"(\d),(\d)", r"\1\2", t.lower()); t = re.sub(r"\d+", lambda q: NUM.get(q[0], q[0]), t); t = t.replace("ñ", "n").replace("-", " ").replace("meter ", "metre ").replace("meters", "metres").replace("centimeter", "centimetre").replace("kilometers", "kilometres").replace("millimeters", "millimetres")
     return re.sub(r"[^a-z ]", "", t.replace("'", "")).split()
 
 
@@ -33,7 +33,7 @@ def piece(text, seed0):
     best = None
     for n in range(5):
         torch.manual_seed(seed0 + n); w = m.generate(text, exaggeration=FEEL, cfg_weight=CALM, temperature=HEAT).squeeze(0); low = TF.resample(w, SR, 16000).numpy(); got = [q for s in ear.transcribe(low, language="en", word_timestamps=True, beam_size=3, initial_prompt="El Niño, La Niña, Tumbes, Fern, Fergus, Peru.")[0] for q in s.words]
-        a, b = bare(text), bare(" ".join(q.word for q in got)); same = difflib.SequenceMatcher(None, a, b, autojunk=False).ratio(); say = (got[-1].end - got[0].start) if got else 99; pace = say / max(1, len(a))
+        a, b = bare(text), bare("".join(q.word for q in got)); same = difflib.SequenceMatcher(None, a, b, autojunk=False).ratio(); say = (got[-1].end - got[0].start) if got else 99; pace = say / max(1, len(a))
         score = same - max(0, pace - .55) * .5 - max(0, .2 - pace) * 2
         if got and (best is None or score > best[0]): best = (score, same, w.numpy(), got[0].start, got[-1].end, " ".join(b))
         if same > .97 and .2 < pace < .55: break
