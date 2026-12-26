@@ -3,6 +3,12 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "The film of the buoys fills the whole screen",
+    "note": "In full screen a part of the map was missing at the bottom.",
+    "more": "The film kept room for a text that it doesn't have. Wide screens now also show the buoys north of Greenland and Canada, which fell off the bottom of the map.",
+    "page": "buoys.html#film"
+   },
+   {
     "what": "Weather map: search a place",
     "note": "Click the magnifying glass, type a name, and the map flies there.",
     "more": "Every town with more than 15,000 people, and the seas, islands and glaciers of the Arctic. Other names work too, like Cologne for Köln. The number of the map stands next to the place and moves along with the time.",
