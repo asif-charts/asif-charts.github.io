@@ -21,7 +21,7 @@ from scipy import ndimage
 import ice_maps
 
 B, GLOBE, STATE = "https://data.seaice.uni-bremen.de/amsr2/asi_daygrid_swath/", "https://freegrasss.github.io/asif-globe/", Path("maps/own_maps.json")
-INK, LOOK = "#13293d", 3      # LOOK: one higher when the look changes, then all maps are made again
+INK, LOOK = "#13293d", 4      # LOOK: one higher when the look changes, then all maps are made again
 ICE = mc.LinearSegmentedColormap.from_list("sharp", [(0, "#10304d"), (.15, "#17466c"), (.45, "#3f86b5"), (.75, "#83bbdc"), (.9, "#bcdcee"), (.97, "#e6f3fa"), (1, "#ffffff")])
 
 
@@ -77,7 +77,7 @@ def sharp(hemi, done):
     t = dt.datetime.strptime(day, "%Y%m%d")
     for white in ((True, False) if H == "n" else (True,)):
         rgb[land] = ground(hemi, x, yy, white)[land]; rgb[edge] = (rgb[edge] * .45).astype(np.uint8)
-        picture(rgb, f"The ice {'of the Arctic' if H == 'n' else 'around Antarctica'} at 3 kilometres | {t.day} {t:%b %Y}", "Below 15% it can also be clouds or waves" + (". Grey at the Pole: not seen" if H == "n" else ""), "Ice: University of Bremen, AMSR2 · Land: NASA, NOAA" + (" · Snow: IMS" if H == "n" and white else "") + " · Map: ASIF Charts", f"maps/Sharp ice {hemi}" + ("" if white else " no snow"), (ICE, 0, 100, [0, 25, 50, 75, 100], "% ice"))
+        picture(rgb, f"The ice {'of the Arctic' if H == 'n' else 'around Antarctica'} | {t.day} {t:%b %Y}", "One point is 3 km. Below 15% it can also be clouds or waves" + (". Grey at the Pole: not seen" if H == "n" else ""), "Ice: University of Bremen, AMSR2 · Land: NASA, NOAA" + (" · Snow: IMS" if H == "n" and white else "") + " · Map: ASIF Charts", f"maps/Sharp ice {hemi}" + ("" if white else " no snow"), (ICE, 0, 100, [0, 25, 50, 75, 100], "% ice"))
     done[hemi] = day
 
 
