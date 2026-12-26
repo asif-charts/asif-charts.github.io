@@ -20,9 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: site }
-      - run: |
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
           pip install -q playwright
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter && fc-match Inter          # the font of the website
+          gh release download films -p voice-elnino.zip -R ${{ github.repository }} && unzip -q voice-elnino.zip -d voice || echo '::warning::no voice'
           python3 -m http.server 8140 >/dev/null 2>&1 &
           sleep 2; mkdir -p out; python tools/film/elnino.py chapter ${{ matrix.n }} out/1${{ matrix.n }}.mp4
       - uses: actions/upload-artifact@v4
@@ -38,8 +40,9 @@ jobs:
         with: { path: parts, merge-multiple: true }
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
-          pip install -q playwright
+          pip install -q playwright numpy
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter && fc-match Inter          # the font of the website
+          gh release download films -p voice-elnino.zip -R ${{ github.repository }} && unzip -q voice-elnino.zip -d voice || echo '::warning::no voice'
           python tools/film/elnino.py join parts The_story_of_El_Nino.mp4; ls -la The_story_of_El_Nino.mp4
           gh release view films >/dev/null 2>&1 || gh release create films --title "Films" --notes "Films made with the website. Teachers can show them as often as they like." --latest=false
           gh release upload films The_story_of_El_Nino.mp4 --clobber

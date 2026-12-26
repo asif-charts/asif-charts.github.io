@@ -1,0 +1,28 @@
+name: Voice of El Niño (by hand)
+# reads tools/film/elnino_voice.txt aloud and keeps the sound with the releases (tag films, voice-elnino.zip); the film takes it from there
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: {part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install -q uv && uv venv -q -p 3.11 c && uv pip install -q -p c/bin/python chatterbox-tts "setuptools<80" soundfile faster-whisper
+          c/bin/python tools/film/voice.py ${{ matrix.part }} 10 voice 2>&1 | grep -v "it/s\|Warn\|warn"
+      - uses: actions/upload-artifact@v4
+        with: {name: "voice-${{ matrix.part }}", path: voice, retention-days: 3}
+  keep:
+    needs: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "voice-*", path: voice, merge-multiple: true}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: ls voice | wc -l && cd voice && zip -q ../voice-elnino.zip * && cd .. && gh release upload films voice-elnino.zip --clobber -R ${{ github.repository }}
