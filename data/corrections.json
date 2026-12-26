@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-26",
+  "where": "News",
+  "what": "Old articles stood between the news as if they were new.",
+  "found": "By looking at the date of an article before sharing it on the forum: a story about Atlantification from 2021.",
+  "why": "Google News gave them the date of this week, because the publisher had put them on another page. We took over that date.",
+  "effect": "Four of about ninety stories. One of them, about the melting of Greenland and Antarctica, was in the top stories too.",
+  "fix": "We read the date on the article itself now. More than a month older than Google says: it doesn't come in.",
+  "page": [
+   "News",
+   "news.html"
+  ],
+  "code": [
+   "scripts/reading.py",
+   "https://github.com/asif-charts/asif-charts.github.io/blob/main/scripts/reading.py"
+  ]
+ },
+ {
+  "date": "2026-12-26",
   "where": "Regional seas, all seas at a glance",
   "what": "Our own count was simply called \"NSIDC\".",
   "found": "By asking whether every number on the site can be laid beside the official one.",

@@ -252,6 +252,27 @@ def article_links(raw_html):
     return links
 
 
+def published(page, final):
+    """The day an article says it was published: the newest of the dates in its own page, or "" when it says nothing. A search machine can offer an old article with the date of today
+    (Freegrass, 26 December 2026, about a story of ESA from 2021: "We should call it olds now")."""
+    found = re.findall(r'<meta[^>]+(?:property|name|itemprop)=["\'](?:article:published_time|og:published_time|datePublished|date|pubdate|publish-date|parsely-pub-date|dc\.date(?:\.issued)?|sailthru\.date|publication_date)["\'][^>]*content=["\']([^"\']+)', page, re.I)[:2]
+    found += re.findall(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name)=["\'](?:article:published_time|date|pubdate|parsely-pub-date)["\']', page, re.I)[:2] + re.findall(r'"datePublished"\s*:\s*"([^"]+)"', page)[:1]
+    if "esa.int/" in final:                                      # ESA gives no date, and puts old stories on its pages in other languages; its pictures have the month in their address
+        found += [f"{y}-{m}-01" for y, m in re.findall(r"esa_multimedia/images/(\d{4})/(\d\d)/", page)[:1]]
+    days = []
+    for t in found:
+        t = t.strip(); m = re.match(r"(20\d\d|19\d\d)-(\d\d)-(\d\d)", t) or re.search(r"\b(\d\d)/(\d\d)/(20\d\d)\b", t)
+        try:
+            g = m.groups() if m else None; days.append(datetime.date(*map(int, g if len(g[0]) == 4 else (g[2], g[0], g[1]))) if g else parsedate_to_datetime(t).date())
+        except Exception: pass
+    return max(days).isoformat() if days else ""
+
+
+def is_old(it):
+    """An article that is more than a month older than the day the search machine gives it."""
+    return bool(it.get("published") and it.get("date") and (pd_date(it["date"]) - pd_date(it["published"])).days > 30)
+
+
 def preview(url):
     """Title, summary and preview image an article provides for link sharing (Open Graph tags)."""
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; ASIF-Charts link preview)",
@@ -274,7 +295,7 @@ def preview(url):
     og_type = meta("og:type").lower()
     title = clean(title)[:200]
     return {"final": final, "title": title, "summary": clean(meta("og:description", "description", "twitter:description"))[:300],
-            "image": image if image.startswith("http") else "", "site": site,
+            "image": image if image.startswith("http") else "", "site": site, "published": published(page, final),
             # a real article: it has its own title, and calls itself an article or has a preview image
             "article": bool(title) and title.lower() != site.lower() and (og_type in ("article", "news", "newsarticle") or bool(image))}
 
@@ -404,7 +425,7 @@ def gnews_target(url):
         return None
 
 
-def enrich_news(out, budget=45):
+def enrich_news(out, budget=60):
     """Give news items the real article address and the publisher's own short summary,
     for the 'Post on the forum' button. Cached in data/news_previews.json."""
     path = ROOT / "data" / "news_previews.json"
@@ -415,7 +436,7 @@ def enrich_news(out, budget=45):
     stats = {"cached": 0, "fetched": 0, "unresolved": 0}
     for k in list(TOPIC_LABELS) + ["tara", "top"]:
         for it in out.get(k, []):
-            c = cache.get(it["url"])
+            c = cache.get(it["url"]); c = None if c and c.get("final") and "published" not in c and budget > 0 else c      # saved before the date of the article itself was read
             if c is None and budget > 0:
                 budget -= 1
                 target = gnews_target(it["url"]) or it["url"]
@@ -426,7 +447,7 @@ def enrich_news(out, budget=45):
                     if "news.google.com" in pv["final"]:
                         stats["unresolved"] += 1
                     else:
-                        c.update(final=pv["final"], summary=pv["summary"], image=pv.get("image", ""))
+                        c.update(final=pv["final"], summary=pv["summary"], image=pv.get("image", ""), published=pv["published"])
                     stats["fetched"] += 1
                 except Exception as e:
                     print(f"[reading] no preview for {it['title'][:50]}: {str(e)[:60]}")
@@ -445,6 +466,8 @@ def enrich_news(out, budget=45):
                     it["final"] = c["final"]
                 if c.get("summary"):
                     it["summary"] = c["summary"]
+                if c.get("published"):
+                    it["published"] = c["published"]
                 if c.get("image"):
                     it["image"] = c["image"]
     cutoff = (pd_date(max([v.get("date", "") for v in cache.values()] or [""]) or "2000-01-01") if cache else None)
@@ -513,6 +536,14 @@ def main():
                 except Exception as e:
                     print(f"[reading] DOI {it['doi']} failed: {e}")
     out["picks"] = picks["sections"]
+    try:
+        enrich_news(out)                                  # first the date that every article gives itself
+        for k in TOPIC_LABELS:
+            for x in out.get(k, []):
+                if is_old(x): print(f"[reading] old: {x['published']} {x['title'][:70]} ({x['source']})")
+            out[k] = [x for x in out.get(k, []) if not is_old(x)]
+    except Exception as e:
+        print(f"[reading] news previews failed: {e}")
     # Top stories: the ice first, then the climate, and what many outlets write about (weight()).
     recent = []
     newest = max((x["date"] for k in TOPIC_LABELS for x in out.get(k, []) if x.get("date")), default="")
