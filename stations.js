@@ -29,7 +29,8 @@
     if (warm) { document.getElementById("st-warm").textContent = sign(warm.anomaly24) + " " + DEG; document.getElementById("st-warm-name").innerHTML = nameOf("furthest above normal", warm); }
     if (below) { document.getElementById("st-below").textContent = sign(below.anomaly24) + " " + DEG; document.getElementById("st-below-name").innerHTML = nameOf("furthest below normal", below); }
     document.querySelectorAll(".st-updated").forEach(x => x.textContent = "Latest report " + niceTime(d.newest_report) + " UTC · NOAA");
-    document.querySelectorAll(".st-month").forEach(x => x.innerHTML = `${d.month} so far<span class="sub">against normal</span>`);
+    document.querySelectorAll(".st-month").forEach(x => x.innerHTML = `${d.month} so far<span class="sub">average</span>`);
+    document.querySelectorAll(".st-deg").forEach(x => x.textContent = DEG);
     document.getElementById("st-many").textContent = all.length;
     let key = "lat", dir = -1, lateKey = "last_day", lateDir = -1, open = null;      // the late stations have an order of their own: newest day first
     const body = document.getElementById("st-lists");
@@ -43,10 +44,11 @@
       body.querySelectorAll("table[data-region]").forEach(tb => tb.tBodies[0].innerHTML = rows.filter(s => !s.late && s.region === tb.dataset.region).map(s => `<tr class="pick" data-id="${s.icao}" tabindex="0" title="Click for the measurements of this station"><td>${silent(s) ? '<span class="dot off" title="Silent"></span>' : ""}<b>${s.name}</b><span class="sub">${s.place}${silent(s) ? " · " + since(s) : ""}</span></td>
         <td class="num">${Math.abs(s.lat).toFixed(1)}° ${s.lat >= 0 ? "N" : "S"}</td>
         <td class="num"><b>${t(s.now)}</b>${s.now_time ? `<span class="sub">${s.now_time.slice(11)} UTC</span>` : '<span class="sub">no report</span>'}</td>
-        <td class="num">${s.low24 == null ? "…" : t(s.low24) + " to " + t(s.high24)}</td>
+        <td class="num">${t(s.mean24)}${s.low24 == null ? "" : `<span class="sub">${t(s.low24)} to ${t(s.high24)}</span>`}</td>
         <td class="num">${t(s.normal)}${s.normal != null && s.record_years && s.record_years < 25 ? `<span class="sub">from ${s.record_years} years</span>` : ""}</td>
         <td class="num"${colour(s.anomaly24)}>${sign(s.anomaly24)}</td>
-        <td class="num"${colour(s.month_anomaly)}>${sign(s.month_anomaly)}${s.month_days ? `<span class="sub">${t(s.month_mean)} ${DEG} over ${s.month_days} days</span>` : ""}</td></tr>`).join(""));
+        <td class="num">${t(s.month_mean)}${s.month_days ? `<span class="sub">${s.month_days} days</span>` : ""}</td>
+        <td class="num"${colour(s.month_anomaly)}>${sign(s.month_anomaly)}</td></tr>`).join(""));
       const late = lateRows.filter(s => s.late && s.last_day), old = s => utc(d.newest_report) - Date.parse(s.last_day) > 60 * 864e5, long_ = x => new Date(x).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
             body.querySelectorAll("table[data-late]").forEach(tb => tb.tBodies[0].innerHTML = late.filter(s => s.region === tb.dataset.late).map(s => `<tr class="pick" data-id="${s.icao}" tabindex="0" title="Click for the record of this station"><td>${old(s) ? '<span class="dot off" title="Nothing new for more than two months"></span>' : ""}<b>${s.name}</b><span class="sub">${s.place}</span></td>
         <td class="num">${Math.abs(s.lat).toFixed(1)}° ${s.lat >= 0 ? "N" : "S"}</td><td class="num">${long_(s.last_day)}</td><td class="num"><b>${t(s.last_mean)}</b></td><td class="num">${t(s.last30)}</td><td class="num"${colour(s.last30_anomaly)}>${sign(s.last30_anomaly)}</td></tr>`).join(""));
@@ -208,7 +210,7 @@
       open = was ? null : id;
       if (was) return;
       row.classList.add("open");
-      row.insertAdjacentHTML("afterend", '<tr class="detail"><td colspan="7"><p class="note">Loading the measurements…</p></td></tr>');
+      row.insertAdjacentHTML("afterend", '<tr class="detail"><td colspan="' + row.cells.length + '"><p class="note">Loading the measurements…</p></td></tr>');
       const put = x => { const cell = body.querySelector("tr.detail td"); if (!cell || open !== id) return; cell.innerHTML = x;
         const box = cell.querySelector(".st-detail"), wrap = cell.closest(".table-wrap"); if (box) box.style.width = Math.min(cell.clientWidth, wrap.clientWidth) - 24 + "px"; };
       load().then(f => { const s = all.find(s => s.icao === id); put(detail(s, f)); const box = body.querySelector("tr.detail .st-detail"); if (box && open === id) extras(box, s, f[3]); }).catch(e => { console.error(e); put('<p class="note">The measurements could not be loaded.</p>'); });

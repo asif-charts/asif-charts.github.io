@@ -65,23 +65,23 @@
   <div data-st-panel="arctic">
   <div class="panel-head" style="margin-top:.8rem"><h2>Arctic stations</h2><span class="src st-updated">Source: NOAA</span></div>
   <div class="card"><div class="table-wrap"><table class="data" data-region="Arctic">
-    <thead><tr><th data-k="name">Station</th><th data-k="lat" class="num">Latitude</th><th data-k="now" class="num">Now<span class="sub">°C</span></th><th data-k="low24" class="num">Last 24 hours<span class="sub">low to high</span></th>
-      <th data-k="normal" class="num">Normal<span class="sub">for the date</span></th><th data-k="anomaly24" class="num">Difference<span class="sub">last 24 hours</span></th>
-      <th data-k="month_anomaly" class="num st-month">This month<span class="sub">against normal</span></th></tr></thead>
+    <thead><tr><th data-k="name">Station</th><th data-k="lat" class="num">Latitude</th><th data-k="now" class="num">Now<span class="sub"><span class="st-deg">°C</span></span></th><th data-k="mean24" class="num">Last 24 hours<span class="sub">average, low to high</span></th>
+      <th data-k="normal" class="num">Normal<span class="sub">for the date</span></th><th data-k="anomaly24" class="num">Difference<span class="sub">average − normal</span></th>
+      <th data-k="month_mean" class="num st-month">This month<span class="sub">average so far</span></th><th data-k="month_anomaly" class="num">Difference<span class="sub">from normal</span></th></tr></thead>
     <tbody></tbody></table></div></div>
   </div>
   <div data-st-panel="antarctic" hidden>
   <div class="panel-head" style="margin-top:.8rem"><h2>Antarctic stations</h2><span class="src st-updated">Source: NOAA</span></div>
   <div class="card"><div class="table-wrap"><table class="data" data-region="Antarctic">
-    <thead><tr><th data-k="name">Station</th><th data-k="lat" class="num">Latitude</th><th data-k="now" class="num">Now<span class="sub">°C</span></th><th data-k="low24" class="num">Last 24 hours<span class="sub">low to high</span></th>
-      <th data-k="normal" class="num">Normal<span class="sub">for the date</span></th><th data-k="anomaly24" class="num">Difference<span class="sub">last 24 hours</span></th>
-      <th data-k="month_anomaly" class="num st-month">This month<span class="sub">against normal</span></th></tr></thead>
+    <thead><tr><th data-k="name">Station</th><th data-k="lat" class="num">Latitude</th><th data-k="now" class="num">Now<span class="sub"><span class="st-deg">°C</span></span></th><th data-k="mean24" class="num">Last 24 hours<span class="sub">average, low to high</span></th>
+      <th data-k="normal" class="num">Normal<span class="sub">for the date</span></th><th data-k="anomaly24" class="num">Difference<span class="sub">average − normal</span></th>
+      <th data-k="month_mean" class="num st-month">This month<span class="sub">average so far</span></th><th data-k="month_anomaly" class="num">Difference<span class="sub">from normal</span></th></tr></thead>
     <tbody></tbody></table></div></div>
   <div class="panel-head" style="margin-top:1.4rem"><h2>More stations in Antarctica</h2><span class="src">Source: NOAA GHCN-Daily, GHCN-Hourly</span></div>
   <p class="intro">These are not in the open hourly feed. We read them from NOAA's archives, a few days behind. What the stations are and what they do is on the <a href="antarctica.html#stations">Antarctica page</a>.</p>
   <div class="card"><div class="table-wrap"><table class="data" data-late="Antarctic">
-    <thead><tr><th data-k="name">Station</th><th data-k="lat" class="num">Latitude</th><th data-k="last_day" class="num">Newest day</th><th data-k="last_mean" class="num">Mean of that day<span class="sub">°C</span></th>
-      <th data-k="last30" class="num">Last 30 days<span class="sub">°C, up to that day</span></th><th data-k="last30_anomaly" class="num">Difference<span class="sub">from normal</span></th></tr></thead>
+    <thead><tr><th data-k="name">Station</th><th data-k="lat" class="num">Latitude</th><th data-k="last_day" class="num">Newest day</th><th data-k="last_mean" class="num">Mean of that day<span class="sub"><span class="st-deg">°C</span></span></th>
+      <th data-k="last30" class="num">Last 30 days<span class="sub"><span class="st-deg">°C</span>, up to that day</span></th><th data-k="last30_anomaly" class="num">Difference<span class="sub">from normal</span></th></tr></thead>
     <tbody></tbody></table></div></div>
   </div>
   <div data-st-panel="late" hidden>
@@ -89,8 +89,8 @@
   <div class="panel-head" id="late" style="margin-top:.8rem"><h2>Stations that come in late</h2><span class="src">Source: NOAA GHCN-Daily, GHCN-Hourly</span></div>
   <p class="intro">The Russian islands and coast, Jan Mayen and Bjørnøya are not in the open hourly feed. We read them from NOAA's archives, which are some days behind. A red light <span class="dot off" style="margin-right:0"></span> means that nothing has come in for more than two months: most Russian records stop on 24 August 2025, when the feed that carried them ended. Their history is still worth a click.</p>
   <div class="card"><div class="table-wrap"><table class="data" data-late="Arctic">
-    <thead><tr><th data-k="name">Station</th><th data-k="lat" class="num">Latitude</th><th data-k="last_day" class="num">Newest day</th><th data-k="last_mean" class="num">Mean of that day<span class="sub">°C</span></th>
-      <th data-k="last30" class="num">Last 30 days<span class="sub">°C, up to that day</span></th><th data-k="last30_anomaly" class="num">Difference<span class="sub">from normal</span></th></tr></thead>
+    <thead><tr><th data-k="name">Station</th><th data-k="lat" class="num">Latitude</th><th data-k="last_day" class="num">Newest day</th><th data-k="last_mean" class="num">Mean of that day<span class="sub"><span class="st-deg">°C</span></span></th>
+      <th data-k="last30" class="num">Last 30 days<span class="sub"><span class="st-deg">°C</span>, up to that day</span></th><th data-k="last30_anomaly" class="num">Difference<span class="sub">from normal</span></th></tr></thead>
     <tbody></tbody></table></div></div>
   </div>
   </div>
@@ -99,7 +99,7 @@
   <div id="st-yearbox">
   <div class="panel-head" id="warmest" style="margin-top:.8rem"><h2 id="st-yearhead">Is this the warmest year?</h2><span class="src">Source: NOAA, DMI</span></div>
   <p class="intro" id="st-yearline"></p>
-  <div class="card table-wrap"><table class="data plain" id="st-year"><thead><tr><th>Station</th><th>Place</th><th class="num">So far<span class="sub">°C, mean</span></th><th class="num">Difference<span class="sub">from normal</span></th><th>Warmest before<span class="sub">same part of the year</span></th></tr></thead><tbody></tbody></table></div>
+  <div class="card table-wrap"><table class="data plain" id="st-year"><thead><tr><th>Station</th><th>Place</th><th class="num">So far<span class="sub"><span class="st-deg">°C</span>, mean</span></th><th class="num">Difference<span class="sub">from normal</span></th><th>Warmest before<span class="sub">same part of the year</span></th></tr></thead><tbody></tbody></table></div>
   <p class="intro" style="margin-top:.8rem">Every day is compared with its own normal (1991-2020) first, and then the same part of every year with each other. A year counts when nine days in ten were measured. "Too close to call": 2026 and the other year are less than 0.3 degrees apart. The way a daily mean is made changed over the years, and that alone can make such a difference. Not in the table: Frei and Akureyri, because their past year comes from a station next door, and stations with too few days this year or no long record.</p>
   </div>
   </div>
@@ -165,7 +165,7 @@
 <script src="downloads.js?v=3"></script>
 <script src="placeforecast.js?v=3"></script>
 <script src="timechart.js?v=27"></script>
-<script src="stations.js?v=13"></script>
+<script src="stations.js?v=14"></script>
 <script src="lightbox.js?v=14"></script>
 <script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
