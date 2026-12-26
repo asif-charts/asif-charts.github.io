@@ -14,8 +14,8 @@ CLOCK = """localStorage.setItem('asif-units', 'metric'); window.filmClock = () =
   window.filmStep = ms => { now += ms; const q = wait; wait = []; q.forEach(f => f(now)); for (const a of document.getAnimations()) { a.pause(); const t = (own.has(a) ? own.get(a) : 0) + ms; own.set(a, t); a.currentTime = Math.min(t, a.effect.getComputedTiming().endTime); } }; };"""
 CARD = """<style>body{margin:0;width:1920px;height:1080px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:radial-gradient(120%% 90%% at 50%% 20%%,#17415f,#0a1b2b 70%%);color:#eef5f9;font-family:Inter,system-ui,sans-serif;text-align:center}
  h1{font-size:118px;letter-spacing:-.03em;margin:0 0 26px;font-weight:700}p{font-size:42px;margin:0 0 14px;color:#bcd3e0;max-width:1500px;line-height:1.45}small{font-size:30px;color:#8fb0c4;line-height:1.6;margin-top:54px;max-width:1500px}</style>%s"""
-TITLE = "<h1>The story of El Niño</h1><p>How the largest ocean on Earth tipped over, in 1997 and today</p><small>asif-charts.github.io</small>"
-END = "<h1>Thank you for watching</h1><p>See it move, and look at the newest numbers:<br>asif-charts.github.io/enso.html</p><small>Nothing is made up: the sea is from NOAA GODAS, the rain from NOAA CMAP, the land and the sea floor from NOAA ETOPO.<br>Free to use in every classroom. Made by FreeGrass, with the help of AI, for the Arctic Sea Ice Forum.</small>"
+TITLE = "<h1>The story of El Niño</h1><p>How the largest ocean on Earth tipped over, in 1997 and today</p><p style='margin-top:46px;color:#fff'>A film by FreeGrass</p><small style='margin-top:20px'>asif-charts.github.io</small>"
+END = "<h1>Thank you for watching</h1><p>See it move, and look at the newest numbers:<br>asif-charts.github.io/enso.html</p><small>Nothing is made up: the sea is from NOAA GODAS, the rain from NOAA CMAP, the land and the sea floor from NOAA ETOPO.<br>Free to use in every classroom, with the name of the maker: FreeGrass.<br>Made with the help of AI, for the Arctic Sea Ice Forum.</small>"
 
 
 def writer(out):
