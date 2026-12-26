@@ -72,6 +72,7 @@ class Canvas:
         v = ims(day); self.land = (v == 2) | (v == 4); n, k = ndimage.label(~self.land); big = np.bincount(n.ravel()); big[0] = 0; self.lake = ~self.land & (n != n[int(Y1 / D), int(-X0 / D)]); far = (big[n] * D * D > 2e6); self.lake &= ~far      # the Pole lies in the sea; what hangs together with it, or is very large, is sea
         read = lambda s: np.asarray(Image.open(DATA / f"land-arctic-wide{s}.webp").convert("RGB")); g = read("")
         if snow: near = ndimage.distance_transform_edt(~self.land, return_distances=False, return_indices=True); g = np.where((v[tuple(near)] == 4)[..., None], read("-snow"), g)
+        self.bare = read("") if snow else None          # the same land without its snow, for the button on the page
         self.rgb = np.empty((H, W, 3), np.uint8); self.rgb[:] = SEA; self.rgb[self.land] = g[self.land]; tiny = self.lake & (big[n] * D * D < 700); self.rgb[tiny] = g[tiny]; self.rgb[self.lake & ~tiny & (v == 3)] = PALE * .93 if snow else SEA
         self.sea = ~self.land & ~self.lake; self.coast = self.land & ndimage.binary_dilation(self.sea)
 
@@ -86,18 +87,21 @@ class Canvas:
     def cut(self, box):
         a, b, c, d = box; return slice(round((Y1 - d) / D), round((Y1 - c) / D)), slice(round((a - X0) / D), round((b - X0) / D))
 
-    def picture(self):
-        p = self.rgb.copy(); p[self.coast] = (p[self.coast] * .55).astype(np.uint8); return p
+    def picture(self, bare=False):
+        p = self.rgb.copy()
+        if bare: p[self.land] = self.bare[self.land]
+        p[self.coast] = (p[self.coast] * .55).astype(np.uint8); return p
 
-    def done(self, name, title, credit, note="", box=WIDE, scale=None, legend=None, more=None):
-        """name.png for old links and the forum, and for the page name.webp (large) and name small.webp. scale: (cmap, from, to, ticks, words); legend: [(colour, words)]; more(ax): dots and arrows, in km"""
-        im = self.picture()[self.cut(box)]; im = np.asarray(Image.fromarray(im).resize((1500, round(1500 * im.shape[0] / im.shape[1])), Image.LANCZOS)); h, w = im.shape[:2]; top, low = 66, 128 if not legend or len(legend) < 4 else 150; hh = h + top + low; fig = plt.figure(figsize=(w / 100, hh / 100), dpi=100, facecolor="white"); T = lambda x, y, s, **k: fig.text(x, y / hh, s, color=INK, va="center", **k)
+    def done(self, name, title, credit, note="", box=WIDE, scale=None, legend=None, more=None, bare=False):
+        """twice, with the snow and without it ("... no snow", for the button on maps.html; Freegrass, 26 December 2026: "should work on all maps together"). name.png for old links and the forum, and for the page name.webp (large) and name small.webp. scale: (cmap, from, to, ticks, words); legend: [(colour, words)]; more(ax): dots and arrows, in km"""
+        if self.bare is not None and not bare: self.done(f"{name} no snow", title, credit.replace(" · Snow: IMS", ""), note, box, scale, legend, more, True)
+        im = self.picture(bare)[self.cut(box)]; im = np.asarray(Image.fromarray(im).resize((1500, round(1500 * im.shape[0] / im.shape[1])), Image.LANCZOS)); h, w = im.shape[:2]; top, low = 66, 128 if not legend or len(legend) < 4 else 150; hh = h + top + low; fig = plt.figure(figsize=(w / 100, hh / 100), dpi=100, facecolor="white"); T = lambda x, y, s, **k: fig.text(x, y / hh, s, color=INK, va="center", **k)
         ax = fig.add_axes([0, low / hh, 1, h / hh]); ax.imshow(im, extent=box, interpolation="nearest", aspect="auto"); ax.set_xlim(box[0], box[1]); ax.set_ylim(box[2], box[3]); ax.axis("off")
         if more: more(ax)
         T(.5, hh - top / 2, title, ha="center", fontsize=20, fontweight="bold"); T(.985, 16, credit, ha="right", fontsize=11, style="italic"); T(.015, 42, note, ha="left", fontsize=12)
         if scale: cmap, lo, hi, ticks, unit = scale; c = fig.add_axes([.27, (low - 32) / hh, .32, 14 / hh]); c.imshow(np.linspace(0, 1, 512)[None], cmap=cmap, aspect="auto", extent=[lo, hi, 0, 1]); c.set_yticks([]); c.set_xticks(ticks); c.tick_params(labelsize=11.5, length=0, pad=3, colors=INK); [s.set_visible(False) for s in c.spines.values()]; T(.605, low - 25, unit, ha="left", fontsize=12)
         if legend: fig.legend([plt.Rectangle((0, 0), 1, 1, fc=c, ec="#8fa3b3", lw=.8) for c, _ in legend], [t for _, t in legend], loc="center", bbox_to_anchor=(.5, (low - 34) / hh), ncol=5 if len(legend) > 4 else len(legend), fontsize=12, frameon=False, labelcolor=INK, handlelength=1.6, columnspacing=1.8)
-        b = io.BytesIO(); fig.savefig(b, dpi=100, facecolor="white"); plt.close(fig); im = Image.open(b).convert("RGB"); im.save(f"{name}.webp", quality=88, method=6); s = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS); s.save(f"{name} small.webp", quality=86, method=6); s.quantize(256, dither=Image.Dither.FLOYDSTEINBERG).save(f"{name}.png", optimize=True)
+        b = io.BytesIO(); fig.savefig(b, dpi=100, facecolor="white"); plt.close(fig); im = Image.open(b).convert("RGB"); im.save(f"{name}.webp", quality=88, method=6); s = im.resize((1000, round(im.height * 1000 / im.width)), Image.LANCZOS); s.save(f"{name} small.webp", quality=86, method=6); (None if bare else s.quantize(256, dither=Image.Dither.FLOYDSTEINBERG).save(f"{name}.png", optimize=True))
 
 
 # more ice (blue, away from the dark blue of the sea) and less ice (red)

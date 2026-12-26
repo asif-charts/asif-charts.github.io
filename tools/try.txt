@@ -1,0 +1,5 @@
+sudo apt-get install -y -qq fonts-inter >/dev/null; rm -rf ~/.cache/matplotlib
+pip install -q scipy imagecodecs
+python ../scripts/look.py ../scripts/ice_maps.py
+python ../scripts/look.py ../scripts/ice_age.py
+python ../scripts/slim.py
