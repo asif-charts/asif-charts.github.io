@@ -34,11 +34,12 @@
       [`...and at South America only ${m_(20)}. There the [c|cold water] comes up, with the food for all those fish.`, "1996-12-05", "1996-12-14", "peru"],
       ["Above the warmest water the air rises, and there the great [r|rains] fall. Every cloud in this film stands where it really rained.", "1996-12-01", "1996-12-16", "rain"],
       ["So the [a|wind] holds up a hill of [w|warm water]. And as long as it keeps blowing, the hill stays where it is.", "1996-12-05", "1996-12-14", "all"]] },
-    { name: "The push", head: "The wind turns around", src: `${a("https://www.atmos.albany.edu/facstaff/chris/9798ElNino.pdf", "Slingo 1998, on the two cyclones")}, ${a("https://www.ncei.noaa.gov/products/international-best-track-archive", "NOAA IBTrACS, where the cyclones were")}, ${S1.mc}, ${S1.nasa}, ${S1.godas}`, says: [
+    { name: "The push", head: "The wind turns around", src: `${a("https://www.atmos.albany.edu/facstaff/chris/9798ElNino.pdf", "Slingo 1998, on the two cyclones")}, ${a("https://www.ncei.noaa.gov/products/international-best-track-archive", "NOAA IBTrACS, where the cyclones were")}, ${a("https://par.nsf.gov/servlets/purl/10345118", "Fu and Tziperman 2021, on what makes such winds: about 70% of them go together with cyclones")}, ${S1.mc}, ${S1.nasa}, ${S1.godas}`, says: [
       ["That year the hill was very high. For more than a year the [w|warm water] had been piling up at Indonesia.", "1996-12-05", "1996-12-14", "west"],
       ["And then, just before Christmas, the [a|wind] near Indonesia turned around.", "1996-12-14", "1996-12-23", "left"],
       ["Cyclones were turning on both sides of the equator: Fern in the north, Fergus in the south. Between them the [a|wind] was swept along, towards America.", "1996-12-23", "1996-12-29", "storms", { south: 1, names: 1 }],
-      ["In March it did so again, and much harder. For weeks it blew the wrong way: towards America.", "1997-03-01", "1997-03-14", "left"],
+      ["In March it did so again, and much harder. For weeks it blew the wrong way: towards America.", "1997-03-01", "1997-03-08", "left"],
+      ["El Niño doesn't need cyclones. Other weather can turn the [a|wind] around too. What counts is a wind that blows the wrong way, and a hill of [w|warm water] that is ready to go.", "1997-03-08", "1997-03-14", "left"],
       ["That was the push. A wave left for America. Not over the sea, but inside it.", "1997-03-14", "1997-03-30", "wave", { tag: 1 }],
       ["From a ship you wouldn't notice a thing. On top the wave is no higher than your hand is long.", "1997-03-30", "1997-04-12", "wave", { tag: 1 }],
       [`But where the sea rises by ${us ? "one inch, the [c|cold] under it goes down by 200 inches" : "one centimetre, the [c|cold] under it goes down by two metres"}. Watch the white line sink.`, "1997-04-12", "1997-04-28", "wave", { tag: 1 }],

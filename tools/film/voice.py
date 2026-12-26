@@ -4,7 +4,9 @@ Kore, a voice of Kokoro-82M (Apache 2.0; kore.wav is a computer voice, nobody's 
 Such a voice sometimes swallows a word or adds a sound, so every piece is written down again by Whisper and compared; the best of a few tries stays. Every piece is cut off where the last word ends, and the silences are ours"""
 import difflib
 import json
+import os
 import re
+import shutil
 import sys
 from pathlib import Path
 
@@ -39,13 +41,17 @@ def piece(text, seed0):
     loud = np.sqrt(np.mean(w[np.abs(w) > .01] ** 2)); w *= .085 / max(loud, 1e-4); return np.clip(w, -.97, .97), same, n + 1, heard
 
 
-note = {}
+# what was read before stays as it is, wherever it stands in the story now; REDO="2.4 6.1" reads those again, another way
+old, redo, note = {}, os.environ.get("REDO", "").split(), {}
+for f in Path("old").glob("note-*.json"):
+    for k, v in json.loads(f.read_text()).items(): old[" ".join(q[2] for q in v)] = (k, v)
 for k, (key, text) in enumerate(lines):
     if k % parts != part: continue
-    sound = []; note[key] = []
+    sound = []; note[key] = []; was = old.get(" ".join(q.strip() for q in re.split(r"\|\|?", text)))
+    if was and key not in redo: shutil.copy(f"old/{was[0]}.wav", out / f"{key}.wav"); note[key] = was[1]; print(key, "as before"); continue
     for q in re.split(r"(\|\|?)", text):
         q = q.strip()
         if q in ("|", "||"): sound.append(np.zeros(int((SHORT if q == "|" else LONG) * SR), np.float32)); continue
-        w, same, tries, heard = piece(q, 100 * k + 7); sound.append(w); note[key].append([round(same, 3), tries, q, heard]); print(key, round(same, 3), tries, round(len(w) / SR, 1), "s", "" if same > .97 else f"<<< {heard}", flush=True)
+        w, same, tries, heard = piece(q, 100 * k + 7 + 50 * (key in redo) * (1 + int(os.environ.get("TRY", "0")))); sound.append(w); note[key].append([round(same, 3), tries, q, heard]); print(key, round(same, 3), tries, round(len(w) / SR, 1), "s", "" if same > .97 else f"<<< {heard}", flush=True)
     sf.write(out / f"{key}.wav", np.concatenate(sound), SR)
 (out / f"note-{part}.json").write_text(json.dumps(note, ensure_ascii=False, indent=1))
