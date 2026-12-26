@@ -3,6 +3,12 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "Map of the Arctic: the same look as the weather map and HYCOM",
+    "note": "One bar at the bottom, with the speed of the water and the place under your mouse, and in full screen the same menu.",
+    "more": "In full screen you can now switch the names, the rivers and the currents on and off, in the menu. The menu can slide away there too.",
+    "page": "map.html"
+   },
+   {
     "what": "El Niño explained",
     "note": "How it starts, how it feeds itself and how it ends, with a moving drawing, and the four great ones on four globes.",
     "more": "Also: whether it can come back in June, what it did to people in 1876, 1997 and now, and what nobody knows yet. Behind every claim is a link to where it comes from. The numbers of today stay at the top, and all the charts stand below it.",
