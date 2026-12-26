@@ -40,7 +40,7 @@
       ["Cyclones were turning on both sides of the equator: Fern in the north, Fergus in the south. Between them the [a|wind] was swept along, towards America.", "1996-12-23", "1996-12-29", "storms", { south: 1, names: 1 }],
       ["In March it did so again, and much harder. For weeks it blew the wrong way: towards America.", "1997-03-01", "1997-03-08", "left"],
       ["El Niño doesn't need cyclones. Other weather can turn the [a|wind] around too. What counts is a wind that blows the wrong way, and a hill of [w|warm water] that is ready to go.", "1997-03-08", "1997-03-14", "left"],
-      ["That was the push. A wave left for America. Not over the sea, but inside it.", "1997-03-14", "1997-03-30", "wave", { tag: 1 }],
+      ["In 1997 both were there, and that was the push. A wave left for America. Not over the sea, but inside it.", "1997-03-14", "1997-03-30", "wave", { tag: 1 }],
       ["From a ship you wouldn't notice a thing. On top the wave is no higher than your hand is long.", "1997-03-30", "1997-04-12", "wave", { tag: 1 }],
       [`But where the sea rises by ${us ? "one inch, the [c|cold] under it goes down by 200 inches" : "one centimetre, the [c|cold] under it goes down by two metres"}. Watch the white line sink.`, "1997-04-12", "1997-04-28", "wave", { tag: 1 }],
       ["It took the wave about two months to cross the largest ocean on Earth.", "1997-04-28", "1997-05-22", "wave", { tag: 1 }]] },
