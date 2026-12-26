@@ -26,7 +26,7 @@
       ["This is the story of the great one of 1997. Nothing here is made up: you see the sea, the wind and the rain as they were, day after day.", "1996-12-01", "1996-12-08", "above", { south: 1 }]] },
     { name: "The slope", head: "The sea isn't flat", src: `${S1.pmel}, ${S1.godas}`, says: [
       ["To understand El Niño, you have to look under the surface. So we cut the ocean open, along the equator.", "1996-12-01", "1996-12-05", "all", {}],
-      [`On the left is Indonesia, on the right South America. What you see is ${us ? "10,500 miles" : "17,000 kilometres"} wide, and only ${m_(300)} deep.`, "1996-12-05", "1996-12-09", "all"],
+      [`On the left is Indonesia, on the right South America. You see only the top ${m_(300)} of the water, ${us ? "10,500 miles" : "17,000 kilometres"} wide. Below it the ocean goes on, for about ${us ? "two and a half miles" : "four kilometres"}.`, "1996-12-05", "1996-12-09", "all"],
       ["Red is [w|warm] and blue is [c|cold]. The white line is the border between the two.", "1996-12-05", "1996-12-10", "all"],
       ["All year long the [a|trade winds] blow from America to Asia, and they push the [w|warm water] ahead of them.", "1996-12-01", "1996-12-10", "mid"],
       [`It piles up at Indonesia. The sea is about ${us ? "one and a half feet" : "half a metre"} higher there than at South America. Yes, the sea has a slope!`, "1996-12-01", "1996-12-10", "west"],

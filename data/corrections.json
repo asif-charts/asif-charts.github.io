@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-26",
+  "where": "Regional seas, all seas at a glance and the masks",
+  "what": "Three days in September 1984 had about a million km² too much ice.",
+  "found": "By laying our own count beside the totals of four institutes, for every day since 1978.",
+  "why": "The mistake is in the climate record that we count: 13, 14 and 15 September 1984 jump up and down again. The numbers of NSIDC, OSI SAF, Bremen and JAXA show nothing of it.",
+  "effect": "The upper edge of the light blue band was too high on those days in some seas. No other year and no ranking of the lowest was touched.",
+  "fix": "Those three days are left out now.",
+  "page": [
+   "Regional seas",
+   "regional.html"
+  ],
+  "code": [
+   "scripts/masks.py",
+   "https://github.com/asif-charts/asif-charts.github.io/blob/main/scripts/masks.py"
+  ]
+ },
+ {
+  "date": "2026-12-26",
   "where": "Map of the Arctic, water at the surface",
   "what": "Parts of the shallow sea along Siberia were grey and looked like land.",
   "found": "A forum member saw it.",

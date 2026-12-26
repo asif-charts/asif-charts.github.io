@@ -7,7 +7,8 @@ code of the chart scripts), and lays the numbers beside what the site shows:
 - the newest daily value on the site against the same day in the source file,
 - the monthly means the site works out against the monthly means NSIDC publishes itself,
 - today's place among all years, counted again from the source file, against what the Lows & highs page says,
-- global sea ice against Arctic plus Antarctic.
+- global sea ice against Arctic plus Antarctic,
+- the ice we count ourselves, cell by cell from the daily maps (masks.py, masks_more.py), against the totals of the institutes.
 A difference is shown as it is, green or red. Writes charts/check/check.json. Run from inside charts/, late in the run.
 """
 import csv
@@ -203,6 +204,20 @@ def main():
                 None if None in both else round(both[0] + both[1], 3), 0.002, "million km²", "https://nsidc.org/data/seaice_index")
     except Exception as e:
         print(f"[check] global: {e}")
+
+    # 5. what we count ourselves from the maps, against the institute's own total: the mean of the last thirty days that both have
+    for label, ours, own, room, source in (("NSIDC", "now.json", "NSIDC_Extent.csv", .35, "https://nsidc.org/data/g02202"), ("Bremen", "now-bremen.json", "more/bremen_extent.csv", .2, "https://seaice.uni-bremen.de/"),
+                                           ("MASIE", "now-masie.json", "more/masie.csv", .45, "https://nsidc.org/data/g02186")):
+        try:
+            seas = json.load(open("masks/" + ours))["days"]; total = {}
+            for row in csv.reader(open(own)):
+                try: total[row[0][:10]] = float(row[1]) / 1e6
+                except (ValueError, IndexError): pass
+            days = [d for d in sorted(seas) if d in total][-30:]
+            add("Counted by ourselves", f"{label}: extent of the 14 seas, mean of {len(days)} days to {dt.date.fromisoformat(days[-1]):%-d %B %Y}", round(sum(sum(v or 0 for v in seas[d]["nsidc2023"][::2]) for d in days) / len(days) / 1000, 3),
+                round(sum(total[d] for d in days) / len(days), 3), room, "million km²", source)
+        except Exception as e:
+            print(f"[check] counted ourselves, {label}: {e}")
 
     if not checks:
         print("[check] nothing could be checked; keeping the previous result")
