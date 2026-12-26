@@ -20,7 +20,7 @@ jobs:
         with: { ref: site }
       - run: |
           pip install -q playwright
-          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter && fc-match Inter          # the font of the website
           python3 -m http.server 8140 >/dev/null 2>&1 &
           sleep 2; mkdir -p out; python tools/film/elnino.py chapter ${{ matrix.n }} out/1${{ matrix.n }}.mp4
       - uses: actions/upload-artifact@v4
@@ -37,7 +37,7 @@ jobs:
       - env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           pip install -q playwright
-          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter && fc-match Inter          # the font of the website
           python tools/film/elnino.py join parts The_story_of_El_Nino.mp4; ls -la The_story_of_El_Nino.mp4
           gh release view films >/dev/null 2>&1 || gh release create films --title "Films" --notes "Films made with the website, free to use in every classroom." --latest=false
           gh release upload films The_story_of_El_Nino.mp4 --clobber
