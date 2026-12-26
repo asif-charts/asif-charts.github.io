@@ -1,8 +1,10 @@
-name: Film of El Niño (by hand)
+name: Film of El Niño (every month, or by hand)
 # The story on enso.html as a video of seven minutes, for the button "Download the film". Start it again after a change in the text (elnino.js), or once a year for the last chapter.
 # The film is not in the repository but with the releases (tag "films"), so it costs no room and no traffic of the website.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '23 2 16 * *'          # the last chapter grows with the newest days; the words are written by hand in elnino.js
 permissions:
   contents: write
 concurrency:
