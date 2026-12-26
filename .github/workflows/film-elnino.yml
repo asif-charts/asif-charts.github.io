@@ -41,5 +41,5 @@ jobs:
           pip install -q playwright
           sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-inter && fc-match Inter          # the font of the website
           python tools/film/elnino.py join parts The_story_of_El_Nino.mp4; ls -la The_story_of_El_Nino.mp4
-          gh release view films >/dev/null 2>&1 || gh release create films --title "Films" --notes "Films made with the website, free to use in every classroom." --latest=false
+          gh release view films >/dev/null 2>&1 || gh release create films --title "Films" --notes "Films made with the website. Teachers can show them as often as they like." --latest=false
           gh release upload films The_story_of_El_Nino.mp4 --clobber
