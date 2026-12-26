@@ -6,7 +6,7 @@
 <title>How the site is checked | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Every day the site lays its own numbers beside the numbers the institutes publish, and lists the mistakes that were found and fixed.">
-<link rel="stylesheet" href="style.css?v=20261313">
+<link rel="stylesheet" href="style.css?v=20261314">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=4"></script>
 </head>
@@ -59,7 +59,7 @@
 <script>
   const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   fetch("charts/check/check.json", { cache: "no-store" }).then(r => r.json()).then(d => {
-    const bad = d.checks.filter(c => c.diff != null && !c.ok).length, miss = d.checks.filter(c => c.diff == null).length + (d.not_checked || []).length;
+    d.checks = d.checks.filter(c => c.group !== "Counted by ourselves"); d.checked = d.checks.filter(c => c.diff != null).length; d.agree = d.checks.filter(c => c.ok).length; const bad = d.checks.filter(c => c.diff != null && !c.ok).length, miss = d.checks.filter(c => c.diff == null).length + (d.not_checked || []).length;
     const set = (id, v) => document.getElementById(id).textContent = v;
     set("ck-n", d.checked); set("ck-ok", d.agree); set("ck-bad", bad); set("ck-miss", miss);
     set("ck-phase", bad ? `${bad} ${bad === 1 ? "number differs" : "numbers differ"} from the source` : "Every number compared agrees with its source");

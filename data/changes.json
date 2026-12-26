@@ -3,6 +3,12 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "Regional seas: only official numbers for now",
+    "note": "What we counted ourselves is off the page until it matches the official numbers.",
+    "more": "We counted another ice map of NSIDC than the one behind its official numbers. Counted from the right map, fifteen test days between 1984 and 2026 come out exactly on NSIDC's numbers. Everything is being counted again.",
+    "page": "regional.html#seas"
+   },
+   {
     "what": "Weather stations: a table you can follow",
     "note": "Every difference stands beside the two numbers it comes from.",
     "more": "The difference compares the average of the last 24 hours with what is normal for the date. That average was not in the table, so a station could be colder than normal now and still show a plus. The month has an average and a difference of its own. In American units the table says °F at the top now.",
@@ -19,12 +25,6 @@
     "note": "Mountains, forests and ice sheets in place of a flat brown, and the snow as it lies now.",
     "more": "The land comes from NASA's Blue Marble, a picture of the Earth without clouds made from many satellite photos. The light on the mountains comes from NOAA's map of heights. Where snow lies is measured every day by the US National Ice Center, so in spring you can watch it melt. With one button you take the snow away.",
     "page": "maps.html#sharp"
-   },
-   {
-    "what": "Our own counts are checked every day too",
-    "note": "What we count from the maps, beside the totals of NSIDC, Bremen and MASIE.",
-    "more": "Also checked: the hole around the Pole. In NSIDC's record it is filled in with the ice around it, in every year. In Bremen's maps we fill it ourselves, and since today also on the few days when the satellite misses a little more than usual.",
-    "page": "check.html"
    },
    {
     "what": "The film of the buoys fills the whole screen",
