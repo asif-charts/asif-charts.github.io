@@ -3,6 +3,12 @@
   "date": "2026-12-26",
   "items": [
    {
+    "what": "HYCOM: a circle every 5 degrees",
+    "note": "The circles of latitude on the HYCOM maps come every 5 degrees now, up to 85° N.",
+    "more": "They used to come every 10 degrees. The new ones in between are a little thinner, so the map stays easy to read. You can switch them off under \"Lines\".",
+    "page": "hycom.html#maps"
+   },
+   {
     "what": "The weather map lets you go where you want",
     "note": "With the navigation \"As on our charts\" the map no longer pulls back while you drag. \"Fly to\" stands at the top of the menu.",
     "more": "The map used to turn towards Greenland while you were still dragging, and that made North America nearly impossible to reach. Now it waits until you let go. Then it turns itself the right way up, and the place in the middle stays in the middle.",
