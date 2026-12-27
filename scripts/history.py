@@ -43,11 +43,11 @@ def fetch(url):
     for i in range(6):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "ASIF-Charts (forum.arctic-sea-ice.net companion site)"})
-            with urllib.request.urlopen(req, timeout=120) as r:
+            with urllib.request.urlopen(req, timeout=60) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:
             print(f"[history] {url}: {e}")
-            time.sleep(10 * (i + 1))
+            time.sleep(4 + 2 * i)
     raise RuntimeError(f"could not download {url}")
 
 

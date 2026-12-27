@@ -31,11 +31,11 @@ CREDIT = "Data: NOAA Global Monitoring Laboratory, global average of marine surf
 def fetch(url):
     for i in range(6):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "ASIF-Charts"}), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "ASIF-Charts"}), timeout=30) as r:
                 return r.read().decode()
         except Exception as e:
             print(f"[gases] {url}: {e}")
-            time.sleep(10 * (i + 1))
+            time.sleep(3 + i)
     raise RuntimeError(f"could not download {url}")
 
 

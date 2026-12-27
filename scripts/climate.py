@@ -36,12 +36,12 @@ plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "DejaVu Sans"]
 def fetch(url, tries=4, wait=20):
     for i in range(tries):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r:
                 return r.read()
         except OSError:
             if i == tries - 1:
                 raise
-            time.sleep(wait * (i + 1))
+            time.sleep(min(20, wait * (i + 1)))
 
 
 def style(ax, title, credit):
@@ -64,7 +64,7 @@ def noaa(name):
     """NOAA's file, or our copy of last time: its server hangs up on many connections on some days (27 Dec 2026), and works again a moment later"""
     copy = OUT / name
     try:
-        raw = fetch("https://gml.noaa.gov/webdata/ccgg/trends/co2/" + name, 16, 2)
+        raw = fetch("https://gml.noaa.gov/webdata/ccgg/trends/co2/" + name, 12, 1)
         if len(raw) < 20000:
             raise OSError(f"only {len(raw)} bytes")
         copy.write_bytes(raw)
