@@ -18,6 +18,7 @@ MENU = [
         ("Antarctica &amp; global", "antarctica.html"),
         ("Maps &amp; thickness", None),
         ("Ice maps", "maps.html"),
+        ("Radar close-up", "radar.html"),
         ("HYCOM", "hycom.html"),
         ("Under the sea", "under.html"),
         ("Atlantification", "atlantification.html"),

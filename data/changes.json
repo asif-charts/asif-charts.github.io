@@ -3,6 +3,12 @@
   "date": "2026-12-27",
   "items": [
    {
+    "what": "New page: Radar close-up",
+    "note": "Thwaites, Fram Strait, Nares Strait, Petermann Glacier and the ice north of Greenland, so sharp that you see single icebergs and floes.",
+    "more": "The pictures come from the European radar satellites Sentinel-1, which see through clouds and in the dark. Two dates lie side by side with a line to drag, and the last weeks play as a film. The pictures of the past year are being added little by little.",
+    "page": "radar.html"
+   },
+   {
     "what": "The space bar plays and pauses",
     "note": "In the El Niño story, on the weather map, HYCOM and in the films.",
     "more": "In full screen it always works. Otherwise it is for the map or film you clicked last. In the El Niño story it could leave full screen instead of pausing: that is over.",

@@ -158,7 +158,7 @@
 // Only with a mouse: a phone has no double click. Never in the film of El Niño (filmClock)
 (function () {
   if (window.filmClock || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const KEY = "asif-full-hint", KINDS = [".gl-stage", ".hy-stage", ".at-stage", ".us-map", ".en-stage", ".anim-view"]; let known; try { known = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return; }
+  const KEY = "asif-full-hint", KINDS = [".gl-stage", ".hy-stage", ".at-stage", ".us-map", ".rd-stage", ".en-stage", ".anim-view"]; let known; try { known = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return; }
   const keep = v => { known = v; try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { } }; if (known === "done") return;
   let pill = null, met = new Set(); const away = () => { if (!pill) return; const p = pill; p.classList.remove("show"); setTimeout(() => { p.remove(); if (pill === p) pill = null; }, 700); };
   document.addEventListener("fullscreenchange", () => { if (document.fullscreenElement) { keep("done"); away(); clearInterval(look); eye.disconnect(); } });
@@ -170,7 +170,7 @@
 // The space bar plays and pauses, as in every film: in full screen always, and otherwise for the map or film you clicked last, or the El Niño story when it is on the screen (Freegrass, 27 December 2026).
 // A button that was clicked with the mouse keeps the attention of the browser, and then the space bar clicked it again (it left full screen); only who walks through the buttons with the Tab key still presses them with it
 (function () {
-  const PLAY = ".en-play:not(.en-full), [data-do=play], #hy-play, .anim-play", ZONE = ".en-stage, #moving, #hycom, figure.anim, .card"; let last = null, held = false, tabbed = false;
+  const PLAY = ".en-play:not(.en-full), [data-do=play], [data-rd=play], #hy-play, .anim-play", ZONE = ".en-stage, #radar, #moving, #hycom, figure.anim, .card"; let last = null, held = false, tabbed = false;
   const onScreen = el => { const b = el.getBoundingClientRect(), h = Math.min(b.bottom, innerHeight) - Math.max(b.top, 0); return h > .5 * Math.min(b.height, innerHeight); };
   addEventListener("keydown", e => { if (e.key === "Tab") tabbed = true; }, true);      // not :focus-visible: that turns on by itself at the first key, and then the space bar pressed the button of the chapter again
   addEventListener("pointerdown", e => { tabbed = false; const z = e.target.closest?.(ZONE); last = z?.querySelector(PLAY) ? z : null; }, { capture: true, passive: true });
