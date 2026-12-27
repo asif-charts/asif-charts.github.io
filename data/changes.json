@@ -5,7 +5,7 @@
    {
     "what": "Click a town for its weather",
     "note": "On the weather map: the temperature now, the wind, and the coming days with their rain.",
-    "more": "Capitals are on the map already; with the magnifying glass you find any other town of more than 15,000 people. The numbers come from the European model (ECMWF), with NOAA's one click away, for a square of 25 km: calculated, not measured. The weather stations around the Arctic show measured temperatures, as before.",
+    "more": "Put \"Capitals and towns\" on in the menu: the closer you come, the more towns you see. With the magnifying glass you find any town of more than 15,000 people. The numbers come from the European model (ECMWF), with NOAA's one click away, for a square of 25 km: calculated, not measured. The weather stations around the Arctic show measured temperatures, as before.",
     "page": "weather.html#map"
    },
    {
