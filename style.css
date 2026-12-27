@@ -971,3 +971,11 @@ footer { max-width: 900px; margin: 0 auto; }
 /* while the globe tells a story, the question about units waits (27 December 2026) */
 body:has(#moving.telling) .un-card { display: none; }
 #enso-date { display: block; max-width: 34ch; margin-top: .4rem; font-size: .82rem; line-height: 1.45; opacity: .85; } #enso-date:empty { display: none; }
+
+/* the stories: stories.html and the front page (stories.js) */
+.stories { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 1rem; margin: .6rem 0 1.8rem; } .story em { position: absolute; right: .7rem; top: .7rem; padding: .18rem .6rem; border-radius: 999px; background: rgba(7, 19, 31, .78); color: #fff; font: 600 .8rem Inter, system-ui, sans-serif; }
+.story-play { position: absolute; left: 50%; top: 42%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: rgba(255, 122, 61, .94); box-shadow: 0 2px 16px rgba(5, 15, 26, .5); transition: transform .25s; } .story-play::after { content: ""; position: absolute; left: 23px; top: 18px; border-left: 18px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent; } .story:hover .story-play { transform: scale(1.12); }
+.stories-front { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: .8rem 0 0; } .stories-front .story-big { grid-column: 1 / -1; } .stories-front .story-big img { aspect-ratio: 16 / 7; } .stories-front .story-big b { font-size: 1.7rem; } .stories-front .story:not(.story-big) .story-play { width: 40px; height: 40px; margin: -20px 0 0 -20px; } .stories-front .story:not(.story-big) .story-play::after { left: 16px; top: 12px; border-left-width: 12px; border-top-width: 8px; border-bottom-width: 8px; } .stories-front .story:not(.story-big) b { font-size: 1.02rem; } .stories-front .story:not(.story-big) small { display: none; }
+@media (max-width: 900px) { .stories-front { grid-template-columns: 1fr 1fr; } .stories-front .story-big img { aspect-ratio: 16 / 10; } .stories-front .story-big b { font-size: 1.3rem; } }
+.story .story-kind { right: auto; left: .7rem; background: #ff7a3d; color: #0b1c2b; } .stories-front .story:not(.story-big) .story-play { top: 38%; }
+.stories .story-play { top: 34%; }

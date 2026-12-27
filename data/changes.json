@@ -3,6 +3,18 @@
   "date": "2026-12-27",
   "items": [
    {
+    "what": "Greenland down, everywhere",
+    "note": "The weather map and the globe turn as on our charts now, unless you chose another way yourself.",
+    "more": "In the Arctic Greenland is always at the bottom, and further south north is up. When you let go, the map turns itself the right way. The other ways to turn it are still in the menu, and a double click on the compass puts north up.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "Stories have a page of their own",
+    "note": "El Niño, Panama, the Arctic, methane and your own town, with a picture for each.",
+    "more": "They are in the menu and on the front page. New is the story of methane, which starts with Antarctica: its ice holds air of 800,000 years ago. Every story now ends with the next one. And after a remark from a reader, the pictures with two years side by side first show the whole of the old year, before the line brings in the new one.",
+    "page": "stories.html"
+   },
+   {
     "what": "Tell me a story about my town",
     "note": "On the globe every town can tell its own story: the weather now, and how much warmer it got since 1880.",
     "more": "Look up a town with \"Your own town\", or click on a name, and choose \"Tell me a story about this place\". The weather comes from the European model. The years come from NASA's record of the warming, for the region around the town; the oldest years are left out where there were too few thermometers. The link in the address bar opens the same story again, so you can share it.",

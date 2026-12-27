@@ -1,0 +1,50 @@
+{
+ "front": "elnino",
+ "stories": [
+  {
+   "key": "methane",
+   "group": "Air",
+   "title": "The gas you can't see",
+   "say": "Methane, and why Antarctica knows its story best",
+   "time": "2 minutes",
+   "href": "earth.html?story=methane",
+   "date": "2026-12-27"
+  },
+  {
+   "key": "town",
+   "group": "Your own town",
+   "title": "Tell me a story about my town",
+   "say": "The weather now, and how much warmer it got since 1880",
+   "time": "1 minute",
+   "href": "earth.html?town",
+   "date": "2026-12-27"
+  },
+  {
+   "key": "panama",
+   "group": "Sea",
+   "title": "The cold water that didn't come",
+   "say": "Panama, 2025: the sea stayed warm, and the fish stayed away",
+   "time": "3 minutes",
+   "href": "earth.html?story=panama",
+   "date": "2026-12-27"
+  },
+  {
+   "key": "arctic",
+   "group": "Ice",
+   "title": "The story of the Arctic",
+   "say": "What happened to the ice since 1979, and why",
+   "time": "3½ minutes",
+   "href": "earth.html?story=arctic",
+   "date": "2026-12-27"
+  },
+  {
+   "key": "elnino",
+   "group": "Sea",
+   "title": "The story of El Niño",
+   "say": "How the Pacific turns the weather of the whole world around, told with the real sea of 1997",
+   "time": "9 minutes",
+   "href": "enso.html#how",
+   "date": "2026-12-26"
+  }
+ ]
+}
