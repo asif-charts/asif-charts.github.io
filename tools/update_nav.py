@@ -31,6 +31,7 @@ MENU = [
         ("Webcams", "webcams.html"),
     ]),
     ("Climate", [
+        ("The globe (experimental)", "earth.html"),
         ("World temperature", "world.html"),
         ("Greenhouse gases", "climate.html"),
         ("El Niño &amp; La Niña", "enso.html"),

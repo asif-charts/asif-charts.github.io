@@ -3,6 +3,12 @@
   "date": "2026-12-27",
   "items": [
    {
+    "what": "Experimental: the globe, and the story of the Arctic",
+    "note": "Everything on one Earth, and the globe tells you what happened to the ice.",
+    "more": "Measured ice of every day and every year since 1979, the age of the ice, the warming since 1880, the weather and the sea, on one globe. The story takes about two and a half minutes, and it waits when you turn the globe. It is an experiment: things can still change or break. More stories are coming.",
+    "page": "earth.html"
+   },
+   {
     "what": "Click a town for its weather",
     "note": "On the weather map: the temperature now, the wind, and the coming days with their rain.",
     "more": "Put \"Capitals and towns\" on in the menu: the closer you come, the more towns you see. With the magnifying glass you find any town of more than 15,000 people. The numbers come from the European model (ECMWF), with NOAA's one click away, for a square of 25 km: calculated, not measured. The weather stations around the Arctic show measured temperatures, as before.",
