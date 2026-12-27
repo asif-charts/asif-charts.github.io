@@ -29,7 +29,7 @@ CREDIT = "Data: NOAA Global Monitoring Laboratory, global average of marine surf
 
 
 def fetch(url):
-    for i in range(3):
+    for i in range(6):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "ASIF-Charts"}), timeout=60) as r:
                 return r.read().decode()

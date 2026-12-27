@@ -33,7 +33,7 @@ plt.rcParams["font.family"] = "sans-serif"
 plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "DejaVu Sans"]
 
 
-def fetch(url, tries=4):
+def fetch(url, tries=4, wait=20):
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
@@ -41,7 +41,7 @@ def fetch(url, tries=4):
         except OSError:
             if i == tries - 1:
                 raise
-            time.sleep(20 * (i + 1))
+            time.sleep(wait * (i + 1))
 
 
 def style(ax, title, credit):
@@ -60,8 +60,23 @@ def save(fig, name):
     plt.close(fig)
 
 
+def noaa(name):
+    """NOAA's file, or our copy of last time: its server hangs up on many connections on some days (27 Dec 2026), and works again a moment later"""
+    copy = OUT / name
+    try:
+        raw = fetch("https://gml.noaa.gov/webdata/ccgg/trends/co2/" + name, 16, 2)
+        if len(raw) < 20000:
+            raise OSError(f"only {len(raw)} bytes")
+        copy.write_bytes(raw)
+    except OSError as e:
+        if not copy.exists():
+            raise
+        print(f"[climate] {name}: {e}; our copy of last time is used")
+    return copy.read_text()
+
+
 def co2():
-    mm = pd.read_csv(io.BytesIO(fetch("https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv")), comment="#")
+    mm = pd.read_csv(io.StringIO(noaa("co2_mm_mlo.csv")), comment="#")
     mm.columns = [c.strip() for c in mm.columns]
     mm["date"] = pd.to_datetime(dict(year=mm.year, month=mm.month, day=15))
     mm = mm[mm["average"] > 0]
@@ -81,8 +96,8 @@ def co2():
     save(fig, "CO2 1.png")
 
     # 2. daily, this year vs recent years
-    raw = fetch("https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_daily_mlo.txt").decode()
-    rows = [l.split() for l in raw.splitlines() if l.strip() and not l.startswith("#")]
+    raw = noaa("co2_daily_mlo.csv")
+    rows = [l.split(",") for l in raw.splitlines() if l.strip() and not l.startswith("#")]
     d = pd.DataFrame([(int(r[0]), int(r[1]), int(r[2]), float(r[4])) for r in rows if len(r) >= 5], columns=["y", "m", "d", "co2"])
     d = d[d.co2 > 0]
     d["date"] = pd.to_datetime(dict(year=d.y, month=d.m, day=d.d))
@@ -116,6 +131,17 @@ def co2():
     save(fig, "CO2 3.png")
     return {"date": f"{last['date']:%Y-%m-%d}", "daily": round(float(last['co2']), 2), "month": f"{last_m['date']:%Y-%m}",
             "monthly": round(float(last_m['average']), 2), "growth_year": int(growth.index[-1]),
+            "growth": round(float(growth.iloc[-1]), 2), "growth_rank": int((growth > growth.iloc[-1]).sum()) + 1}
+
+
+def co2_ours():
+    """the same numbers from the files we saved the last time NOAA answered"""
+    d = pd.read_csv(OUT / "co2_daily.csv", parse_dates=["date"]).iloc[-1]
+    m = pd.read_csv(OUT / "co2_monthly.csv", parse_dates=["date"])
+    year = m.groupby(m.date.dt.year)["average"].agg(["mean", "size"])
+    growth = year["mean"][year["size"] == 12].diff().dropna()
+    return {"date": f"{d['date']:%Y-%m-%d}", "daily": round(float(d['co2']), 2), "month": f"{m['date'].iloc[-1]:%Y-%m}",
+            "monthly": round(float(m['average'].iloc[-1]), 2), "growth_year": int(growth.index[-1]),
             "growth": round(float(growth.iloc[-1]), 2), "growth_rank": int((growth > growth.iloc[-1]).sum()) + 1}
 
 
@@ -161,6 +187,12 @@ def main():
             print(f"[climate] {key}: {status[key]}")
         except Exception as e:
             print(f"[climate] {key} failed: {e}")
+            if key == "co2" and "co2" not in status:
+                try:
+                    status["co2"] = co2_ours()
+                    print(f"[climate] co2 from our own files: {status['co2']}")
+                except Exception as e:
+                    print(f"[climate] our own co2 files: {e}")
     (OUT / "climate_status.json").write_text(json.dumps(status, indent=1))
 
 

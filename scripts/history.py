@@ -40,7 +40,7 @@ HADCET = "https://www.metoffice.gov.uk/hadobs/hadcet/data/meantemp_monthly_total
 
 
 def fetch(url):
-    for i in range(3):
+    for i in range(6):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "ASIF-Charts (forum.arctic-sea-ice.net companion site)"})
             with urllib.request.urlopen(req, timeout=120) as r:
