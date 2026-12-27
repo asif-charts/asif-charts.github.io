@@ -3,6 +3,12 @@
   "date": "2026-12-27",
   "items": [
    {
+    "what": "The space bar plays and pauses",
+    "note": "In the El Niño story, on the weather map, HYCOM and in the films.",
+    "more": "In full screen it always works. Otherwise it is for the map or film you clicked last. In the El Niño story it could leave full screen instead of pausing: that is over.",
+    "page": "enso.html#how"
+   },
+   {
     "what": "Antarctica and the buoys on real land",
     "note": "The ice maps of Antarctica and the map of the buoys have mountains and ice sheets now, in place of flat brown.",
     "more": "The Arctic maps had them already. The numbers under the maps are the same as before: only the land and the colours changed. Click a map to see it large.",

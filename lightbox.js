@@ -166,3 +166,14 @@
     el.hintAt = setTimeout(() => { if (pill || known === "done" || known.includes(kind) || document.fullscreenElement) return; keep([...known, kind]); pill = document.createElement("div"); pill.className = "full-hint"; pill.setAttribute("aria-hidden", "true"); pill.textContent = "Double click for full screen"; el.append(pill); const p = pill; requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add("show"))); setTimeout(() => { if (pill === p) away(); }, 6000); }, 2500); }), { threshold: [0, .5, .9] });
   const find = () => KINDS.forEach(k => { if (!known.includes(k)) document.querySelectorAll(k).forEach(el => { if (!met.has(el)) { met.add(el); el.dataset.fullHint = k; eye.observe(el); } }); }), look = setInterval(find, 1000); setTimeout(() => clearInterval(look), 30000); find();      // the maps are put on the page by their own scripts, a little later
 })();
+
+// The space bar plays and pauses, as in every film: in full screen always, and otherwise for the map or film you clicked last, or the El Niño story when it is on the screen (Freegrass, 27 December 2026).
+// A button that was clicked with the mouse keeps the attention of the browser, and then the space bar clicked it again (it left full screen); only who walks through the buttons with the Tab key still presses them with it
+(function () {
+  const PLAY = ".en-play:not(.en-full), [data-do=play], #hy-play, .anim-play", ZONE = ".en-stage, #moving, #hycom, figure.anim, .card"; let last = null, held = false;
+  const onScreen = el => { const b = el.getBoundingClientRect(), h = Math.min(b.bottom, innerHeight) - Math.max(b.top, 0); return h > .5 * Math.min(b.height, innerHeight); };
+  addEventListener("pointerdown", e => { const z = e.target.closest?.(ZONE); last = z?.querySelector(PLAY) ? z : null; }, { capture: true, passive: true });
+  addEventListener("keydown", e => { if (e.key !== " " || e.ctrlKey || e.altKey || e.metaKey || document.querySelector(".zoom.open")) return; const t = e.target; if (t.matches?.("input:not([type=range]):not([type=checkbox]), textarea, select, summary, [contenteditable]") || t.matches?.("button, a, [tabindex]") && t.matches(":focus-visible")) return;
+    const full = document.fullscreenElement || document.querySelector(".en-big"), story = document.querySelector("#en-cut .en-stage"), z = full || [last, story].find(q => q?.isConnected && onScreen(q)), b = z?.querySelector(PLAY); if (!b) return; e.preventDefault(); e.stopPropagation(); held = true; if (!e.repeat) b.click(); }, true);
+  addEventListener("keyup", e => { if (e.key === " " && held) { held = false; e.preventDefault(); } }, true);
+})();
