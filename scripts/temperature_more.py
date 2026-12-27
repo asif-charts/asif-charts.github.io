@@ -7,6 +7,7 @@ after both. Writes:
   Arctic FDD 1.png       freezing degree days since 1 September
   Arctic yearly 1.png    yearly anomaly since 1940 (with the world, if available)
 """
+import json
 import datetime as dt
 from pathlib import Path
 
@@ -144,7 +145,8 @@ def main():
         print("[temperature_more] ERA5_Arctic_T2.csv missing, skipped")
         return
     s = long_table(src)
-    status = {}
+    old = Path("Arctic_temperature_status.json")
+    status = json.loads(old.read_text()) if old.exists() else {}      # a source that doesn't answer keeps its last number, with its own date (27 Dec 2026: the CO2 number was gone from the front page)
     for name, fn in [("anomaly_365", lambda: anomaly_chart(s)), ("fdd", lambda: fdd_chart(s))]:
         try:
             status[name] = fn()
@@ -155,7 +157,6 @@ def main():
         yearly_chart(s, long_table(w) if w.exists() else None)
     except Exception as e:
         print(f"[temperature_more] yearly failed, keeping the previous chart: {e}")
-    import json
     Path("Arctic_temperature_status.json").write_text(json.dumps(status, indent=1))
     print(f"[temperature_more] {status}")
 

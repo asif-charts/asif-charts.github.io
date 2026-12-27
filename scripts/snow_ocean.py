@@ -207,7 +207,8 @@ def ao_forecast():
 
 def main():
     OUT.mkdir(exist_ok=True)
-    status = {}
+    old = OUT / "status.json"
+    status = json.loads(old.read_text()) if old.exists() else {}      # a source that doesn't answer keeps its last number, with its own date (27 Dec 2026: the CO2 number was gone from the front page)
     for key, job in [("snow", snow),
                      ("sst_world", lambda: sst("world2", "World (60°S-60°N)", "SST World.png")),
                      ("ao", ao), ("ao_forecast", ao_forecast)]:

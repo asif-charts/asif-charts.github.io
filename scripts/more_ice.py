@@ -81,7 +81,8 @@ def masie_seas(lines):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    status = {}
+    old = OUT / "more_ice_status.json"
+    status = json.loads(old.read_text()) if old.exists() else {}      # a source that doesn't answer keeps its last number, with its own date (27 Dec 2026: the CO2 number was gone from the front page)
     try:
         txt = fetch(MASIE)
         lines = [l for l in txt.splitlines() if l[:1].isdigit() or l.strip()[:1].isdigit()]

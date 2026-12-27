@@ -334,7 +334,8 @@ def sea_ice_1850(status):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    status = {}
+    old = OUT / "history_status.json"
+    status = json.loads(old.read_text()) if old.exists() else {}      # a source that doesn't answer keeps its last number, with its own date (27 Dec 2026: the CO2 number was gone from the front page)
     had = running = None
     try:
         had, running = hadcrut()

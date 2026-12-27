@@ -421,7 +421,8 @@ def enso_global(status):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    status = {}
+    old = OUT / "ocean_enso_status.json"
+    status = json.loads(old.read_text()) if old.exists() else {}      # a source that doesn't answer keeps its last number, with its own date (27 Dec 2026: the CO2 number was gone from the front page)
     for name, fn in [("North Atlantic", north_atlantic), ("ENSO", enso), ("ENSO events", enso_events),
                      ("ENSO regions", enso_regions), ("ENSO wind and clouds", enso_wind), ("ENSO ocean and air", enso_heat_soi_mei), ("ENSO and global temperature", enso_global)]:
         try:

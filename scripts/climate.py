@@ -12,6 +12,7 @@ import datetime
 import io
 import json
 import pathlib
+import time
 import urllib.request
 
 import matplotlib.dates as mdates
@@ -32,9 +33,15 @@ plt.rcParams["font.family"] = "sans-serif"
 plt.rcParams["font.sans-serif"] = ["Arial", "Helvetica", "DejaVu Sans"]
 
 
-def fetch(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
-        return r.read()
+def fetch(url, tries=4):
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+                return r.read()
+        except OSError:
+            if i == tries - 1:
+                raise
+            time.sleep(20 * (i + 1))
 
 
 def style(ax, title, credit):
@@ -146,7 +153,8 @@ def global_temp():
 
 def main():
     OUT.mkdir(exist_ok=True)
-    status = {}
+    old = OUT / "climate_status.json"
+    status = json.loads(old.read_text()) if old.exists() else {}      # a source that doesn't answer keeps its last number, with its own date (27 Dec 2026: the CO2 number was gone from the front page)
     for key, job in (("co2", co2), ("global_temp", global_temp)):
         try:
             status[key] = job()
