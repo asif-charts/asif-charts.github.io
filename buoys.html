@@ -6,7 +6,7 @@
 <title>Drifting buoys | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Drifting buoys on the Arctic sea ice: where they are, where they drifted in the last 30 and 90 days, and the temperature and pressure they report.">
-<link rel="stylesheet" href="style.css?v=20261322">
+<link rel="stylesheet" href="style.css?v=20261323">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=4"></script>
 </head>
@@ -33,7 +33,7 @@
   <p class="intro">Dozens of buoys are frozen into the pack ice and drift with it. Every few minutes they report where they are, the air pressure and the temperature. Where the buoys go, the ice goes: this is the drift you can't see on an extent chart. The satellites see it too: <a href="maps.html">the drift on the ice maps</a>. What hangs under the ice is on <a href="under.html">Under the sea</a>. They come from the <a href="https://iabp.apl.uw.edu/">International Arctic Buoy Programme</a>, in which research institutes from many countries work together. Talk about it on the <a href="https://forum.arctic-sea-ice.net/index.php/board,3.0.html">Arctic sea ice board of the forum</a>.</p>
 
   <div class="night">
-  <div class="panel-head" id="film"><h2>Where the ice is going</h2><span class="src">Source: IABP, University of Washington</span></div>
+  <div class="panel-head with-full" id="film"><h2>Where the ice is going</h2><button class="tc-full" type="button" data-large=".night [data-a=full]">Full screen</button><span class="src">Source: IABP, University of Washington</span></div>
   <p class="intro">Every dot is a buoy that is frozen into the ice, with its way of the last month behind it. The colour is the temperature it measures. Point at a buoy for its speed, or click it for its whole story.</p>
   <div id="by-film"></div>
   </div>
@@ -181,7 +181,7 @@
     loadTracks().then(tr => window.asifDrift(document.getElementById("by-film"), rows, tr, s.through, id => { all = true; const b = rows.find(q => q.id === id); if (b && b.ice === false) document.getElementById("by-ice").checked = false; open = null; show(); const row = body.querySelector(`tr.pick[data-id="${CSS.escape(id)}"]`); if (row) { toggle(row); row.scrollIntoView({ block: "start", behavior: "smooth" }); } })).catch(e => { console.error(e); document.getElementById("film").closest(".night").hidden = true; });
   }).catch(e => { console.error(e); document.getElementById("by-status").remove(); });
 </script>
-<script src="lightbox.js?v=19"></script>
+<script src="lightbox.js?v=20"></script>
 <script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

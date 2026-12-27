@@ -6,7 +6,7 @@
 <title>Weather | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="The weather over the Arctic and Antarctica: one map of the whole Earth with the forecast and the past three months, the forecast in words, the temperature at the weather stations, and the Arctic Oscillation with its forecast.">
-<link rel="stylesheet" href="style.css?v=20261322">
+<link rel="stylesheet" href="style.css?v=20261323">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=4"></script>
 </head>
@@ -22,7 +22,7 @@
 
 <main>
   <div class="night">
-  <div class="panel-head" id="weather-head"><h2>The weather map</h2><span class="src">Source: NOAA, ECMWF, Canada, UK Met Office, NASA</span></div>
+  <div class="panel-head with-full" id="weather-head"><h2>The weather map</h2><button class="tc-full" type="button" data-large="#moving [data-do=full]" data-only>Full screen</button><span class="src">Source: NOAA, ECMWF, Canada, UK Met Office, NASA</span></div>
   <p class="intro">Everything in one map. Push it around with your mouse, also over the poles. A double click on the compass puts north up. The magnifying glass flies you to any town, sea or island. Rather move it another way? There are five to choose from, under Navigation in the menu. A click plays or pauses, a double click is full screen. The first days of a forecast are solid; treat the last two as one possibility among several.</p>
   <span id="map" class="spot"></span>
   <div id="moving"></div>
@@ -146,7 +146,7 @@
 <script src="floatmenu.js?v=3"></script>
 <script src="gif.js?v=3"></script>
 <script src="projections.js?v=2"></script>
-<script src="moving.js?v=36"></script>
+<script src="moving.js?v=37"></script>
 <script>
   // The forecast in words: from forecast.py in the asif-gifs repository.
   fetch("https://freegrasss.github.io/asif-gifs/forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
@@ -166,7 +166,7 @@
 <script src="placeforecast.js?v=3"></script>
 <script src="timechart.js?v=28"></script>
 <script src="stations.js?v=14"></script>
-<script src="lightbox.js?v=19"></script>
+<script src="lightbox.js?v=20"></script>
 <script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

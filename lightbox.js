@@ -178,3 +178,5 @@
     const full = document.fullscreenElement || document.querySelector(".en-big"), story = document.querySelector("#en-cut .en-stage"), z = full || [last, story].find(q => q?.isConnected && onScreen(q)), b = z?.querySelector(PLAY); if (!b) return; e.preventDefault(); e.stopPropagation(); held = true; if (!e.repeat) b.click(); }, true);
   addEventListener("keyup", e => { if (e.key === " " && held) { held = false; e.preventDefault(); } }, true);
 })();
+// "Full screen" in words beside the title of a map (Freegrass, 27 December 2026: "Don't forget the full screen button on all your awesome maps!"): it presses the small button on the map itself. data-only: this map has no full screen on an iPhone, so no button there
+document.querySelectorAll("[data-large]").forEach(b => { if (b.hasAttribute("data-only") && !document.documentElement.requestFullscreen) b.remove(); else b.onclick = () => { b.blur(); document.querySelector(b.dataset.large)?.click(); }; });

@@ -3,6 +3,18 @@
   "date": "2026-12-27",
   "items": [
    {
+    "what": "Click a town for its weather",
+    "note": "On the weather map: the temperature now, the wind, and the coming days with their rain.",
+    "more": "Capitals are on the map already; with the magnifying glass you find any other town of more than 15,000 people. The numbers come from NOAA's forecast model, for a square of 25 km: calculated, not measured. The weather stations around the Arctic show measured temperatures, as before.",
+    "page": "weather.html#map"
+   },
+   {
+    "what": "A Full screen button beside every map",
+    "note": "The weather map, HYCOM, the Map of the Arctic, Under the sea, the buoys and the radar pictures.",
+    "more": "A double click on the map still does the same. On an iPhone the button is only there where full screen is possible.",
+    "page": "weather.html#map"
+   },
+   {
     "what": "New page: Radar close-up",
     "note": "Thwaites, Fram Strait, Nares Strait, Petermann Glacier and the ice north of Greenland, so sharp that you see single icebergs and floes.",
     "more": "The pictures come from the European radar satellites Sentinel-1, which see through clouds and in the dark. Two dates lie side by side with a line to drag, and the last weeks play as a film. The pictures of the past year are being added little by little.",
