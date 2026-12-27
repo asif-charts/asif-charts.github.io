@@ -2,6 +2,15 @@
  "front": "elnino",
  "stories": [
   {
+   "key": "greenland",
+   "group": "Ice",
+   "title": "The island that gets lighter",
+   "say": "Greenland, weighed by satellites since 2002",
+   "time": "2 minutes",
+   "href": "earth.html?story=greenland",
+   "date": "2026-12-28"
+  },
+  {
    "key": "methane",
    "group": "Air",
    "title": "The gas you can't see",

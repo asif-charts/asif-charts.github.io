@@ -3,6 +3,18 @@
   "date": "2026-12-28",
   "items": [
    {
+    "what": "A new story: Greenland",
+    "note": "The globe tells how much ice Greenland lost since 2002, and how you weigh an island.",
+    "more": "The maps are those of NASA's satellites GRACE and GRACE-FO, one for every year. The numbers are the same as on the page about glaciers. The blocks on the map are not a mistake: they are the smallest pieces that these satellites can tell apart.",
+    "page": "earth.html?story=greenland"
+   },
+   {
+    "what": "Download a story, and go on to the next",
+    "note": "At the end of a story there is a button to download it as a film.",
+    "more": "The Arctic and methane are ready in full HD; Panama follows. For your own town your browser makes the film itself: it plays the story once more, about a minute. The button \"Next story\" is always there, and takes one that you haven't seen yet.",
+    "page": "earth.html"
+   },
+   {
     "what": "All seas at a glance, with the newest borders",
     "note": "The fourteen small charts open with NSIDC's borders of 2023 now.",
     "more": "NSIDC gives no numbers of its own for these borders, so we count them from the map behind its official numbers; the total of every day is equal to NSIDC's. With one click on \"NSIDC 2007\" you see the official numbers per sea again. The other borders and sources are still there.",
