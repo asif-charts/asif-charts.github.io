@@ -3,6 +3,12 @@
   "date": "2026-12-27",
   "items": [
    {
+    "what": "The globe tells a second story: Panama",
+    "note": "The cold water that didn't come in 2025, and what that did to the fish.",
+    "more": "Every year from January to April cold water comes up in the Gulf of Panama. In 2025 it stayed away for the first time in more than forty years. The maps are NOAA's sea temperature since 1985; the numbers of the wind and the fish come from two studies by the scientists in Panama. Why it happened is not known yet.",
+    "page": "earth.html?story=panama"
+   },
+   {
     "what": "El Niño: the date beside the numbers",
     "note": "The page now says which week the newest number is from.",
     "more": "Without a date it looked as if the numbers could be old. NOAA brings out a new week every Monday; we look several times a day.",
