@@ -170,10 +170,11 @@
 // The space bar plays and pauses, as in every film: in full screen always, and otherwise for the map or film you clicked last, or the El Niño story when it is on the screen (Freegrass, 27 December 2026).
 // A button that was clicked with the mouse keeps the attention of the browser, and then the space bar clicked it again (it left full screen); only who walks through the buttons with the Tab key still presses them with it
 (function () {
-  const PLAY = ".en-play:not(.en-full), [data-do=play], #hy-play, .anim-play", ZONE = ".en-stage, #moving, #hycom, figure.anim, .card"; let last = null, held = false;
+  const PLAY = ".en-play:not(.en-full), [data-do=play], #hy-play, .anim-play", ZONE = ".en-stage, #moving, #hycom, figure.anim, .card"; let last = null, held = false, tabbed = false;
   const onScreen = el => { const b = el.getBoundingClientRect(), h = Math.min(b.bottom, innerHeight) - Math.max(b.top, 0); return h > .5 * Math.min(b.height, innerHeight); };
-  addEventListener("pointerdown", e => { const z = e.target.closest?.(ZONE); last = z?.querySelector(PLAY) ? z : null; }, { capture: true, passive: true });
-  addEventListener("keydown", e => { if (e.key !== " " || e.ctrlKey || e.altKey || e.metaKey || document.querySelector(".zoom.open")) return; const t = e.target; if (t.matches?.("input:not([type=range]):not([type=checkbox]), textarea, select, summary, [contenteditable]") || t.matches?.("button, a, [tabindex]") && t.matches(":focus-visible")) return;
+  addEventListener("keydown", e => { if (e.key === "Tab") tabbed = true; }, true);      // not :focus-visible: that turns on by itself at the first key, and then the space bar pressed the button of the chapter again
+  addEventListener("pointerdown", e => { tabbed = false; const z = e.target.closest?.(ZONE); last = z?.querySelector(PLAY) ? z : null; }, { capture: true, passive: true });
+  addEventListener("keydown", e => { if (e.key !== " " || e.ctrlKey || e.altKey || e.metaKey || document.querySelector(".zoom.open")) return; const t = e.target; if (t.matches?.("input:not([type=range]):not([type=checkbox]), textarea, select, summary, [contenteditable]") || t.matches?.("button, a, [tabindex]") && tabbed) return;
     const full = document.fullscreenElement || document.querySelector(".en-big"), story = document.querySelector("#en-cut .en-stage"), z = full || [last, story].find(q => q?.isConnected && onScreen(q)), b = z?.querySelector(PLAY); if (!b) return; e.preventDefault(); e.stopPropagation(); held = true; if (!e.repeat) b.click(); }, true);
   addEventListener("keyup", e => { if (e.key === " " && held) { held = false; e.preventDefault(); } }, true);
 })();
