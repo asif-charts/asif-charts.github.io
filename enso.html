@@ -6,7 +6,7 @@
 <title>El Niño and La Niña | ASIF Charts</title>
   <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="El Niño and La Niña right now: the Oceanic Niño Index, the four Niño regions, ocean heat content, the Southern Oscillation, and how this event compares with the strongest since 1950.">
-<link rel="stylesheet" href="style.css?v=20261325">
+<link rel="stylesheet" href="style.css?v=20261326">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=4"></script>
 </head>
@@ -22,7 +22,7 @@
 
 <main>
   <section class="card enso-status" id="enso-status">
-    <div class="enso-big"><span class="hl-cat">El Niño / La Niña right now</span><strong id="enso-phase">…</strong></div>
+    <div class="enso-big"><span class="hl-cat">El Niño / La Niña right now</span><strong id="enso-phase">…</strong><small id="enso-date"></small></div>
     <div class="enso-nums">
       <div><b id="enso-oni">…</b><span id="enso-oni-say">Official index, mean of three months</span></div>
       <div><b id="enso-week">…</b><span id="enso-week-say">Niño 3.4 this week</span></div>
@@ -153,7 +153,10 @@
     const q = ev.same_months, th = n => n + (["th", "st", "nd", "rd"][n] || "th"), warm = ev.same_months_oni;
     if (q) document.getElementById("enso-oni-say").textContent = `Relative index, mean of three months: ${q.place === 1 ? "the highest" : th(q.place) + " highest"} for these months since 1950${q.ahead.length && q.ahead.length < 4 ? ", after " + q.ahead.join(", ") : ""}. So far: it still runs`;
     if (warm) { document.getElementById("enso-rank").textContent = th(warm.place); document.getElementById("enso-rank-say").textContent = "warmest water in the middle of the Pacific for these months, since 1950"; }
-    if (ev.weekly_record) document.getElementById("enso-week-say").textContent = "Niño 3.4 this week. The highest weeks since the weekly record began in 1981";
+    // the day of the numbers, so that nobody thinks they are old (a forum member's advice, 27 December 2026). NOAA's week has its middle on the Wednesday
+    const day = d => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }), week = e.nino34_week ? new Date(e.nino34_week + "T12:00Z") : null;
+    document.getElementById("enso-week-say").textContent = `Niño 3.4${week ? `, week of ${day(week)}` : ""}${ev.weekly_record ? ". The highest weeks since the weekly record began in 1981" : ""}`;
+    if (week) document.getElementById("enso-date").textContent = `Today is ${day(new Date())}. NOAA's newest week: ${day(week)}. A new one comes out every Monday, and we look several times a day.`;
     document.getElementById("enso-status").classList.toggle("warm", (e.oni || 0) >= 0.5);
     document.getElementById("enso-status").classList.toggle("cold", (e.oni || 0) <= -0.5);
   }).catch(() => document.getElementById("enso-status").remove());

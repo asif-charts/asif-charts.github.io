@@ -970,3 +970,4 @@ footer { max-width: 900px; margin: 0 auto; }
 .gl-eye { display: flex; gap: 2px; margin: .1rem 0 .4rem; padding: 2px; border-radius: 9px; background: rgba(255, 255, 255, .09); } #moving .gl-card .gl-eye button { flex: 1; padding: .3rem .4rem; background: none; color: #a9bfd0; font-size: .8rem; border: 0; cursor: pointer; border-radius: 7px; } #moving .gl-card .gl-eye button[aria-pressed=true] { background: #e6eff5; color: #0b1c2b; font-weight: 600; }
 /* while the globe tells a story, the question about units waits (27 December 2026) */
 body:has(#moving.telling) .un-card { display: none; }
+#enso-date { display: block; max-width: 34ch; margin-top: .4rem; font-size: .82rem; line-height: 1.45; opacity: .85; } #enso-date:empty { display: none; }

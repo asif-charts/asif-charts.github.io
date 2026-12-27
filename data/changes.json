@@ -3,6 +3,12 @@
   "date": "2026-12-27",
   "items": [
    {
+    "what": "El Niño: the date beside the numbers",
+    "note": "The page now says which week the newest number is from.",
+    "more": "Without a date it looked as if the numbers could be old. NOAA brings out a new week every Monday; we look several times a day.",
+    "page": "enso.html"
+   },
+   {
     "what": "Experimental: the globe, and the story of the Arctic",
     "note": "Everything on one Earth, and the globe tells you what happened to the ice.",
     "more": "Measured ice of every day and every year since 1979, the age of the ice, the warming since 1880, the weather and the sea, on one globe. The story takes about two and a half minutes, and it waits when you turn the globe. It is an experiment: things can still change or break. More stories are coming.",
