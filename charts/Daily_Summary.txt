@@ -1,0 +1,9 @@
+[b]Arctic sea ice, 26 December 2026[/b]
+
+JAXA extent: [b]11.27 million km²[/b] (-29,000 in a day), lowest for the date
+No data NSIDC
+No data OSI SAF
+
+The freezing season is 15 days behind the average of the 2010s.
+
+[url=https://asif-charts.github.io/charts.html#season]All charts, tables and the full report[/url]
