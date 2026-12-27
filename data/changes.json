@@ -3,6 +3,12 @@
   "date": "2026-12-27",
   "items": [
    {
+    "what": "Tell me a story about my town",
+    "note": "On the globe every town can tell its own story: the weather now, and how much warmer it got since 1880.",
+    "more": "Look up a town with \"Your own town\", or click on a name, and choose \"Tell me a story about this place\". The weather comes from the European model. The years come from NASA's record of the warming, for the region around the town; the oldest years are left out where there were too few thermometers. The link in the address bar opens the same story again, so you can share it.",
+    "page": "earth.html"
+   },
+   {
     "what": "The globe tells a second story: Panama",
     "note": "The cold water that didn't come in 2025, and what that did to the fish.",
     "more": "Every year from January to April cold water comes up in the Gulf of Panama. In 2025 it stayed away for the first time in more than forty years. The maps are NOAA's sea temperature since 1985; the numbers of the wind and the fish come from two studies by the scientists in Panama. Why it happened is not known yet.",
