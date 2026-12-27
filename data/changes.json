@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-28",
+  "items": [
+   {
+    "what": "All seas at a glance, with the newest borders",
+    "note": "The fourteen small charts open with NSIDC's borders of 2023 now.",
+    "more": "NSIDC gives no numbers of its own for these borders, so we count them from the map behind its official numbers; the total of every day is equal to NSIDC's. With one click on \"NSIDC 2007\" you see the official numbers per sea again. The other borders and sources are still there.",
+    "page": "regional.html#seas"
+   }
+  ]
+ },
+ {
   "date": "2026-12-27",
   "items": [
    {
