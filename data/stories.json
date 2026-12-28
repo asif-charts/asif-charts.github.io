@@ -2,6 +2,15 @@
  "front": "elnino",
  "stories": [
   {
+   "key": "larsen",
+   "group": "Ice",
+   "title": "Thirty-five days",
+   "say": "Larsen B: it stood for 12,000 years and broke in five weeks. Seen from space",
+   "time": "2½ minutes",
+   "href": "earth.html?story=larsen",
+   "date": "2026-12-28"
+  },
+  {
    "key": "antarctic",
    "group": "Ice",
    "title": "The ice that turned",
