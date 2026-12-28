@@ -988,3 +988,10 @@ header.rise { padding-top: 3.6rem; padding-bottom: 12.5rem; background:
 
 /* A NASA photo behind the title of every page (Freegrass, 28 December 2026); the pictures and the lines under them come from tools/heads.py */
 header.photo { background: linear-gradient(180deg, rgba(4, 14, 26, .4) 0%, rgba(4, 14, 26, .44) 60%, rgba(4, 14, 26, .62) 100%), var(--photo) 50% var(--at, 50%) / cover no-repeat, #0b2a45; }
+
+/* the menu that comes back when you scroll up (lightbox.js; Freegrass, 28 December 2026) */
+.nav-pop { position: fixed; left: 0; right: 0; top: 0; z-index: 45; display: flex; justify-content: center; padding: .55rem .6rem; transform: translateY(-130%); visibility: hidden; transition: transform .28s ease, visibility 0s .28s; pointer-events: none; }
+.nav-pop.on { transform: none; visibility: visible; transition: transform .28s ease; } .nav-pop .site-nav { margin: 0; pointer-events: auto; background: rgba(11, 34, 54, .93) !important; box-shadow: 0 8px 26px rgba(6, 24, 42, .35); }
+.nav-pop .nav-menu { max-height: calc(100vh - 7rem); overflow-y: auto; }
+@media (prefers-reduced-motion: reduce) { .nav-pop, .nav-pop.on { transition: none; } }
+@media print { .nav-pop { display: none; } }

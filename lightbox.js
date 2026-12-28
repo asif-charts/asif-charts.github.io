@@ -180,3 +180,23 @@
 })();
 // "Full screen" in words beside the title of a map (Freegrass, 27 December 2026: "Don't forget the full screen button on all your awesome maps!"): it presses the small button on the map itself. data-only: this map has no full screen on an iPhone, so no button there
 document.querySelectorAll("[data-large]").forEach(b => { if (b.hasAttribute("data-only") && !document.documentElement.requestFullscreen) b.remove(); else b.onclick = () => { b.blur(); document.querySelector(b.dataset.large)?.click(); }; });
+
+/* The menu comes along (Freegrass, 28 December 2026): gone while you scroll down, and it slides in at the top as soon as you scroll up again. It is the same menu, lifted out of the header for a moment;
+   where the header is in view it goes back to its own place. A click beside it, or scrolling down, sends it away */
+(() => {
+  const nav = document.querySelector("header .site-nav"); if (!nav) return;
+  const home = nav.parentElement, head = nav.closest("header"), bar = document.createElement("div"); bar.className = "nav-pop"; document.body.append(bar);
+  let last = scrollY, turn = scrollY, up = false, out = false, timer = 0;
+  const shut = () => nav.querySelectorAll("details[open]").forEach(d => { d.open = false; });
+  const back = () => { if (!out) return; clearTimeout(timer); shut(); home.append(nav); head.style.height = head.style.boxSizing = ""; bar.classList.remove("on"); out = up = false; };
+  const show = () => { if (up) return; clearTimeout(timer); if (!out) { shut(); head.style.boxSizing = "border-box"; head.style.height = `${head.getBoundingClientRect().height}px`; bar.append(nav); out = true; bar.offsetHeight; } bar.classList.add("on"); up = true; };
+  const hide = () => { if (!up) return; up = false; shut(); bar.classList.remove("on"); timer = setTimeout(back, 350); };
+  addEventListener("scroll", () => {
+    const y = Math.max(0, scrollY), d = y - last; last = y; if (!d) return;
+    if (document.fullscreenElement || head.getBoundingClientRect().bottom > 0) { back(); turn = y; return; }
+    if (d > 0) { if (y < turn) turn = y; if (y - turn > (nav.querySelector("details[open]") ? 150 : 6)) { hide(); turn = y; } }
+    else { if (y > turn) turn = y; if (turn - y > 24) { show(); turn = y; } }
+  }, { passive: true });
+  document.addEventListener("pointerdown", e => { if (up && !bar.contains(e.target)) hide(); });
+  document.addEventListener("fullscreenchange", back);
+})();

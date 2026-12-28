@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="Drifting buoys on the Arctic sea ice: where they are, where they drifted in the last 30 and 90 days, and the temperature and pressure they report.">
 <meta name="twitter:image" content="https://asif-charts.github.io/assets/cards/home.jpg?v=3">
 <!-- /preview -->
-<link rel="stylesheet" href="style.css?v=20261329">
+<link rel="stylesheet" href="style.css?v=20261330">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=4"></script>
 </head>
@@ -196,7 +196,7 @@
     loadTracks().then(tr => window.asifDrift(document.getElementById("by-film"), rows, tr, s.through, id => { all = true; const b = rows.find(q => q.id === id); if (b && b.ice === false) document.getElementById("by-ice").checked = false; open = null; show(); const row = body.querySelector(`tr.pick[data-id="${CSS.escape(id)}"]`); if (row) { toggle(row); row.scrollIntoView({ block: "start", behavior: "smooth" }); } })).catch(e => { console.error(e); document.getElementById("film").closest(".night").hidden = true; });
   }).catch(e => { console.error(e); document.getElementById("by-status").remove(); });
 </script>
-<script src="lightbox.js?v=20"></script>
+<script src="lightbox.js?v=21"></script>
 <script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

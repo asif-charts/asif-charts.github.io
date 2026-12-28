@@ -3,6 +3,12 @@
   "date": "2026-12-28",
   "items": [
    {
+    "what": "The menu comes along",
+    "note": "Scroll up a little on any page, and the menu slides in at the top.",
+    "more": "You no longer have to go all the way back up on a long page. When you scroll down it disappears again, so it is never in the way.",
+    "page": "index.html"
+   },
+   {
     "what": "The globe: two radar pictures side by side",
     "note": "Fly to a glacier or the edge of the ice, and pull the line between two dates.",
     "more": "In the menu of the globe, under the places to fly to, for instance Petermann Glacier. The line begins with the oldest and the newest picture that we have; the arrows beside a date take the one before or after. The pictures are those of the European Sentinel-1 satellites.",
