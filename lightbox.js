@@ -134,14 +134,13 @@
     }).catch(() => {});
 })();
 
-// Floating "back to top" button, appears after scrolling down.
+// Floating "back to top" button.
 (function () {
   const b = document.createElement("button");
   b.className = "to-top"; b.setAttribute("aria-label", "Back to the top"); b.textContent = "↑ Top";
   b.onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
   document.body.appendChild(b);
-  let was = window.scrollY, up = 0; const toggle = () => { const y = window.scrollY; up = y < was ? up + was - y : 0; if (y > was || up > 60) b.classList.toggle("show", y > 600 && up > 60); was = y; };      // only on the way back up: it lay on the buttons of the maps
-  window.addEventListener("scroll", toggle, { passive: true }); toggle();
+  // it comes and goes with the menu, at the end of this file (Freegrass, 28 December 2026)
 })();
 
 // A link to a part of a page (weather.html#map, charts.html#sheets): what stands above it fills in later and pushes it down, so keep it in place until the visitor does something, six seconds at most
@@ -185,18 +184,18 @@ document.querySelectorAll("[data-large]").forEach(b => { if (b.hasAttribute("dat
    where the header is in view it goes back to its own place. A click beside it, or scrolling down, sends it away */
 (() => {
   const nav = document.querySelector("header .site-nav"); if (!nav) return;
-  const home = nav.parentElement, head = nav.closest("header"), bar = document.createElement("div"); bar.className = "nav-pop"; document.body.append(bar);
+  const home = nav.parentElement, head = nav.closest("header"), top = document.querySelector(".to-top"), bar = document.createElement("div"); bar.className = "nav-pop"; document.body.append(bar);
   let last = scrollY, turn = scrollY, up = false, out = false, timer = 0;
   const shut = () => nav.querySelectorAll("details[open]").forEach(d => { d.open = false; });
-  const back = () => { if (!out) return; clearTimeout(timer); shut(); home.append(nav); head.style.height = head.style.boxSizing = ""; bar.classList.remove("on"); out = up = false; };
-  const show = () => { if (up) return; clearTimeout(timer); if (!out) { shut(); head.style.boxSizing = "border-box"; head.style.height = `${head.getBoundingClientRect().height}px`; bar.append(nav); out = true; bar.offsetHeight; } bar.classList.add("on"); up = true; };
-  const hide = () => { if (!up) return; up = false; shut(); bar.classList.remove("on"); timer = setTimeout(back, 350); };
+  const back = () => { if (!out) return; clearTimeout(timer); shut(); home.append(nav); head.style.height = head.style.boxSizing = ""; bar.classList.remove("on"); top?.classList.remove("show"); out = up = false; };
+  const show = () => { if (up) return; clearTimeout(timer); if (!out) { shut(); head.style.boxSizing = "border-box"; head.style.height = `${head.getBoundingClientRect().height}px`; bar.append(nav); out = true; bar.offsetHeight; } bar.classList.add("on"); top?.classList.add("show"); up = true; };
+  const hide = () => { if (!up) return; up = false; shut(); bar.classList.remove("on"); top?.classList.remove("show"); timer = setTimeout(back, 350); };
   addEventListener("scroll", () => {
     const y = Math.max(0, scrollY), d = y - last; last = y; if (!d) return;
     if (document.fullscreenElement || head.getBoundingClientRect().bottom > 0) { back(); turn = y; return; }
     if (d > 0) { if (y < turn) turn = y; if (y - turn > (nav.querySelector("details[open]") ? 150 : 6)) { hide(); turn = y; } }
     else { if (y > turn) turn = y; if (turn - y > 24) { show(); turn = y; } }
   }, { passive: true });
-  document.addEventListener("pointerdown", e => { if (up && !bar.contains(e.target)) hide(); });
+  document.addEventListener("pointerdown", e => { if (up && !bar.contains(e.target) && e.target !== top) hide(); });
   document.addEventListener("fullscreenchange", back);
 })();
