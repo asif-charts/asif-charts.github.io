@@ -9,6 +9,12 @@
     "page": "earth.html?story=dial"
    },
    {
+    "what": "A link to a story starts it at once",
+    "note": "On a small phone the story only started after you scrolled down to the globe.",
+    "more": "The globe waits until it is in view, to save your battery and your data. With a link to a story that made no sense: the visitor saw the top of the page, and nothing happened. Now the globe comes into view by itself and the story begins.",
+    "page": "stories.html"
+   },
+   {
     "what": "The globe: the charts of a weather station open again",
     "note": "The button \"Charts, forecast and records\" on the card of a station did nothing on the globe.",
     "more": "It pointed at a part of the page that only the weather page has. Now it opens the weather page in a new tab, with the charts of that station already open.",
@@ -65,7 +71,7 @@
    {
     "what": "Download a story, and go on to the next",
     "note": "At the end of a story there is a button to download it as a film.",
-    "more": "Six stories are ready in full HD: the Arctic, the Bering Strait, the Barents Sea, Greenland, Panama and methane. The newest ones follow. For your own town your browser makes the film itself: it plays the story once more, about a minute. The button \"Next story\" is always there, and takes one that you haven't seen yet.",
+    "more": "Eight stories are ready in full HD: the Arctic, the Bering Strait, the Barents Sea, Greenland, Antarctica, the place that stayed cold, Panama and methane. The newest ones follow. For your own town your browser makes the film itself: it plays the story once more, about a minute. The button \"Next story\" is always there, and takes one that you haven't seen yet.",
     "page": "earth.html"
    },
    {
