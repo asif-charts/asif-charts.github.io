@@ -985,3 +985,6 @@ header.rise { padding-top: 3.6rem; padding-bottom: 12.5rem; background:
     linear-gradient(90deg, #000 calc(100% - 830px), rgba(0,0,0,0) calc(100% - 420px)), linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.35)),
     url("assets/earthrise.webp") calc(100% + 130px) -355px / 960px auto no-repeat, #000; }
 @media (max-width: 1000px) { header.rise { padding-top: 11rem; background: linear-gradient(180deg, rgba(0,0,0,0) 200px, rgba(0,0,0,.55) 340px), url("assets/earthrise.webp") calc(50% - 77px) -508px / 1150px auto no-repeat, #000; } }
+
+/* A NASA photo behind the title of every page (Freegrass, 28 December 2026); the pictures and the lines under them come from tools/heads.py */
+header.photo { background: linear-gradient(180deg, rgba(4, 14, 26, .4) 0%, rgba(4, 14, 26, .44) 60%, rgba(4, 14, 26, .62) 100%), var(--photo) 50% var(--at, 50%) / cover no-repeat, #0b2a45; }
