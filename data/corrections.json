@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-28",
+  "where": "The globe, the story about methane",
+  "what": "The story said that most methane is gone from the air after about twelve years. That is true (63%), but it sounds as if it is over then. More than a third is still there.",
+  "found": "By FreeGrass, reading the story",
+  "why": "The twelve years are the lifetime that the IPCC gives (11.8 years). That is the time in which the amount falls to 37%, not to nothing.",
+  "effect": "One sentence in the story, and in the film to download, for about three hours. No number on a map or a chart.",
+  "fix": "The story now says: half is gone after about eight years, and about four fifths after twenty. The film is recorded again.",
+  "page": [
+   "The story about methane",
+   "earth.html?story=methane"
+  ],
+  "code": [
+   "story.js",
+   "https://github.com/FreeGrasss/asif-globe/blob/main/test/story.js"
+  ]
+ },
+ {
   "date": "2026-12-26",
   "where": "Regional seas, MASIE",
   "what": "The page said that our own count of MASIE was at most 0.05% away from MASIE's total. It is 0.3% on average, and 0.6% at most.",
