@@ -2,6 +2,15 @@
  "front": "elnino",
  "stories": [
   {
+   "key": "robots",
+   "group": "Sea",
+   "title": "The robots that dive",
+   "say": "Thousands of robots measure the sea, down to 2,000 metres. See what they found under this El Niño",
+   "time": "3 minutes",
+   "href": "earth.html?story=robots",
+   "date": "2026-12-28"
+  },
+  {
    "key": "kelp",
    "group": "Sea",
    "title": "The forest under the sea",

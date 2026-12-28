@@ -3,6 +3,18 @@
   "date": "2026-12-28",
   "items": [
    {
+    "what": "A new story: The robots that dive",
+    "note": "Every robot of Argo on the globe, how they dive, and what they measured under El Niño.",
+    "more": "About 4,400 robots drift through the oceans. On the equator, just west of the Galápagos, they found water of 27.8 °C at 100 metres in November 2026; normal is 15.4 °C. That is our own average of 56 dives, and it fits what the scientists of Argo say.",
+    "page": "stories.html"
+   },
+   {
+    "what": "The stories say where you can read more",
+    "note": "At the end of some stories there is a link to the people who wrote about it first.",
+    "more": "It says: Read the story online. It stands at the end of the stories about the robots, the kelp forest and the corals. The sources of every number stay under the sentences, as before.",
+    "page": "stories.html"
+   },
+   {
     "what": "The temperature of the North Atlantic is up to date",
     "note": "The chart was two weeks behind; now it goes on to yesterday or the day before.",
     "more": "The source keeps the newest two weeks apart, as preliminary values that can still change a little. Our script skipped them for the North Atlantic, but not for the whole ocean. The numbers that were shown were right, only old. Found while going through all pages.",
