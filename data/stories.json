@@ -2,6 +2,33 @@
  "front": "elnino",
  "stories": [
   {
+   "key": "power",
+   "group": "Air",
+   "title": "Power from the sky",
+   "say": "Something that works: watch the sun and the wind light up the map, country by country, since 2000",
+   "time": "3 minutes",
+   "href": "earth.html?story=power",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "bed",
+   "group": "Sea",
+   "title": "The land under the sea",
+   "say": "Let the water go down, and see drowned land, a mountain chain 65,000 kilometres long, and the deepest place on Earth",
+   "time": "3 minutes",
+   "href": "earth.html?story=bed",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "aral",
+   "group": "Land",
+   "title": "The corner that stayed",
+   "say": "The Aral Sea became a desert, but one corner is still a sea. Every summer since 2000, seen from space",
+   "time": "2½ minutes",
+   "href": "earth.html?story=aral",
+   "date": "2026-12-28"
+  },
+  {
    "key": "without",
    "group": "Air",
    "title": "The world without us",

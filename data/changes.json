@@ -3,6 +3,35 @@
   "date": "2026-12-28",
   "items": [
    {
+    "what": "A story about something that works: Power from the sky",
+    "note": "How much electricity comes from the sun and the wind, in every country, every year since 2000.",
+    "more": "From 0.2% of the world's electricity to 17.3%. The story also tells what the sun and the wind can't do yet, and what else helps the most, in the words of the IPCC. The map itself is in the menu of the globe under Climate. The numbers are those of Ember, by way of Our World in Data.",
+    "page": "stories.html"
+   },
+   {
+    "what": "The globe: the floor of the sea",
+    "note": "Under Sea in the menu, Sea floor. Move the slider and the water goes down, from today to 6,000 metres lower.",
+    "more": "At 130 metres you see the land of the last ice age, at 2,500 metres the mountains in the middle of the oceans. The depths are those of NOAA (ETOPO 2022). Point at a place to read how deep it is. Much of the floor was never measured from a ship and comes from satellites, so it is less sharp there.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Two new stories: The land under the sea, and The corner that stayed",
+    "note": "What you see when the water goes away, and the Aral Sea every summer since 2000.",
+    "more": "For the Aral Sea we measured the water on NASA's own pictures. The northern part grew by almost a fifth after the dam of 2005, but lost most of that again in the dry years since 2019. The larger numbers that you may read elsewhere come from the government of Kazakhstan.",
+    "page": "stories.html"
+   },
+   {
+    "what": "The globe: the world with and without us, side by side",
+    "note": "Open that map from the menu and it shows two Earths with a line between them. Pull the line to see one or the other.",
+    "more": "Before, it began as a film, and it was not clear what you were looking at. Now it stands still at 2010 to 2019, with a name on each side.",
+    "page": "earth.html"
+   },
+   {
+    "what": "The globe: the wind keeps blowing when you come close",
+    "note": "The moving lines disappeared when you zoomed in far, for example on Antarctica. Now they stay.",
+    "page": "earth.html"
+   },
+   {
     "what": "Every page has its own photo behind the title",
     "note": "Melt ponds, glaciers, northern lights, the eye of a hurricane: real photos of NASA, with the place, the date and who took it.",
     "more": "They were taken by scientists on the ice, from research planes and from the space station. They are NASA's own and free to use. Only a dark layer lies over them, so that you can read the words. The front page keeps the wind of today."
