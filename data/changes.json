@@ -3,6 +3,12 @@
   "date": "2026-12-28",
   "items": [
    {
+    "what": "The globe: the charts of a weather station open again",
+    "note": "The button \"Charts, forecast and records\" on the card of a station did nothing on the globe.",
+    "more": "It pointed at a part of the page that only the weather page has. Now it opens the weather page in a new tab, with the charts of that station already open.",
+    "page": "earth.html"
+   },
+   {
     "what": "Four new stories: the Fram, Larsen B, Antarctica and the place that stayed cold",
     "note": "A ship that let itself freeze in, an ice shelf that broke in five weeks, the sea ice around Antarctica that suddenly turned, and a piece of the Atlantic that doesn't warm up.",
     "more": "The Fram and the Polarstern drift over the globe along their real roads, 126 years apart. Larsen B is told with real pictures of NASA's satellites, from 2002 and from twenty years later. The sea ice around Antarctica had its four smallest winters since 2023. In the Atlantic south of Greenland the last ten years were not warmer than the years 1880 to 1909, while the whole Earth warmed. The stories say what scientists know, and what they still argue about.",
