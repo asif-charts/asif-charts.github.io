@@ -3,6 +3,12 @@
   "date": "2026-12-28",
   "items": [
    {
+    "what": "The dial: the report of the IPCC on the globe",
+    "note": "A map without a date, but with a temperature: how much warmer every place gets when the whole Earth is 1.5, 2 or 3 degrees warmer. With a story that explains it.",
+    "more": "The numbers come from the atlas that the IPCC published with its report: 58 regions and 34 climate models. You can turn it yourself in tenths of a degree, in the menu under Climate. The story also says where we are now (almost 1.4 degrees), where the policies of today lead (about 2.8), and that the dial can turn back as well.",
+    "page": "earth.html?story=dial"
+   },
+   {
     "what": "The globe: the charts of a weather station open again",
     "note": "The button \"Charts, forecast and records\" on the card of a station did nothing on the globe.",
     "more": "It pointed at a part of the page that only the weather page has. Now it opens the weather page in a new tab, with the charts of that station already open.",

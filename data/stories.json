@@ -2,6 +2,15 @@
  "front": "elnino",
  "stories": [
   {
+   "key": "dial",
+   "group": "Air",
+   "title": "The dial",
+   "say": "The report of the IPCC, told by one number. Turn it, and see what happens to every place",
+   "time": "3½ minutes",
+   "href": "earth.html?story=dial",
+   "date": "2026-12-28"
+  },
+  {
    "key": "fram",
    "group": "Ice",
    "title": "The ship that let itself freeze in",
