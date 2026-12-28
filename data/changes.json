@@ -3,6 +3,12 @@
   "date": "2026-12-28",
   "items": [
    {
+    "what": "Links show a picture",
+    "note": "When you share a page on Twitter, Facebook or WhatsApp, people see a picture and a title now.",
+    "more": "Every story has its own short link with its own picture, for example asif-charts.github.io/story/methane. A small button in the story copies that link for you.",
+    "page": "stories.html"
+   },
+   {
     "what": "A download button on the globe",
     "note": "A small arrow on the bar at the bottom: take what you see as a picture, a GIF or a link.",
     "more": "The picture is 1600 pixels wide or more, with the date, the scale and the source in it. The GIF plays the period that you chose, and is light enough for a post on the forum. The link opens the globe at the same place with the same map.",
