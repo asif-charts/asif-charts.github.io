@@ -2,6 +2,15 @@
  "front": "elnino",
  "stories": [
   {
+   "key": "fram",
+   "group": "Ice",
+   "title": "The ship that let itself freeze in",
+   "say": "The Fram in 1893 and the Polarstern in 2019: the same ice, almost twice as fast",
+   "time": "3 minutes",
+   "href": "earth.html?story=fram",
+   "date": "2026-12-28"
+  },
+  {
    "key": "larsen",
    "group": "Ice",
    "title": "Thirty-five days",
