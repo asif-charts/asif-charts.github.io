@@ -3,6 +3,12 @@
   "date": "2026-12-28",
   "items": [
    {
+    "what": "The short report for the forum",
+    "note": "All extents stand together now, and then the areas.",
+    "more": "The small text on the page with the daily numbers, ready to copy: JAXA, NSIDC and OSI SAF extent under each other, and below that the area of NSIDC and OSI SAF. That makes it easier to compare.",
+    "page": "charts.html"
+   },
+   {
     "what": "A new story: Greenland",
     "note": "The globe tells how much ice Greenland lost since 2002, and how you weigh an island.",
     "more": "The maps are those of NASA's satellites GRACE and GRACE-FO, one for every year. The numbers are the same as on the page about glaciers. The blocks on the map are not a mistake: they are the smallest pieces that these satellites can tell apart.",

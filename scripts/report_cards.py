@@ -313,7 +313,7 @@ def forum(r, name, lead, parts, tab):
 def summary(done):
     """A few lines about all sources together, to post on the forum. JAXA is the first line, so it is easy to take out (a member
     posts that one every day): nothing below it speaks about JAXA unless only JAXA has something special."""
-    rows = [(k, *done[k]) for k in ("JAXA_Extent", "NSIDC_Extent", "NSIDC_Area", "OSI SAF_Extent", "OSI SAF_Area") if k in done]
+    rows = [(k, *done[k]) for k in ("JAXA_Extent", "NSIDC_Extent", "OSI SAF_Extent", "NSIDC_Area", "OSI SAF_Area") if k in done]      # all extents together, then the areas (Freegrass, 28 December 2026)
     if not rows:
         return ""
     newest = max(r["date"] for _, r, _ in rows)
