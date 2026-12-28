@@ -3,6 +3,12 @@
   "date": "2026-12-28",
   "items": [
    {
+    "what": "The globe has a second ice model: Europe's neXtSIM",
+    "note": "Under Ice you can now choose between the thickness of the US Navy's model and that of the European one.",
+    "more": "Both look about a week ahead, and both are models, not measurements. They don't agree: on 27 December the ice north of 80° N was 1.65 metres thick on average in the European model and 1.03 in the Navy's. The satellites measured 1.69 in the week before. In winter the European model is fed with that same satellite thickness, so it should come close; in summer it has to do without.",
+    "page": "earth.html"
+   },
+   {
     "what": "A new story: The sea in two thousand years",
     "note": "The IPCC also looked far ahead. See what 3, 6 and 20 metres mean for four low coasts.",
     "more": "At 1.5 °C of warming the sea rises 2 to 3 metres in the next 2,000 years, at 2 °C 2 to 6, and at 5 °C 19 to 22 metres (IPCC, low confidence). The maps show land that is joined to the sea and lies lower than that. Dikes are left out, because they are too narrow for this map: so it shows what they would have to hold back.",
