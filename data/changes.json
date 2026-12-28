@@ -3,6 +3,12 @@
   "date": "2026-12-28",
   "items": [
    {
+    "what": "A download button on the globe",
+    "note": "A small arrow on the bar at the bottom: take what you see as a picture, a GIF or a link.",
+    "more": "The picture is 1600 pixels wide or more, with the date, the scale and the source in it. The GIF plays the period that you chose, and is light enough for a post on the forum. The link opens the globe at the same place with the same map.",
+    "page": "earth.html"
+   },
+   {
     "what": "Two new stories: the Bering Strait and the Barents Sea",
     "note": "The two places where warm water comes into the Arctic, with the ice of every March since 1979.",
     "more": "In the Bering Sea the winter ice almost stayed away in 2018, and then came back. In the Barents Sea it goes down: the last ten Marches had 35% less ice than the first ten. The numbers are NSIDC's own per sea, and every sentence has its source. The page about Atlantification starts with that story now.",
