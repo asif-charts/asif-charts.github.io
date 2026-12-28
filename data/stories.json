@@ -2,6 +2,24 @@
  "front": "elnino",
  "stories": [
   {
+   "key": "bering",
+   "group": "Sea",
+   "title": "The door to the Pacific",
+   "say": "The Bering Strait: 85 kilometres of water that count for the whole Arctic",
+   "time": "2½ minutes",
+   "href": "earth.html?story=bering",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "barents",
+   "group": "Ice",
+   "title": "The Atlantic comes in",
+   "say": "The Barents Sea, and what Atlantification is",
+   "time": "2 minutes",
+   "href": "earth.html?story=barents",
+   "date": "2026-12-28"
+  },
+  {
    "key": "greenland",
    "group": "Ice",
    "title": "The island that gets lighter",
