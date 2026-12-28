@@ -979,3 +979,9 @@ body:has(#moving.telling) .un-card { display: none; }
 @media (max-width: 900px) { .stories-front { grid-template-columns: 1fr 1fr; } .stories-front .story-big img { aspect-ratio: 16 / 10; } .stories-front .story-big b { font-size: 1.3rem; } }
 .story .story-kind { right: auto; left: .7rem; background: #ff7a3d; color: #0b1c2b; } .stories-front .story:not(.story-big) .story-play { top: 38%; }
 .stories .story-play { top: 34%; }
+
+/* The globe's own header (Freegrass, 28 December 2026): Earthrise, NASA AS08-14-2383, not changed, only darker behind the words. The Earth stands beside the title, on a phone above it */
+header.rise { padding-top: 3.6rem; padding-bottom: 12.5rem; background:
+    linear-gradient(90deg, #000 calc(100% - 830px), rgba(0,0,0,0) calc(100% - 420px)), linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.35)),
+    url("assets/earthrise.webp") calc(100% + 130px) -355px / 960px auto no-repeat, #000; }
+@media (max-width: 1000px) { header.rise { padding-top: 11rem; background: linear-gradient(180deg, rgba(0,0,0,0) 200px, rgba(0,0,0,.55) 340px), url("assets/earthrise.webp") calc(50% - 77px) -508px / 1150px auto no-repeat, #000; } }

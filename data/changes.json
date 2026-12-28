@@ -3,6 +3,12 @@
   "date": "2026-12-28",
   "items": [
    {
+    "what": "The globe has a name and a picture: Our tiny blue ball",
+    "note": "With Earthrise behind the title, the photo that Apollo 8 brought home.",
+    "more": "Bill Anders took it on 24 December 1968, on the way round the Moon. It is the real picture of NASA, only a little darker behind the words. The address of the globe stays the same.",
+    "page": "earth.html"
+   },
+   {
     "what": "The world without us: how do they know that it is people?",
     "note": "Twelve climate models calculate the same Earth twice, from 1850: once with everything, and once with only the sun and the volcanoes. The globe shows both, with a line between them.",
     "more": "For 2010 to 2019 the models say 1.06 degrees warmer with people, and 0.07 without. The thermometers say 1.06. The story also looks at the other suspects, the sun and the volcanoes, and it says how far the models differ from each other. In the menu under Climate you can move the line and the years yourself.",
@@ -77,7 +83,7 @@
    {
     "what": "Download a story, and go on to the next",
     "note": "At the end of a story there is a button to download it as a film.",
-    "more": "Eleven stories are ready in full HD: the Arctic, the Fram, the Bering Strait, the Barents Sea, Greenland, Antarctica, Larsen B, the place that stayed cold, Panama, methane and the dial of the IPCC. The newest ones follow. For your own town your browser makes the film itself: it plays the story once more, about a minute. The button \"Next story\" is always there, and takes one that you haven't seen yet.",
+    "more": "Twelve stories are ready in full HD: the Arctic, the Fram, the Bering Strait, the Barents Sea, Greenland, Antarctica, Larsen B, the place that stayed cold, Panama, methane, the dial of the IPCC and the world without us. The newest ones follow. For your own town your browser makes the film itself: it plays the story once more, about a minute. The button \"Next story\" is always there, and takes one that you haven't seen yet.",
     "page": "earth.html"
    },
    {
