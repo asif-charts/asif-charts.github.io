@@ -47,6 +47,7 @@ jobs:
           done); done
           python ../scripts/look.py ../scripts/milestones.py || echo "::warning::Million by million failed"
           python ../scripts/sharp.py ../scripts/yearly.py || echo "::warning::Yearly charts failed"
+          timeout 420 python ../scripts/look.py ../scripts/regional.py || echo "::warning::Regional script failed"      # before the reports: they say in which seas the ice grew
           python ../scripts/look.py ../scripts/report_cards.py || echo "::warning::Report cards failed"
           python ../scripts/today.py || echo "::warning::The ice today failed"
           date -u +"%Y-%m-%d %H:%M UTC" > season_updated.txt

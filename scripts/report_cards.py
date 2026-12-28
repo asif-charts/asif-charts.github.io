@@ -102,18 +102,21 @@ def where(folder, r, metric):
     d = pd.read_csv(folder / ("regional_seas_osisaf.csv" if own == "OSI" else "regional_seas_nsidc_5day_average.csv"), parse_dates=["date"]).set_index("date").sort_index()
     d = d[[c for c in d if c.endswith(f"_{metric}_km2")]].rename(columns=lambda c: c[:-len(f"_{metric}_km2")]) / 1000
     d = d[~d.index.duplicated()].asfreq("D").interpolate(limit=4)
-    if r["date"] not in d.index or len(d.columns) != 14:
+    # the seas can be a day or two behind the total: then the newest week there is, with its date (Freegrass, 28 December 2026: the seas were missing in the short report)
+    d = d.dropna(how="all")[:r["date"]]
+    if not len(d) or len(d.columns) != 14 or (r["date"] - d.index[-1]).days > 2 or d.index[-1] - pd.Timedelta(days=7) not in d.index:
         return None
+    last = d.index[-1]; late = last != r["date"]
     name = lambda c: SEAS.get(c, "the " + c.replace("_", " ").title())
-    now, week = d.loc[r["date"]], d.loc[r["date"]] - d.loc[r["date"] - pd.Timedelta(days=7)]
+    now, week = d.loc[last], d.loc[last] - d.loc[last - pd.Timedelta(days=7)]
     grows = week.sum() >= 0
     with_ = week[week > 25].sort_values(ascending=False) if grows else week[week < -25].sort_values()
     other = week[week < -25].sort_values() if grows else week[week > 25].sort_values(ascending=False)
     if not len(with_):
         return None
-    t = f"In the last week most ice was {'gained' if grows else 'lost'} in {listed([f'{name(c)} ({km(v)})' for c, v in with_.head(2).items()])}."
+    t = f"In the {'week to ' + day(last) if late else 'last week'} most ice was {'gained' if grows else 'lost'} in {listed([f'{name(c)} ({km(v)})' for c, v in with_.head(2).items()])}."
     t += f" It {'shrank' if grows else 'grew'} in {listed([f'{name(c)} ({km(v)})' for c, v in other.head(2).items()])}." if len(other) else ""
-    md = r["date"].strftime("%m-%d") if r["date"].strftime("%m-%d") != "02-29" else "02-28"
+    md = last.strftime("%m-%d") if last.strftime("%m-%d") != "02-29" else "02-28"
     past = [d.loc[f"{y}-{md}"] for y in range(2010, 2020) if pd.Timestamp(f"{y}-{md}") in d.index]
     if len(past) == 10:
         gap = (now - sum(past) / 10).sort_values()
