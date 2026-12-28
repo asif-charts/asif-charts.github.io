@@ -2,6 +2,24 @@
  "front": "elnino",
  "stories": [
   {
+   "key": "antarctic",
+   "group": "Ice",
+   "title": "The ice that turned",
+   "say": "Antarctica: the riddle under the ice, and the seals that helped to solve it",
+   "time": "3½ minutes",
+   "href": "earth.html?story=antarctic",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "cold",
+   "group": "Sea",
+   "title": "The place that stayed cold",
+   "say": "One piece of the Atlantic doesn't warm up. What is going on there?",
+   "time": "2½ minutes",
+   "href": "earth.html?story=cold",
+   "date": "2026-12-28"
+  },
+  {
    "key": "bering",
    "group": "Sea",
    "title": "The door to the Pacific",
