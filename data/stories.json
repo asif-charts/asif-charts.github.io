@@ -2,6 +2,15 @@
  "front": "elnino",
  "stories": [
   {
+   "key": "kelp",
+   "group": "Sea",
+   "title": "The forest under the sea",
+   "say": "The kelp of San Diego, seen from space since 1986: gone, back again, and gone in the El Niño of this autumn",
+   "time": "2½ minutes",
+   "href": "earth.html?story=kelp",
+   "date": "2026-12-28"
+  },
+  {
    "key": "summer",
    "group": "Ice",
    "title": "The summer of 2012",

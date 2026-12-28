@@ -3,6 +3,12 @@
   "date": "2026-12-28",
   "items": [
    {
+    "what": "A new story from the news: The forest under the sea",
+    "note": "The kelp forest of San Diego from space, a picture of every year since 1986 and the clear days of 2026.",
+    "more": "We looked for the kelp in several hundred Landsat pictures and painted it yellow. It was gone in 1998, large again in 2001, and after 2015 it never became large again. Since the end of August 2026 we see nothing at the surface any more. The size is our own count: kelp that stays under water is not seen from space.",
+    "page": "stories.html"
+   },
+   {
     "what": "The menu comes along",
     "note": "Scroll up a little on any page, and the menu slides in at the top.",
     "more": "You no longer have to go all the way back up on a long page. When you scroll down it disappears again, so it is never in the way.",
