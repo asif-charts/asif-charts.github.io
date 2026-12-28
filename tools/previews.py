@@ -8,7 +8,7 @@ import html, json, pathlib, re
 from PIL import Image, ImageDraw, ImageFont
 R = pathlib.Path(__file__).resolve().parent.parent; SITE = "https://asif-charts.github.io/"; W, H = 1200, 630; (R / "assets/cards").mkdir(exist_ok=True); (R / "story").mkdir(exist_ok=True)
 F = lambda s, w="Bold": ImageFont.truetype(f"/usr/share/fonts/opentype/inter/Inter-{w}.otf", s)
-CARDS = {"home": ("assets/stories/arctic.webp", "The Arctic, day by day", "Sea ice, weather and climate, straight from the measurements"), "globe": ("assets/stories/arctic.webp", "One Earth", "The ice, the sea, the weather and the climate on one globe, and it tells you stories"),
+CARDS = {"home": ("assets/stories/arctic.webp", "The Arctic, day by day", "Sea ice, weather and climate, straight from the measurements"), "globe": ("assets/stories/arctic.webp", "Our home", "The ice, the sea, the weather and the climate on one globe, and it tells you stories"),
          "weather": ("assets/hits/weather.webp", "Weather map", "The wind of the whole Earth, now and for the days to come"), "hycom": ("assets/hits/hycom.webp", "How thick is the ice?", "HYCOM, the ice and ocean model of the US Navy, with its forecast"),
          "map": ("assets/hits/map.webp", "Map of the Arctic", "More than 1,000 names, the real currents, and a story behind each"), "antarctica": ("assets/hits/antarctica.webp", "Antarctica", "The ice around the coldest place on Earth"), "stories": ("assets/stories/bering.webp", "Stories", "What is happening to the Earth, told with real measurements")}
 PAGE = {"earth": "globe", "weather": "weather", "hycom": "hycom", "map": "map", "antarctica": "antarctica", "stories": "stories", "enso": "elnino", "atlantification": "barents"}      # all other pages: home
@@ -37,8 +37,8 @@ def card(name, pic, title, say, play=False):
 
 def lines(url, title, say, pic):
     q = lambda s: html.escape(html.unescape(s), quote=True)
-    return "\n".join([f'<meta property="og:site_name" content="ASIF Charts">', '<meta property="og:type" content="website">', f'<meta property="og:url" content="{SITE}{url}">', f'<meta property="og:title" content="{q(title)}">', f'<meta property="og:description" content="{q(say)}">', f'<meta property="og:image" content="{SITE}assets/cards/{pic}.jpg?v=1">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', f'<meta property="og:image:alt" content="{q(title)}">',
-                      '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{q(title)}">', f'<meta name="twitter:description" content="{q(say)}">', f'<meta name="twitter:image" content="{SITE}assets/cards/{pic}.jpg?v=1">'])
+    return "\n".join([f'<meta property="og:site_name" content="ASIF Charts">', '<meta property="og:type" content="website">', f'<meta property="og:url" content="{SITE}{url}">', f'<meta property="og:title" content="{q(title)}">', f'<meta property="og:description" content="{q(say)}">', f'<meta property="og:image" content="{SITE}assets/cards/{pic}.jpg?v=2">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', f'<meta property="og:image:alt" content="{q(title)}">',
+                      '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{q(title)}">', f'<meta name="twitter:description" content="{q(say)}">', f'<meta name="twitter:image" content="{SITE}assets/cards/{pic}.jpg?v=2">'])
 
 
 for n, v in CARDS.items(): card(n, *v)
