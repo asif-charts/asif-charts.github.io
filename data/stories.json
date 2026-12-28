@@ -2,6 +2,51 @@
  "front": "elnino",
  "stories": [
   {
+   "key": "summer",
+   "group": "Ice",
+   "title": "The summer of 2012",
+   "say": "The least ice since the satellites began to measure, day by day, with the great storm of August seen from space",
+   "time": "3 minutes",
+   "href": "earth.html?story=summer",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "sun",
+   "group": "Air",
+   "title": "It's the sun, isn't it?",
+   "say": "A good question. Lay the sun and the temperature of the Earth side by side, and see for yourself",
+   "time": "2 minutes",
+   "href": "earth.html?story=sun",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "ozone",
+   "group": "Air",
+   "title": "The hole that is closing",
+   "say": "In 1987 the whole world agreed on something. See the ozone hole grow, and slowly begin to heal",
+   "time": "2 minutes",
+   "href": "earth.html?story=ozone",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "coral",
+   "group": "Sea",
+   "title": "When the sea gets too warm",
+   "say": "The corals and the heat of the sea, every year since 1986, and what is coming now",
+   "time": "2½ minutes",
+   "href": "earth.html?story=coral",
+   "date": "2026-12-28"
+  },
+  {
+   "key": "rise",
+   "group": "Sea",
+   "title": "The sea isn't flat",
+   "say": "It rises faster in one place than in another. Wind, warm water, and ice that pulls",
+   "time": "2 minutes",
+   "href": "earth.html?story=rise",
+   "date": "2026-12-28"
+  },
+  {
    "key": "power",
    "group": "Air",
    "title": "Power from the sky",
