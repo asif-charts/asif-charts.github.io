@@ -79,6 +79,8 @@ def north_atlantic(status):
     series = {x["name"]: np.array([np.nan if v is None else v for v in x["data"]], dtype=float) for x in data}
     years = sorted(int(k) for k in series if k.isdigit())
     cur = years[-1]
+    if "Preliminary" in series:                                          # the newest two weeks are published apart, as preliminary values (as in snow_ocean.py; until 28 December 2026 they were left out here)
+        c, p = series[str(cur)], series["Preliminary"]; n = min(len(c), len(p)); c[:n] = np.where(np.isnan(c[:n]), p[:n], c[:n])
     x = [BASE + dt.timedelta(days=i) for i in range(366)]
     arr = {y: series[str(y)][:366] for y in years}
     # this file, nino34_weekly.csv and oni.csv are for the charts with a choice of period (timechart.js)

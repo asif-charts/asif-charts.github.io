@@ -118,7 +118,7 @@
         if (el.dataset.watchMode === "note") {
           if (s.stale && !el.querySelector(".paused")) {
             const n = document.createElement("p"); n.className = "paused";
-            n.textContent = `${s.name} has not published new data since ${s.last}. This chart shows the latest available data and will update by itself when the source resumes.`;
+            n.textContent = `${s.name} has not published new data since ${window.niceTime ? niceTime(s.last) : s.last}. This chart shows the latest available data and will update by itself when the source resumes.`;
             el.prepend(n);
           }
         } else {

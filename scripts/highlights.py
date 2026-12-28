@@ -98,8 +98,8 @@ def arctic_extent():
     wk = ch.iloc[-7:]
     big = wk.abs().idxmax()
     if abs(ch[big]) >= 0.15:
-        out.append(hl(60, "Sea ice", f"Big jump in Arctic sea ice on {big:%-d %B}",
-                      f"Extent changed {round(ch[big] * 1000) * 1000:+,} km² in a single day (NSIDC).", "charts.html", f"{big:%Y-%m-%d}", "charts/NSIDC%20Extent%201.png"))
+        out.append(hl(60, "Sea ice", f"Big {'drop' if ch[big] < 0 else 'jump'} in Arctic sea ice on {big:%-d %B}",
+                      f"The extent {'fell' if ch[big] < 0 else 'grew'} by {abs(round(ch[big] * 1000) * 1000):,} km² in a single day (NSIDC).", "charts.html", f"{big:%Y-%m-%d}", "charts/NSIDC%20Extent%201.png"))
     return out
 
 
@@ -188,14 +188,14 @@ def south_and_global():
     if a.get("rank_low") and a["rank_low"] <= 3:
         out.append(hl(88 if a["rank_low"] == 1 else 68, "Sea ice",
                       f"Antarctic sea ice extent: {rank_words(a['rank_low'], 'lowest')} for this date{SINCE}",
-                      f"{a['value']:.2f} million km² on {words_date(a['date'])}, {a.get('anomaly', 0):+.2f} million km² compared with 1991-2020 (NSIDC).",
+                      f"{a['value']:.2f} million km² on {words_date(a['date'])}, {abs(a.get('anomaly', 0)):.2f} million km² {'less' if a.get('anomaly', 0) < 0 else 'more'} than the average of 1991-2020 (NSIDC).",
                       "antarctica.html", a["date"], "charts/antarctic/Antarctic%20extent.png"))
     g = load_json(CHARTS / "global" / "global_status.json") or {}
     if g.get("rank_low") and g["rank_low"] <= 3:
         out.append(hl(92 if g["rank_low"] == 1 else 70, "Sea ice",
                       f"Global sea ice extent: {rank_words(g['rank_low'], 'lowest')} for this date{SINCE}",
                       f"Arctic and Antarctic together: {g['value']:.2f} million km² on {words_date(g['date'])}, out of {g['years']} years (NSIDC)."
-                      + (f" That is {g['anomaly']:+.2f} million km² compared with 1991-2020." if g.get("anomaly") is not None else ""),
+                      + (f" That is {abs(g['anomaly']):.2f} million km² {'less' if g['anomaly'] < 0 else 'more'} than the average of 1991-2020." if g.get("anomaly") is not None else ""),
                       "antarctica.html#global", g["date"], "charts/global/Global%20extent.png"))
     return out
 
@@ -214,7 +214,7 @@ def ocean_enso():
                       f"{e['nino34']:+.1f} °C above normal in the week of {words_date(e['nino34_week'])}. Mean of three months around {words_date(e['oni_season'])}: {e['oni']:+.2f} °C, "
                       f"place {water.get('place', '?')} of {water.get('years', '?')} years. Against the rest of the tropics (NOAA's official relative index): {v:+.2f} °C, place {rel.get('place', '?')} (NOAA CPC).",
                       "enso.html", e["nino34_week"], "charts/climate/ENSO%20events.png"))
-    if na.get("rank_warm") == 1:
+    if na.get("rank_warm") == 1 and (datetime.date.today() - datetime.date.fromisoformat(na["date"])).days <= 7:      # a source that stands still is no news of today
         out.append(hl(80, "Ocean", f"North Atlantic: the warmest sea surface for this date{SINCE}",
                       f"{na['sst']:.2f} °C on {words_date(na['date'])}, {na['anomaly']:+.2f} °C compared with 1991-2020, out of {na['years']} years (NOAA OISST).",
                       "world.html", na["date"], "charts/climate/North%20Atlantic%20SST.png"))

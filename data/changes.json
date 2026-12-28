@@ -3,6 +3,12 @@
   "date": "2026-12-28",
   "items": [
    {
+    "what": "The temperature of the North Atlantic is up to date",
+    "note": "The chart was two weeks behind; now it goes on to yesterday or the day before.",
+    "more": "The source keeps the newest two weeks apart, as preliminary values that can still change a little. Our script skipped them for the North Atlantic, but not for the whole ocean. The numbers that were shown were right, only old. Found while going through all pages.",
+    "page": "world.html"
+   },
+   {
     "what": "The map of the ice drift is much clearer",
     "note": "The colour of the ice shows how fast it moves, and small arrows show which way.",
     "more": "Before this the arrows were large and lay on top of each other, and the ice itself was missing under them, because OSI SAF brings out the ice a day later than the drift. Now the map takes the newest ice there is. Ice without a measurement of the drift is grey.",
