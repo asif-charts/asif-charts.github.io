@@ -9,6 +9,12 @@
     "page": "stories.html"
    },
    {
+    "what": "The stories on the globe can be hidden",
+    "note": "A small button on the bar at the bottom takes the glowing points away, and brings them back.",
+    "more": "Your browser remembers what you chose. The stories stay in the row above the globe. Only the first story that you have not seen yet carries its name on the globe; the others show it when you point at them.",
+    "page": "earth.html"
+   },
+   {
     "what": "Links show a picture",
     "note": "When you share a page on Twitter, Facebook or WhatsApp, people see a picture and a title now.",
     "more": "Every story has its own short link with its own picture, for example asif-charts.github.io/story/methane. A small button in the story copies that link for you.",
