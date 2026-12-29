@@ -32964,3 +32964,79 @@ Gásadalur||place in the Arctic|-7.43|62.11
 Saksun||place in the Arctic|-7.17|62.25
 Kirkjubøur||place in the Arctic|-6.79|61.96
 Klaksvík||place in the Arctic|-6.59|62.23
+Denali (Mount McKinley)||mountains|-151.01|63.07
+Austfonna||glacier|24.30|79.78
+Beerenberg||mountains|-8.16|71.08
+North Cape||land|25.78|71.17
+Disko Bay||sea|-52.50|69.00
+Barentsøya||island|21.45|78.42
+Prins Karls Forland||island|11.12|78.57
+Kong Karls Land||island|28.50|78.75
+Isfjorden||sea|15.00|78.33
+Kongsfjorden||sea|11.90|78.98
+Barentsburg||place in the Arctic|14.22|78.07
+Global Seed Vault||place in the Arctic|15.49|78.24
+Odden||sea|-4.00|73.20
+Hammerfest||place in the Arctic|23.68|70.66
+Narvik||place in the Arctic|17.43|68.44
+Vardø||place in the Arctic|31.11|70.37
+Svartisen||glacier|13.90|66.63
+Kebnekaise||mountains|18.53|67.90
+Varangerfjord||sea|30.00|70.00
+Rudolf Island||island|58.60|81.77
+Severny Island||island|60.00|75.20
+Yuzhny Island||island|54.50|71.80
+Mityushikha Bay||place in the Arctic|54.98|73.81
+Academy of Sciences Ice Cap||glacier|94.83|80.40
+Vavilov Ice Cap||glacier|94.50|79.30
+Point Hope||place in the Arctic|-166.76|68.35
+Shishmaref||place in the Arctic|-166.07|66.26
+Columbia Glacier||glacier|-146.90|61.22
+Hubbard Glacier||glacier|-139.37|60.31
+Arctic National Wildlife Refuge||land|-143.50|68.75
+Point Barrow||land|-156.48|71.39
+Cook Inlet||sea|-151.88|60.34
+Kodiak Island||island|-153.43|57.47
+Nain||place in the Arctic|-61.72|56.54
+Weather Station Kurt||place in the Arctic|-64.38|60.08
+Bråsvellbreen||glacier|23.44|79.37
+Danskøya||island|10.90|79.67
+Amsterdamøya (Smeerenburg)||island|10.98|79.75
+Sjuøyane||island|20.95|80.68
+Moffen||island|14.50|80.00
+Van Mijenfjorden||sea|15.50|77.79
+Hornsund||sea|15.92|76.98
+Wijdefjorden||sea|15.50|79.50
+Newtontoppen||mountains|17.49|79.01
+Pyramiden||place in the Arctic|16.32|78.66
+Olonkinbyen||place in the Arctic|-8.71|70.92
+Nordkinn||land|27.65|71.13
+Kautokeino||place in the Arctic|23.04|69.01
+Øksfjordjøkelen||glacier|22.05|70.17
+Storglaciären||glacier|18.57|67.90
+Torneträsk||river|19.10|68.37
+Lake Inari||river|28.00|69.00
+Halti||mountains|21.27|69.31
+Saltstraumen||strait|14.62|67.23
+Moskstraumen||strait|12.83|67.80
+Lyngen Alps||mountains|20.17|69.79
+Senja||island|17.30|69.30
+Andøya||island|15.70|69.10
+Alexandra Land||island|46.50|80.65
+Hooker Island||island|53.03|80.23
+Northbrook Island (Cape Flora)||island|50.08|79.95
+Jackson Island||island|56.00|81.20
+Champ Island||island|56.24|80.67
+Belushya Guba||place in the Arctic|52.32|71.55
+Chugach Mountains||mountains|-145.33|61.17
+Kivalina||place in the Arctic|-164.54|67.73
+Newtok||place in the Arctic|-164.64|60.94
+Bering Glacier||glacier|-143.42|60.30
+Malaspina Glacier||glacier|-140.53|59.92
+Novarupta||mountains|-155.16|58.27
+Teshekpuk Lake||river|-153.51|70.57
+Hebron||place in the Arctic|-62.63|58.20
+Mount Caubvick||mountains|-63.72|58.88
+Victoria Island||island|36.77|80.15
+Monacobreen||glacier|12.61|79.40
+Svea||place in the Arctic|16.73|77.90
