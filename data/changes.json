@@ -1,5 +1,11 @@
 [
  {
+  "date": "2026-12-30",
+  "items": [
+  {"what": "The Map of the Arctic is lighter for your computer", "note": "The currents ran slow on an older computer. They keep their speed now.", "more": "Two things made it heavy. The whole sea with its colours was painted again for every step of the moving lines; now the graphics card does that work. And the rings that beat round the story points made the browser paint all the names again, sixty times a second. The map looks the same as before.", "page": "map.html"}
+  ]
+ },
+ {
   "date": "2026-12-29",
   "items": [
   {"what": "The ice today is higher on the front page", "note": "The numbers of the five institutes now stand right under Today at a glance; the stories come after the maps.", "more": "Every new part of the front page pushed the ice a little further down, and on a site about ice it should be the first thing you see.", "page": "index.html#ice-today"},

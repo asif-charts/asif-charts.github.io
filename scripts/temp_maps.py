@@ -66,9 +66,14 @@ def week(land, lat, lon, status):
     year = pd.Timestamp.utcnow().year
     parts = []
     for kind in ("tmax", "tmin"):
-        a = open_cpc(kind, year)
-        if a.sizes["time"] < 7:
-            a = xr.concat([open_cpc(kind, year - 1).isel(time=slice(-7, None)), a], dim="time")
+        try:
+            a = open_cpc(kind, year)
+        except Exception as e:                               # the first days of January: the file of the new year is not there yet
+            print(f"[temp_maps] {kind}.{year}.nc: {str(e)[:70]}")
+            a = None
+        if a is None or a.sizes["time"] < 7:
+            old = open_cpc(kind, year - 1).isel(time=slice(-7, None))
+            a = old if a is None else xr.concat([old, a], dim="time")
         a = a.isel(time=slice(-7, None)).load()
         clim = None
         for ltm in (f"{kind}.day.ltm.1991-2020.nc", f"{kind}.day.1991-2020.ltm.nc"):
@@ -87,7 +92,7 @@ def week(land, lat, lon, status):
     first, last = pd.Timestamp(a.time.values[0]), pd.Timestamp(a.time.values[-1])
     values = on_grid(anom, a.lat.values, a.lon.values, lat, lon)
     values[~land.astype(bool)] = np.nan
-    draw(values, land, f"Warmer or colder than normal: the last 7 days | {first:%d} to {last:%d %b %Y}", "Anomaly map week.png", 12,
+    draw(values, land, f"Warmer or colder than normal: the last 7 days | {first.day}{"" if first.month == last.month else f" {first:%b}"} to {last.day} {last:%b %Y}", "Anomaly map week.png", 12,
          "Data: NOAA CPC Global Unified Temperature, via NOAA PSL · Map: ASIF Charts",
          "Land only: this comes from weather stations. Compared with the same days in 1991-2020.", "°C warmer or colder than normal")
     arctic = values[(lat >= 66) & np.isfinite(values)]
