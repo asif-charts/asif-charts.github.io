@@ -6,7 +6,7 @@
   const U = window.asifUnits || {}, deepAt = m => U.us ? U.deep(m) : m + " m";      // the units of the site
   const KIND = { warm: ["#d8371f", "Warm water"], deep: ["#d8371f", "Warm water in the deep"], cold: ["#1652a8", "Cold water"], ice: ["#6a2fa0", "With the drift of the ice"] };
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  fetch("data/atlas.json?v=11").then(r => { if (!r.ok) throw new Error("atlas"); return r.json(); }).then(d => {
+  fetch("data/atlas.json?v=12").then(r => { if (!r.ok) throw new Error("atlas"); return r.json(); }).then(d => {
     const on = { water: 1, currents: 1, sea: 1, strait: 1, island: 1, land: 1, river: 1, mountain: 1, glacier: 1, floor: 0, place: 1 };
     // it opens as it always did ("I've always liked how the map of the arctic looked when I opened it"), and one click changes what is on the map; the eleven single layers are behind "Choose yourself" (Freegrass, 29 December 2026: "there's way to much info on it now"). The browser keeps the choice
     const LOOKS = { usual: ["Standard", Object.keys(GROUPS).filter(k => k !== "floor").join(" ")], calm: ["Calm", "story water currents sea strait island land place"], names: ["Names only", "sea strait island land river mountain glacier place"], water: ["Water only", "water currents"] }, set = l => { for (const k in GROUPS) on[k] = +l.split(" ").includes(k); }; set(LOOKS.usual[1]); try { const k = JSON.parse(localStorage.getItem("atlas-layers")); if (k) for (const q in on) if (q in k) on[q] = +!!k[q]; } catch (e) { }
