@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-29",
+  "items": [
+   {
+    "what": "Icebergs on the globe",
+    "note": "Tick \"Icebergs, last week\" beside the globe to see where radar satellites found icebergs, and how long they are.",
+    "more": "The Danish Meteorological Institute lets a computer look for icebergs on radar pictures, in the open water outside the sea ice. Most of them lie off West Greenland, where the great glaciers let them go. We show each one from the newest picture of its place, and leave out the seas where icebergs never come: the largest \"iceberg\" near Norway turned out to be an oil platform. A few of the others may still be ships or thick floes, so this is not a map for sailing.",
+    "page": "earth.html#ice/-52,69,5/72/air-ice-bergs"
+   },
+   {
+    "what": "European ice thickness for Antarctica",
+    "note": "The European ice thickness on the globe now covers the south too, with a forecast for about a week.",
+    "more": "In the Arctic it is the ice model neXtSIM. Around Antarctica it is the model of Mercator Ocean, which covers all the oceans of the world. Both are models, not measurements.",
+    "page": "earth.html#euro/0,-88,1.1"
+   }
+  ]
+ },
+ {
   "date": "2026-12-28",
   "items": [
    {
