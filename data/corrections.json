@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-29",
+  "where": "HYCOM maps, and the globe",
+  "what": "For about two hours in the night the HYCOM maps had lost their past: only a few days were left, and the page took 31 December 2025 for the newest day.",
+  "found": "By ourselves, during a test of the ice drift",
+  "why": "The server of the US Navy did not answer. Our script has a rule for the first days of January: when the new year is not there yet, look at the old one. It used that rule on 29 December, found 2025, and cleaned up everything that did not belong to it.",
+  "effect": "The HYCOM page, the thickness of the US Navy on the globe and the ice that drifts there, from about 02:20 to 04:30 UTC. The charts and the numbers of the ice did not change.",
+  "fix": "All maps are back from our own copy. The script never goes back in time any more: when the server is down, the maps that we have stay.",
+  "page": [
+   "HYCOM",
+   "hycom.html"
+  ],
+  "code": [
+   "hycom.py",
+   "https://github.com/FreeGrasss/asif-hycom/commit/98d9411"
+  ]
+ },
+ {
   "date": "2026-12-28",
   "where": "The globe, the story about methane",
   "what": "The story said that most methane is gone from the air after about twelve years. That is true (63%), but it sounds as if it is over then. More than a third is still there.",
