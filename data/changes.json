@@ -9,6 +9,12 @@
     "page": "earth.html#ice/-52,69,5/72/air-ice-bergs"
    },
    {
+    "what": "The ice on the globe drifts a little slower",
+    "note": "We laid it beside the drift that radar satellites measure. It was about 17% too fast, now it has the right speed.",
+    "more": "Between the measured days, and in the forecast, the ice on the globe moves with the drift of the US Navy's model. That model lets the ice go too fast, so we slow it down: until now by 30%, from today by 40%. On 11 days of December, in 46,000 places, the ice then goes as fast on average as radar satellites measured: 7 kilometres a day. We tried two European models as well, and they did not do it better.",
+    "page": "earth.html#flow/-45,85,1.8"
+   },
+   {
     "what": "European ice thickness for Antarctica",
     "note": "The European ice thickness on the globe now covers the south too, with a forecast for about a week.",
     "more": "In the Arctic it is the ice model neXtSIM. Around Antarctica it is the model of Mercator Ocean, which covers all the oceans of the world. Both are models, not measurements.",
