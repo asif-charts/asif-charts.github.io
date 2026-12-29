@@ -322,16 +322,17 @@ def summary(done):
     newest = max(r["date"] for _, r, _ in rows)
     # yesterday's number is no news of today: one short line instead (Freegrass, 26 December 2026: "Just say what I say, No data NSIDC")
     house = lambda k: k.split("_")[0]; new = [q for q in rows if q[1]["date"] == newest]; there, gone = {house(q[0]) for q in new}, set()
-    out = [f"[b]Arctic sea ice, {day(newest, True)}[/b]", ""]
+    out = [f"[b]Arctic sea ice, {day(newest, True)}[/b]", ""]; late = []      # who has no new day stands under the numbers, not between them (Freegrass, 29 December 2026: "NSIDC is squashed in there")
     for k, r, x in rows:
         if r["date"] != newest:
             what = k.replace("_", " ").replace("Extent", "extent").replace("Area", "area") if house(k) in there else house(k)      # only the area is late, or the whole institute
             if what not in gone:
-                out.append(f"No data {what}"); gone.add(what)
+                late.append(f"No data {what}"); gone.add(what)
             continue
         rank = "lowest" if r["rank"] == 1 else nth(r["rank"]) + " lowest"
         note = ", 5-day average" if r["trailing"] else ""
         out.append(f"{k.replace('_', ' ').replace('Extent', 'extent').replace('Area', 'area')}: [b]{r['value'] / 1000:.2f} million km²[/b] ({'+' if r['day'] >= 0 else '-'}{abs(r['day']):,.0f},000 in a day{note}), {rank} for the date")
+    out += late
     rows = new
     others = [q for q in rows if not q[0].startswith("JAXA")] or rows
     first = others[0]

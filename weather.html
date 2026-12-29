@@ -22,6 +22,7 @@
 <meta name="twitter:image" content="https://asif-charts.github.io/assets/cards/weather.jpg?v=3">
 <!-- /preview -->
 <link rel="stylesheet" href="style.css?v=20261332">
+<link rel="stylesheet" href="https://freegrasss.github.io/asif-globe/test/globe.css">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=4"></script>
 </head>
@@ -37,14 +38,14 @@
 
 <main>
   <div class="night">
-  <div class="panel-head with-full" id="weather-head"><h2>The weather map</h2><button class="tc-full" type="button" data-large="#moving [data-do=full]" data-only>Full screen</button><span class="src">Source: NOAA, ECMWF, Canada, UK Met Office, NASA</span></div>
-  <p class="intro">Everything in one map. Push it around with your mouse, also over the poles. A double click on the compass puts north up. The magnifying glass flies you to any town, sea or island. Rather move it another way? There are five to choose from, under Navigation in the menu. A click plays or pauses, a double click is full screen. The first days of a forecast are solid; treat the last two as one possibility among several.</p>
+  <div class="panel-head with-full" id="weather-head"><h2>The weather map</h2><button class="tc-full" type="button" data-large="#moving [data-do=full]" data-only>Full screen</button><span class="src">Source: NOAA, ECMWF, Canada, UK Met Office, NASA, University of Bremen</span></div>
+  <p class="intro">The weather of the whole Earth, with the real ice under it. Drag to move it, hold the right mouse button to turn it, and the magnifying glass flies you to any town, sea or island. A click plays or pauses, a double click is full screen. The switch <b>Ice | Weather</b> in the menu takes you to the ice itself: this is the same globe as <a href="earth.html">our tiny blue ball</a>. The first days of a forecast are solid; treat the last two as one possibility among several.</p>
   <span id="map" class="spot"></span>
-  <div id="moving"></div>
+  <div id="moving" data-start="weather"></div>
   <details class="wx-about"><summary>How this map works</summary>
   <div class="links">
     <section class="card"><h2>Looking back</h2><p>Under "Look back" you play the last week, two weeks, a month, or days of your own choice. It is the same map: push it around, zoom in on a storm, and make a GIF of it. These are not forecasts but the first hours of every run of NOAA's model, so close to what really happened. The archive holds the last three months.</p></section>
-    <section class="card"><h2>How to use it</h2><p>Drag the map wherever you like. A click plays or pauses, a double click is full screen. After a click the wheel of your mouse zooms in on the place you point at; on a phone two fingers do. Dragging never turns the map. For that there is the compass: drag it round. A click puts the map the usual way up, in the Arctic with Greenland down, and a double click puts north up. The pin keeps the place you like best: the map opens there from then on.</p></section>
+    <section class="card"><h2>How to use it</h2><p>Drag the map wherever you like. A click plays or pauses, a double click is full screen. After a click the wheel of your mouse zooms in on the place you point at; on a phone two fingers do. Dragging never turns the map. For that you hold the right mouse button, or Shift, and turn; on a phone you turn two fingers. A click on the compass puts the map the usual way up, in the Arctic with Greenland down, and a double click puts north up. The pin keeps the place you like best: the map opens there from then on.</p></section>
     <section class="card"><h2>Find a place</h2><p>Click the magnifying glass and type a name: a town, a sea, an island or a glacier. The map flies there and puts the number of the map next to the name, and that number moves along with the time. ⌂ brings you back and takes the mark away. The towns come from <a href="https://www.geonames.org/">GeoNames</a> (CC BY 4.0), the names of the north from our own <a href="map.html">Map of the Arctic</a>.</p></section>
     <section class="card"><h2>Other maps of the world</h2><p>Under "Projection" you find eight other ways to look at the Earth: a flat map without an edge, five maps of the whole world, one with the oceans in one piece, a cone and a butterfly. On the globe and the ocean map you can turn the Earth any way you like. On the others left and right turns the Earth, and north stays up. A link and the pin remember your choice.</p></section>
     <section class="card"><h2>Why not a normal world map?</h2><p>You can't lay a ball flat without stretching it somewhere. Most maps on the internet stretch the north: Greenland looks as big as Africa, but Africa is fourteen times bigger, and the North Pole isn't even on the map. That's why this one opens as a globe: the Earth as you see it from space. Do you want to see more of the Earth at once? Under "Projection" you find flat maps too.</p></section>
@@ -52,7 +53,8 @@
     <section class="card"><h2>The sea</h2><p>Currents and water temperature from NOAA's ocean model RTOFS, a map a day, also under the ice. It shows the great streams and their eddies, not the tides. The temperature anomaly is NOAA's OISST, made from satellites, buoys and ships: a year of maps, against the normal of 1971 to 2000. The wave period comes from NOAA's wave model. For the currents of the Arctic from close by there is the <a href="map.html">map of the Arctic</a>.</p></section>
     <section class="card"><h2>The gases, smoke and dust</h2><p>From NASA's GEOS-CF, once a day, five days ahead. NASA calls it a test. It is a model that works with weather, emissions and satellites: good for seeing where the air goes, not for reading the exact amount at one spot.</p></section>
     <section class="card"><h2>Borders, capitals and stations</h2><p>Switch them on in the menu. More capitals appear when you zoom in. The borders come from Natural Earth and show who controls the land in practice, not who should. Borders that are disputed or not fixed are fainter. The weather stations show what the thermometers say now, whatever the time on the map; click one for its records.</p></section>
-    <section class="card"><h2>How sharp is it?</h2><p>The weather: a value about every hundred kilometres, and every fifty when you zoom in (every hundred when you look back). The currents: every 25. For the ice there is <a href="hycom.html">HYCOM</a>.</p></section>
+    <section class="card"><h2>The ice under the weather</h2><p>The white on the sea is the real ice, measured from space every day by the University of Bremen (AMSR2, 6 km). After the last measured day it stays as it is. It lies over the colours as a veil, so you still see the weather through it. Rather not? Under "Choose yourself" you switch it off, or take the pink line of the ice edge. The switch Ice | Weather on top of the menu takes you to the ice itself: thickness, drift, and every year since 1979.</p></section>
+    <section class="card"><h2>How sharp is it?</h2><p>The weather: a value about every hundred kilometres, and every fifty when you zoom in (every hundred when you look back). The currents: every 25. The ice: every six. For the ice in more detail there is <a href="hycom.html">HYCOM</a>.</p></section>
   </div>
   </details>
   </div>
@@ -161,7 +163,8 @@
 <script src="floatmenu.js?v=3"></script>
 <script src="gif.js?v=3"></script>
 <script src="projections.js?v=2"></script>
-<script src="moving.js?v=45"></script>
+<script src="https://freegrasss.github.io/asif-globe/test/globe.js"></script>
+<script src="https://freegrasss.github.io/asif-globe/test/story.js"></script>
 <script>
   // The forecast in words: from forecast.py in the asif-gifs repository.
   fetch("https://freegrasss.github.io/asif-gifs/forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
