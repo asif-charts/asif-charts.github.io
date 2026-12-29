@@ -32842,3 +32842,108 @@ Moore Gletsjer||glacier|-28.51|83.44
 MacMillan Gletsjer||glacier|-34.30|83.45
 Bertelsen Gletsjer||glacier|-27.63|83.45
 Nordgletsjer||glacier|-34.73|83.46
+Grímsey||island|-18.00|66.54
+Vestfirðir (Westfjords)||land|-22.60|65.75
+Langjökull||glacier|-20.15|64.65
+Hofsjökull||glacier|-18.82|64.81
+Mýrdalsjökull||glacier|-19.10|63.65
+Eyjafjallajökull||glacier|-19.62|63.63
+Snæfellsjökull||glacier|-23.77|64.80
+Drangajökull||glacier|-22.25|66.17
+Hvannadalshnúkur||mountains|-16.68|64.01
+Hekla||mountains|-19.67|63.99
+Katla||mountains|-19.06|63.63
+Laki||mountains|-18.24|64.07
+Askja||mountains|-16.80|65.04
+Faxaflói||sea|-22.50|64.35
+Breiðafjörður||sea|-23.22|65.25
+Húnaflói||sea|-20.86|65.75
+Eyjafjörður||sea|-18.20|65.92
+Þjórsá||river|-20.10|64.10
+Jökulsá á Fjöllum||river|-16.25|65.45
+Þingvallavatn||river|-21.15|64.18
+Mývatn||river|-16.98|65.60
+Jökulsárlón||river|-16.21|64.06
+Kolbeinsey||island|-18.69|67.15
+Vestmannaeyjar||island|-20.33|63.40
+Surtsey||island|-20.61|63.30
+Snæfellsnes||land|-22.95|64.90
+Reykjanes||land|-22.35|63.90
+Þingvellir||place in the Arctic|-21.13|64.26
+Breiðamerkurjökull||glacier|-16.34|64.12
+Skeiðarárjökull||glacier|-17.21|64.06
+Ok||mountains|-20.88|64.60
+Grímsvötn||mountains|-17.32|64.42
+Bárðarbunga||mountains|-17.53|64.64
+Holuhraun||mountains|-16.83|64.85
+Eldgjá||mountains|-18.61|63.96
+Krafla||mountains|-16.75|65.71
+Herðubreið||mountains|-16.34|65.17
+Hengill||mountains|-21.31|64.08
+Fagradalsfjall||mountains|-22.27|63.89
+Kerlingarfjöll||mountains|-19.26|64.63
+Skagafjörður||sea|-19.56|65.88
+Skjálfandi||sea|-17.53|66.07
+Öxarfjörður||sea|-16.75|66.25
+Ísafjarðardjúp||sea|-22.85|66.09
+Skaftá||river|-18.20|63.85
+Lögurinn (Lagarfljót)||river|-14.65|65.18
+Dettifoss||river|-16.38|65.81
+Gullfoss||river|-20.12|64.33
+Heimaey||island|-20.27|63.43
+Eldey||island|-22.96|63.74
+Hornstrandir||land|-22.55|66.40
+Látrabjarg||land|-24.53|65.50
+Tröllaskagi||land|-18.90|65.80
+Melrakkaslétta||land|-16.20|66.40
+Langanes||land|-15.00|66.29
+Ódáðahraun||land|-16.84|65.15
+Sprengisandur||land|-18.14|64.81
+Skeiðarársandur||land|-17.25|63.90
+Geysir||place in the Arctic|-20.30|64.31
+Ísafjörður||place in the Arctic|-23.13|66.07
+Húsavík||place in the Arctic|-17.34|66.04
+Grindavík||place in the Arctic|-22.44|63.84
+Höfn||place in the Arctic|-15.21|64.25
+Sólheimajökull||glacier|-19.30|63.56
+Brúarjökull||glacier|-16.16|64.68
+Snæfell||mountains|-15.56|64.80
+Kirkjufell||mountains|-23.31|64.94
+Esja||mountains|-21.65|64.24
+Skjaldbreiður||mountains|-20.75|64.41
+Hverfjall||mountains|-16.87|65.61
+Kverkfjöll||mountains|-16.70|64.65
+Þistilfjörður||sea|-15.46|66.32
+Arnarfjörður||sea|-23.73|65.76
+Jökulfirðir||sea|-22.75|66.29
+Vopnafjörður||sea|-14.65|65.81
+Seyðisfjörður||sea|-13.90|65.30
+Reyðarfjörður||sea|-14.05|65.02
+Hvalfjörður||sea|-21.66|64.38
+Berufjörður||sea|-14.38|64.72
+Ölfusá||river|-21.05|63.93
+Skjálfandafljót||river|-17.52|65.60
+Skeiðará||river|-16.96|63.93
+Þórisvatn||river|-18.88|64.26
+Öskjuvatn||river|-16.74|65.03
+Hálslón||river|-15.78|64.90
+Kleifarvatn||river|-21.98|63.93
+Goðafoss||river|-17.55|65.68
+Dynjandi||river|-23.20|65.73
+Skógafoss||river|-19.51|63.53
+Glymur||river|-21.25|64.39
+Morsárfoss||river|-16.90|64.11
+Flatey||island|-22.91|65.38
+Drangey||island|-19.69|65.94
+Hrísey||island|-18.38|66.00
+Papey||island|-14.17|64.59
+Viðey||island|-21.84|64.16
+Mýrdalssandur||land|-18.75|63.53
+Landmannalaugar||land|-19.06|63.99
+Ásbyrgi||place in the Arctic|-16.50|66.00
+Siglufjörður||place in the Arctic|-18.91|66.15
+Stykkishólmur||place in the Arctic|-22.73|65.08
+Raufarhöfn||place in the Arctic|-15.95|66.45
+Egilsstaðir||place in the Arctic|-14.39|65.27
+Vík||place in the Arctic|-19.01|63.42
+Selfoss||place in the Arctic|-21.00|63.93

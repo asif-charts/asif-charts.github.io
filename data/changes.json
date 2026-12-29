@@ -3,6 +3,12 @@
   "date": "2026-12-29",
   "items": [
    {
+    "what": "Iceland has its names and stories",
+    "note": "More than a hundred places on the Map of the Arctic and on the globe: glaciers, volcanoes, fjords, waterfalls, islands and towns, each with a story.",
+    "more": "Zoom in on Iceland and click a name. You can read about the glacier that was declared dead, the island that was born in 1963, the waterfall that nobody had seen until the ice melted, and the stone ball that has to follow the Arctic Circle. The places come from GeoNames, and we laid them beside the coordinates of Wikipedia.",
+    "page": "map.html"
+   },
+   {
     "what": "Weather stations: the normal of the month is in the table",
     "note": "Beside the average of this month you now see the normal for the same days, and how many days are in it.",
     "more": "A reader on the forum saw -31.8 for Yakutsk with a difference of +6.1 and found it hard to follow. The numbers were right: the open files have only 8 days of this December for Yakutsk, from 21 December, and those were mild, while -37.9 is normal for them. The table did not say so. Now it does.",
