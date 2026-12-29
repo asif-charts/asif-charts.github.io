@@ -3,6 +3,12 @@
   "date": "2026-12-29",
   "items": [
    {
+    "what": "Weather stations: the normal of the month is in the table",
+    "note": "Beside the average of this month you now see the normal for the same days, and how many days are in it.",
+    "more": "A reader on the forum saw -31.8 for Yakutsk with a difference of +6.1 and found it hard to follow. The numbers were right: the open files have only 8 days of this December for Yakutsk, from 21 December, and those were mild, while -37.9 is normal for them. The table did not say so. Now it does.",
+    "page": "weather.html#stations"
+   },
+   {
     "what": "Icebergs on the globe",
     "note": "Tick \"Icebergs, last week\" beside the globe to see where radar satellites found icebergs, and how long they are.",
     "more": "The Danish Meteorological Institute lets a computer look for icebergs on radar pictures, in the open water outside the sea ice. Most of them lie off West Greenland, where the great glaciers let them go. We show each one from the newest picture of its place, and leave out the seas where icebergs never come: the largest \"iceberg\" near Norway turned out to be an oil platform. A few of the others may still be ships or thick floes, so this is not a map for sailing.",
