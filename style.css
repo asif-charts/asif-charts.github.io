@@ -995,3 +995,5 @@ header.photo { background: linear-gradient(180deg, rgba(4, 14, 26, .4) 0%, rgba(
 .nav-pop .nav-menu { max-height: calc(100vh - 7rem); overflow-y: auto; }
 @media (prefers-reduced-motion: reduce) { .nav-pop, .nav-pop.on { transition: none; } }
 @media print { .nav-pop { display: none; } }
+/* the choices of the Map of the Arctic, 29 December 2026 */
+.at-layers { margin-bottom: 1.1rem; } .at-layers .tabs { margin: 0; } .at-layers .at-each { margin-top: .45rem; } .at-each[hidden] { display: none; } .at-own { color: #0a6c93; } .at-own::after { content: " ▸"; } .at-own[aria-expanded="true"]::after { content: " ▾"; } .at-in .at-layers { margin: 0; }
