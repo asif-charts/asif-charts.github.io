@@ -3,9 +3,9 @@
   "date": "2026-12-30",
   "items": [
    {
-    "what": "See the borders of the seas large",
-    "note": "Click the map under Where does one sea end?, or one of the charts below it, and it opens large.",
-    "more": "With the arrows you go from one mask to the next, so you see how the same sea grows or shrinks when somebody else draws the borders. The large map has all the names and the size of every sea. You now pick a sea in the table beside the map. The line of the 1980s in the first chart is smoother too: the satellite of those years measured every other day, and that gave it teeth.",
+    "what": "See the charts of a sea large",
+    "note": "Click one of the two charts under Where does one sea end?, and it opens large.",
+    "more": "The line of the 1980s in the first chart is smoother too: the satellite of those years measured every other day, and that gave it teeth.",
     "page": "regional.html#masks"
    },
    {
