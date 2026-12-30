@@ -3,6 +3,12 @@
   "date": "2026-12-30",
   "items": [
    {
+    "what": "Watch the forecast",
+    "note": "The globe now tells the Arctic forecast as a story, new after every run of the weather model: a short one, and one in detail.",
+    "more": "Two days back and five days ahead: the storms, the ice that moves with the wind, the cold, the sea and the snow. The words are made from the numbers of the day, with fixed sentences. The ice after the last measured day is our own estimate from the wind of the forecast, with the last measured leads in it. The first days of a forecast are good, the last ones much less.",
+    "page": "weather.html#weather-head"
+   },
+   {
     "what": "The ice of Greenland, from top to ground",
     "note": "Put your mouse on Greenland on the Map of the Arctic, and it says how high the ice is, how thick, and where the ground lies.",
     "more": "The map only gave a height, and that was the top of the ice. A forum member asked whether it was the ground under it. Now you see both. In the middle of the island the ground lies below the level of the sea. The numbers come from NOAA's ETOPO 2022, a fixed map: it does not change from day to day. Between the lines that planes flew with their radar the ground is an estimate.",
