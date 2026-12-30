@@ -3,6 +3,18 @@
   "date": "2026-12-30",
   "items": [
    {
+    "what": "See the photo behind the title",
+    "note": "Click the name of the photo, at the bottom right of the title, and it opens large.",
+    "more": "Every page has its own photo behind the title, all of them by NASA. The menu and the title used to stand in front of it.",
+    "page": "glaciers.html"
+   },
+   {
+    "what": "The small menu stays small",
+    "note": "In full screen, a menu that slides away by itself comes back the way you left it.",
+    "more": "It always came back large, also when you had made it small. This only matters when you switched on that the menu slides away by itself. A click on the bar opens it.",
+    "page": "earth.html"
+   },
+   {
     "what": "Stories moved in the menu",
     "note": "You find all stories under More, at the top of the list.",
     "more": "The menu is shorter that way. The stories are also on the front page and in the menu of the globe.",

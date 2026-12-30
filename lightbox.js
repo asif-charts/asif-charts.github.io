@@ -202,3 +202,10 @@ document.querySelectorAll("[data-large]").forEach(b => { if (b.hasAttribute("dat
   document.addEventListener("pointerdown", e => { if (up && !bar.contains(e.target) && e.target !== top) hide(); });
   document.addEventListener("fullscreenchange", back);
 })();
+// the photo behind the title: a click on its name opens the whole photo (Freegrass, 30 Dec 2026: "there's no way to click somewhere to open the image")
+(() => {
+  const line = document.querySelector("header .credit"), head = line?.closest("header"); if (!line || !window.asifLarge) return;
+  const find = () => [...getComputedStyle(head).backgroundImage.matchAll(/url\("?([^")]+)"?\)/g)].map(m => m[1]).pop(); if (!find()) return;
+  const name = line.textContent.trim(), b = document.createElement("button"); b.type = "button"; b.title = "See the whole photo"; b.innerHTML = `<span></span><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>`; b.firstChild.textContent = name;
+  line.replaceChildren(b); b.addEventListener("click", () => asifLarge([{ src: find(), caption: name }]));
+})();
