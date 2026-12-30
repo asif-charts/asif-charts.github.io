@@ -2,11 +2,11 @@
  {
   "date": "2026-12-30",
   "where": "The globe, sea ice and wind",
-  "what": "For about three hours the moving ice showed ice on the Great Lakes in October and November, where there was none.",
+  "what": "For a few hours the moving ice showed ice on the Great Lakes in October and November, where there was none.",
   "found": "By ourselves, while testing the new GIF",
-  "why": "For the days without a map of AWI we borrow the map of the University of Bremen. That map also has the lakes, and in bad weather the satellite can take warm open water for ice.",
+  "why": "For the days without a map of AWI we borrow the map of the University of Bremen. That map has no lakes. Where there was no number our page took the ice that was nearest, and so the lakes became white. In bad weather the satellite can also take warm open water for ice.",
   "effect": "Only the globe, for 19 October to 17 November and 8 December 2026, on lakes and in a few spots at sea far from the ice. The charts and the numbers of the ice did not change.",
-  "fix": "On borrowed days only the ice near the real ice of the days before and after is kept.",
+  "fix": "On borrowed days the lakes keep what AWI saw before and after, and only the ice near real ice is kept.",
   "page": [
    "Our tiny blue ball",
    "earth.html"
