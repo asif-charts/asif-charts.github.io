@@ -1,10 +1,20 @@
 name: Season charts, as soon as there is new data
-# Looks at JAXA, NSIDC and OSI SAF every quarter of an hour (GitHub skips some of those), and makes the season charts at once when
+# Looks at JAXA, NSIDC and OSI SAF about once an hour, and makes the season charts at once when
 # one of them has a new day: a few minutes, against twenty for the big update (update-charts.yml), which does everything.
 # When each day came out is kept in data/arrivals.json (scripts/arrivals.py).
+# The clock: GitHub starts planned jobs hours late and skips most of them. Counted from 26 to 30 December 2026: every LINE of a plan is started
+# three to five times a day, however often it asks. So eight lines, and a look after every run of the news and the big update too.
 on:
   schedule:
-    - cron: "8,23,38,53 * * * *"
+    - cron: "1 * * * *"
+    - cron: "8 * * * *"
+    - cron: "16 * * * *"
+    - cron: "23 * * * *"
+    - cron: "31 * * * *"
+    - cron: "38 * * * *"
+    - cron: "46 * * * *"
+    - cron: "53 * * * *"
+  workflow_run: { workflows: ["News and forum", "Update charts"], types: [completed] }
   workflow_dispatch:
 permissions:
   contents: write
