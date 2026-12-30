@@ -11,6 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MENU = [
     ("Home", "index.html"),
     ("Sea ice", [
+        ("Our tiny blue ball (globe)", "earth.html"),       # in three folders, each opens its own side (Freegrass, 30 December 2026)
         ("Numbers", None),                                  # None: a small heading in the menu
         ("Daily extent &amp; area", "charts.html"),
         ("Regional seas", "regional.html"),
@@ -26,12 +27,13 @@ MENU = [
         ("Drifting buoys", "buoys.html"),
     ]),
     ("Weather", [
+        ("Our tiny blue ball (globe)", "earth.html?side=weather"),
         ("Weather map &amp; forecast", "weather.html"),
         ("Arctic temperature &amp; snow", "temperature.html"),
         ("Webcams", "webcams.html"),
     ]),
     ("Climate", [
-        ("Our tiny blue ball (globe)", "earth.html"),
+        ("Our tiny blue ball (globe)", "earth.html?side=climate"),
         ("World temperature", "world.html"),
         ("Greenhouse gases", "climate.html"),
         ("El Niño &amp; La Niña", "enso.html"),

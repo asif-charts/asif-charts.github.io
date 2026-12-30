@@ -3,6 +3,12 @@
   "date": "2026-12-30",
   "items": [
    {
+    "what": "The globe in three folders of the menu",
+    "note": "\"Our tiny blue ball\" stands on top of Sea ice, Weather and Climate now, and each one opens on its own side.",
+    "more": "It was only under Climate, and people who looked for the ice could not find it. It is one and the same globe: from any side you can go to the others in its menu. The Map of the Arctic is first again under More.",
+    "page": "earth.html"
+   },
+   {
     "what": "A better GIF, and a video",
     "note": "On the globe, the small arrow on the bar now makes a calm GIF for the forum, and a large video of any map.",
     "more": "A GIF of a long period was a mess: the wind jumped from day to day, and two maps of the ice lay half over each other. Now it shows one picture a day, without the wind, so you can watch the ice grow or melt. The video is new: 30 pictures a second, large, with the wind, exactly as the map plays. Your own browser makes both, nothing is sent anywhere.",
