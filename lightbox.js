@@ -192,6 +192,7 @@ document.querySelectorAll("[data-large]").forEach(b => { if (b.hasAttribute("dat
   const hide = () => { if (!up) return; up = false; shut(); bar.classList.remove("on"); top?.classList.remove("show"); timer = setTimeout(back, 350); };
   addEventListener("scroll", () => {
     const y = Math.max(0, scrollY), d = y - last; last = y; if (!d) return;
+    if (window.asifStill > performance.now()) { turn = y; return; }      // the globe brought the page to itself (a story that opens): nobody scrolled up
     if (document.fullscreenElement || head.getBoundingClientRect().bottom > 0) { back(); turn = y; return; }
     if (d > 0) { if (y < turn) turn = y; if (y - turn > (nav.querySelector("details[open]") ? 150 : 6)) { hide(); turn = y; } }
     else { if (y > turn) turn = y; if (turn - y > 24) { show(); turn = y; } }
