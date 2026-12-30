@@ -3,6 +3,24 @@
   "date": "2026-12-30",
   "items": [
    {
+    "what": "The Earth twenty times sharper",
+    "note": "Zoom in on Our tiny blue dot: fjords, glaciers, lakes and mountains, down to 460 metres a dot, with the real coast on every map.",
+    "more": "This is how we made it. The land comes from NASA’s Blue Marble, put together from satellite pictures, and the heights from NOAA. We laid light and shadow on every mountain ourselves. The whole Earth has 3.7 billion dots that way, so eight computers of GitHub, which lends them to open projects for free, each made one piece, in about twenty minutes. The result is cut in some 6,000 small squares, in four steps from coarse to fine. Your browser only fetches the squares you look at, so it stays fast. The weather and the sea follow the real coast now too.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Our tiny blue dot in the menu, once",
+    "note": "It is a button of its own now, and no longer in three folders.",
+    "more": "On a phone the menu stays two rows, so there “News & research” is just “News”.",
+    "page": "earth.html"
+   },
+   {
+    "what": "False ice along warm coasts is gone",
+    "note": "On the globe, the coasts of Denmark, Iceland and the Baltic no longer have ice that isn’t there.",
+    "more": "A dot of the satellite map is three kilometres wide. Along a coast there is land in it, and that looks a little like ice. Where NOAA measures water warmer than 3 °C we take that ice away, as the institutes do in their own numbers. It was half a percent of all the ice on the map. The charts did not change.",
+    "page": "earth.html"
+   },
+   {
     "what": "Where electricity comes from",
     "note": "A new map on the globe, under Climate: every country in the colour of its largest source, and a click opens its whole mix since 2000.",
     "more": "The map before it only showed the sun and the wind, so Norway, with its water power, and France, with its nuclear power, looked as if they did nothing. Now you can choose: the largest source, all clean power together, or water, wind, sun, nuclear, and coal, gas and oil one by one. The numbers are from Ember, by way of Our World in Data. It is about the electricity that a country makes itself.",
