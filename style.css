@@ -987,7 +987,7 @@ header.rise { padding-top: 3.6rem; padding-bottom: 12.5rem; background:
 @media (max-width: 1000px) { header.rise { padding-top: 11rem; background: linear-gradient(180deg, rgba(0,0,0,0) 200px, rgba(0,0,0,.55) 340px), url("assets/earthrise.webp") calc(50% - 77px) -508px / 1150px auto no-repeat, #000; } }
 
 /* A NASA photo behind the title of every page (Freegrass, 28 December 2026); the pictures and the lines under them come from tools/heads.py */
-header.photo { background: linear-gradient(180deg, rgba(4, 14, 26, .4) 0%, rgba(4, 14, 26, .44) 60%, rgba(4, 14, 26, .62) 100%), var(--photo) 50% var(--at, 50%) / cover no-repeat, #0b2a45; }
+header.photo { background: linear-gradient(180deg, rgba(4, 14, 26, calc(.4 * var(--dark, 1))) 0%, rgba(4, 14, 26, calc(.44 * var(--dark, 1))) 60%, rgba(4, 14, 26, calc(.62 * var(--dark, 1))) 100%), var(--photo) 50% var(--at, 50%) / cover no-repeat, #0b2a45; }
 
 /* the menu that comes back when you scroll up (lightbox.js; Freegrass, 28 December 2026) */
 .nav-pop { position: fixed; left: 0; right: 0; top: 0; z-index: 45; display: flex; justify-content: center; padding: .55rem .6rem; transform: translateY(-130%); visibility: hidden; transition: transform .28s ease, visibility 0s .28s; pointer-events: none; }
