@@ -10,7 +10,6 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # (label, page) for a plain link, or (label, [(label, page), ...]) for a drop-down group
 MENU = [
     ("Home", "index.html"),
-    ("Stories", "stories.html"),
     ("Sea ice", [
         ("Numbers", None),                                  # None: a small heading in the menu
         ("Daily extent &amp; area", "charts.html"),
@@ -43,6 +42,7 @@ MENU = [
     ("News &amp; research", "news.html"),
     ("More", [
         ("To explore", None),
+        ("Stories", "stories.html"),                        # Freegrass, 30 December 2026: "Maybe add it to More?"
         ("Highlights", "highlights.html"),
         ("Map of the Arctic", "map.html"),
         ("Tara Polar Station", "tara.html"),

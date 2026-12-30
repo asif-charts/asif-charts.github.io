@@ -3,6 +3,12 @@
   "date": "2026-12-30",
   "items": [
    {
+    "what": "Stories moved in the menu",
+    "note": "You find all stories under More, at the top of the list.",
+    "more": "The menu is shorter that way. The stories are also on the front page and in the menu of the globe.",
+    "page": "stories.html"
+   },
+   {
     "what": "The Atlantic comes in, told anew",
     "note": "The story of the Barents Sea now shows the river in the sea, and the place where it splits in two.",
     "more": "The sea of one day is all whirls, so the road of the Atlantic water is drawn along the strongest water of the whole year in the model. You also see the usual edge of the ice in March, in the 1980s and in the last ten years, and the road that the warm water takes in the deep, all around the Arctic Ocean.",
