@@ -10,8 +10,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # (label, page) for a plain link, or (label, [(label, page), ...]) for a drop-down group
 MENU = [
     ("Home", "index.html"),
+    ("Our tiny blue dot", "earth.html"),                    # a button of its own, once (Freegrass, 30 December 2026, 22:03: "blue dot as only link in the top of the menu? 3 times is too much")
     ("Sea ice", [
-        ("Our tiny blue dot", "earth.html"),       # in three folders, each opens its own side (Freegrass, 30 December 2026)
         ("Numbers", None),                                  # None: a small heading in the menu
         ("Daily extent &amp; area", "charts.html"),
         ("Regional seas", "regional.html"),
@@ -27,13 +27,11 @@ MENU = [
         ("Drifting buoys", "buoys.html"),
     ]),
     ("Weather", [
-        ("Our tiny blue dot", "earth.html?side=weather"),
         ("Weather map &amp; forecast", "weather.html"),
         ("Arctic temperature &amp; snow", "temperature.html"),
         ("Webcams", "webcams.html"),
     ]),
     ("Climate", [
-        ("Our tiny blue dot", "earth.html?side=climate"),
         ("World temperature", "world.html"),
         ("Greenhouse gases", "climate.html"),
         ("El Niño &amp; La Niña", "enso.html"),
@@ -41,7 +39,7 @@ MENU = [
         ("Glaciers &amp; ice sheets", "glaciers.html"),
         ("Rivers &amp; fire", "drought.html"),
     ]),
-    ("News &amp; research", "news.html"),
+    ("News<span class=\"nv-w\"> &amp; research</span>", "news.html"),      # on a phone only "News", so the menu stays two rows
     ("More", [
         ("To explore", None),
         ("Map of the Arctic", "map.html"),                  # always first here (Freegrass, 30 December 2026: "I think it's gonna become our best people drawer")
