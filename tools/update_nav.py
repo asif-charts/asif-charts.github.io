@@ -42,9 +42,9 @@ MENU = [
     ("News &amp; research", "news.html"),
     ("More", [
         ("To explore", None),
+        ("Map of the Arctic", "map.html"),                  # always first here (Freegrass, 30 December 2026: "I think it's gonna become our best people drawer")
         ("Stories", "stories.html"),                        # Freegrass, 30 December 2026: "Maybe add it to More?"
         ("Highlights", "highlights.html"),
-        ("Map of the Arctic", "map.html"),
         ("Tara Polar Station", "tara.html"),
         ("Glossary", "glossary.html"),
         ("Forum search", "forum.html"),
