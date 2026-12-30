@@ -37,8 +37,8 @@ def card(name, pic, title, say, play=False):
 
 def lines(url, title, say, pic):
     q = lambda s: html.escape(html.unescape(s), quote=True)
-    return "\n".join([f'<meta property="og:site_name" content="ASIF Charts">', '<meta property="og:type" content="website">', f'<meta property="og:url" content="{SITE}{url}">', f'<meta property="og:title" content="{q(title)}">', f'<meta property="og:description" content="{q(say)}">', f'<meta property="og:image" content="{SITE}assets/cards/{pic}.jpg?v=3">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', f'<meta property="og:image:alt" content="{q(title)}">',
-                      '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{q(title)}">', f'<meta name="twitter:description" content="{q(say)}">', f'<meta name="twitter:image" content="{SITE}assets/cards/{pic}.jpg?v=3">'])
+    return "\n".join([f'<meta property="og:site_name" content="ASIF Charts">', '<meta property="og:type" content="website">', f'<meta property="og:url" content="{SITE}{url}">', f'<meta property="og:title" content="{q(title)}">', f'<meta property="og:description" content="{q(say)}">', f'<meta property="og:image" content="{SITE}assets/cards/{pic}.jpg?v=4">', '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">', f'<meta property="og:image:alt" content="{q(title)}">',
+                      '<meta name="twitter:card" content="summary_large_image">', f'<meta name="twitter:title" content="{q(title)}">', f'<meta name="twitter:description" content="{q(say)}">', f'<meta name="twitter:image" content="{SITE}assets/cards/{pic}.jpg?v=4">'])
 
 
 for n, v in CARDS.items(): card(n, *v)

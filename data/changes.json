@@ -3,6 +3,24 @@
   "date": "2026-12-30",
   "items": [
    {
+    "what": "Your turn: the stories wait for you now",
+    "note": "In fifteen stories the film stops for a moment, and you turn the Earth, pull a slider or look for something yourself.",
+    "more": "How warm was the year you were born, in your own town? In which winter did the ice stay away? Where did the sea go down instead of up? The story waits until you click Go on. If you don't touch anything, it goes on by itself. The films that you can download are complete without it.",
+    "page": "stories.html"
+   },
+   {
+    "what": "The land under the sea, made anew",
+    "note": "A dive to the floor of the sea, in 3D: Hawaii, the Mariana Trench, Iceland, and the Arctic without its ice.",
+    "more": "Every height is measured (NOAA ETOPO 2022, and GEBCO 2020 for the Mariana Trench). Only the heights are drawn larger, and the story says how much. You can turn every piece, and point at the ground to see how deep it lies. At the end fifteen glowing points wait for you, all around the Earth.",
+    "page": "earth.html?story=bed"
+   },
+   {
+    "what": "Point at the map, and it says the number",
+    "note": "That works on the maps of the climate too now.",
+    "more": "For example how much of its electricity your country gets from the sun and the wind, how much warmer your region gets when the whole Earth is two degrees warmer, or how fast the sea rises where you live.",
+    "page": "earth.html"
+   },
+   {
     "what": "A new story: the whirlpool that never goes away",
     "note": "West of the Lofoten islands of Norway the sea has been turning since at least the 1970s.",
     "more": "Satellites measure how high the water stands. We laid the days on top of each other until only one spot was left, and did that for every year since 1993: it is always there. Then we look at it from the side, a bowl of warm water almost a kilometre deep, and you see how it swallowed another whirl in April 2023.",
