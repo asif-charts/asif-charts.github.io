@@ -3,6 +3,12 @@
   "date": "2026-12-30",
   "items": [
    {
+    "what": "All energy, not only electricity",
+    "note": "The energy map on the globe has two buttons now: the electricity a country makes, or everything it uses, with heating, cars, planes and factories.",
+    "more": "It makes a big difference. In 2024, 59% of the world’s electricity came from coal, gas and oil, but 81% of all its energy. Norway makes almost all its electricity without them, and still gets 28% of all its energy from oil, gas and coal. The numbers are from the Energy Institute, for about 80 countries, by way of Our World in Data. Water, wind, sun and nuclear are counted there as the fuel it would take to do the same.",
+    "page": "earth.html?side=climate"
+   },
+   {
     "what": "The Earth twenty times sharper",
     "note": "Zoom in on Our tiny blue dot: fjords, glaciers, lakes and mountains, down to 460 metres a dot, with the real coast on every map.",
     "more": "This is how we made it. The land comes from NASA’s Blue Marble, put together from satellite pictures, and the heights from NOAA. We laid light and shadow on every mountain ourselves. The whole Earth has 3.7 billion dots that way, so eight computers of GitHub, which lends them to open projects for free, each made one piece, in about twenty minutes. The result is cut in some 6,000 small squares, in four steps from coarse to fine. Your browser only fetches the squares you look at, so it stays fast. The weather and the sea follow the real coast now too.",
