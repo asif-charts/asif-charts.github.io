@@ -3,6 +3,18 @@
   "date": "2026-12-30",
   "items": [
    {
+    "what": "A better GIF, and a video",
+    "note": "On the globe, the small arrow on the bar now makes a calm GIF for the forum, and a large video of any map.",
+    "more": "A GIF of a long period was a mess: the wind jumped from day to day, and two maps of the ice lay half over each other. Now it shows one picture a day, without the wind, so you can watch the ice grow or melt. The video is new: 30 pictures a second, large, with the wind, exactly as the map plays. Your own browser makes both, nothing is sent anywhere.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Why the ice looks different on some days",
+    "note": "Between 19 October and 17 November 2026 the moving ice on the globe comes from another map: the one we use has a gap there.",
+    "more": "The ice that moves on the globe is made from the maps of the Alfred Wegener Institute (AWI), with the leads in it. For almost a month in autumn, and for 8 December, there are no maps of AWI. On those days we show the map of the University of Bremen. It is measured by the same satellite, but made in another way: it is smoother and hardly shows the leads. How the ice moved can't be measured on it, so for those days the wind says it. The map itself tells you when you look at such a day. When AWI fills the gap, their maps take the place by themselves.",
+    "page": "earth.html"
+   },
+   {
     "what": "Watch the forecast",
     "note": "The globe now tells the Arctic forecast as a story, new after every run of the weather model: a short one, and one in detail.",
     "more": "Two days back and five days ahead: the storms, the ice that moves with the wind, the cold, the sea and the snow. The words are made from the numbers of the day, with fixed sentences. The ice after the last measured day is our own estimate from the wind of the forecast, with the last measured leads in it. The first days of a forecast are good, the last ones much less.",
