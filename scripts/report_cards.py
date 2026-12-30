@@ -129,7 +129,7 @@ def where(folder, r, metric):
 
 def events(s, r):
     """What makes this day special, at most two things, the rarest first. Most days have none. s: daily values in thousands of km²."""
-    date, now, out, grows = r["date"], s.iloc[-1], [], not r["melting"]
+    date, now, out, grows = r["date"], s.iloc[-1], [], not r["melting"]; metric = "area" if r["title"].upper().endswith("AREA") else "extent"
     y0, md = date.year, lambda x: (x.month, min(x.day, 28) if x.month == 2 else x.day)
     on = lambda ser, x: {q.year: v for q, v in ser[(ser.index.month == md(x)[0]) & (ser.index.day == md(x)[1])].dropna().items()}
     def place(ser, since, x=date):
@@ -165,15 +165,15 @@ def events(s, r):
             n += 1
         if n == 1 and not any(low(date - pd.Timedelta(days=k)) for k in range(2, 8)):      # not when it goes up and down
             last = next((k for k in range(2, 400) if low(date - pd.Timedelta(days=k))), None)
-            out.append((85, "The ice is the lowest for the date " + (f"again, for the first time since {day(date - pd.Timedelta(days=last))}." if last else "for the first time in more than a year.")))
+            out.append((85, f"The {metric} is the lowest for the date " + (f"again, for the first time since {day(date - pd.Timedelta(days=last))}." if last else "for the first time in more than a year.")))
         elif n in (7, 14, 21, 30) or n % 25 == 0:
-            out.append((70, f"It is the {n}{'st' if n % 10 == 1 and n % 100 != 11 else 'th'} day in a row with the lowest ice for the date."))
+            out.append((70, f"It is the {n}{'st' if n % 10 == 1 and n % 100 != 11 else 'th'} day in a row with the lowest {metric} for the date."))
     elif low(date - pd.Timedelta(days=1)):
         n = 1
         while n < 400 and low(date - pd.Timedelta(days=n + 1)):
             n += 1
         if n >= 5:
-            out.append((80, f"The ice is no longer the lowest for the date, after {n} days in a row."))
+            out.append((80, f"The {metric} is no longer the lowest for the date, after {n} days in a row."))
     # an exceptional week
     p = place(week, 1989)
     if p and not place(week, 1989, date - pd.Timedelta(days=1)) and abs(week.iloc[-1]) > 60:
@@ -255,16 +255,18 @@ def write(r, x):
     """The sentences: a headline and four short parts."""
     metric = "area" if r["title"].upper().endswith("AREA") else "extent"
     grew = lambda v: "grew by" if v >= 0 else "shrank by"
-    lead = f"The {'lowest' if r['rank'] == 1 else nth(r['rank']) + ' lowest'} of the {r['years']} years with a measurement on this date."
+    # always say the lowest WHAT (Freegrass, 30 December 2026: "I know it's extent, and most will do, but not everyone"). The card leaves out the first sentence, so the second one has to say it too
+    lead = f"The {'lowest' if r['rank'] == 1 else nth(r['rank']) + ' lowest'} sea ice {metric} of the {r['years']} years with a measurement on this date."
     if r["rank"] == 1 and "beaten" in x:
-        lead += f" The lowest until now was {x['beaten'][0]}, with {km(x['beaten'][1])} more."
+        lead += f" Until now the lowest sea ice {metric} for this date was that of {x['beaten'][0]}: {km(x['beaten'][1])} more than now."
     elif 1 < r["rank"] <= 5 and "lower" in x:
-        lead += f" Only {listed([str(y) for y, _ in sorted(x['lower'])])} had less ice" + (f", by {km(x['lower'][0][1])}." if r["rank"] == 2 else ".")
+        lead += f" Only {listed([str(y) for y, _ in sorted(x['lower'])])} had a lower sea ice {metric} on this date" + (f", by {km(x['lower'][0][1])}." if r["rank"] == 2 else ".")
     if r["days_lowest"] and r["melting"]:
-        lead += f" So far this year the ice was the lowest for the date on {r['days_lowest']} days."
+        lead += f" So far this year the {metric} was the lowest for the date on {r['days_lowest']} days."
     old = next((k for n, k in r["compare"] if n.startswith("1980s")), None)
     if old:
-        lead += f" There is {km(old)} {'less' if old < 0 else 'more'} than in the 1980s{near(old) if old < 0 else ''}."
+        lead += f" The {metric} now is {km(old)} {'less' if old < 0 else 'more'} than in the 1980s{near(old) if old < 0 else ''}."
+    lead += " Extent means: all the sea where ice covers at least 15%." if metric == "extent" else " Area means: only the ice itself, without the open water between it."
     parts = [("Special on this day", x["special"])] if x.get("special") else []
     t = f"The ice {grew(r['day'])} {km(r['day'])} on the last day. "
     t += f"The average for this date is {'a growth' if r['day_avg'] >= 0 else 'a loss'} of {km(r['day_avg'])} (last ten years)."
@@ -377,7 +379,7 @@ def card(r, name, lead, parts, out):
     if r["trailing"]:  # in large letters on purpose (Freegrass)
         fig.text(50 / W, 1 - 175 / H, "(5-Day Trailing Average)", fontsize=26, color="white", va="top", fontweight="bold")
     fig.text((W - 50) / W, 1 - 58 / H, day(r["date"], True), fontsize=15, color="#cfe3ef", va="top", ha="right")
-    txt = f"{'Lowest' if r['rank'] == 1 else nth(r['rank']).capitalize() + ' lowest'} of {r['years']} years for the date"
+    txt = f"{'Lowest' if r['rank'] == 1 else nth(r['rank']).capitalize() + ' lowest'} {'area' if r['title'].upper().endswith('AREA') else 'extent'} of {r['years']} years for the date"
     fig.text((W - 50) / W, 1 - 120 / H, f" {txt} ", fontsize=13, color="white", va="top", ha="right", fontweight="bold",
              bbox=dict(boxstyle="round,pad=0.4", facecolor=RED if r["rank"] <= 3 else "#3f5e78", edgecolor="none"))
     # left: the text, as large as fits

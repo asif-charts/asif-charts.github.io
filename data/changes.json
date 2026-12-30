@@ -3,6 +3,12 @@
   "date": "2026-12-30",
   "items": [
    {
+    "what": "The daily report says the lowest what",
+    "note": "It now names the extent or the area in every sentence, and says what the word means.",
+    "more": "The report said \"The lowest until now was 2024\", and not everyone knows that this is about the sea ice extent. Extent is all the sea where ice covers at least 15%. Area is only the ice itself, without the open water between it. The numbers are the same as before.",
+    "page": "charts.html"
+   },
+   {
     "what": "A new story: the road over the top",
     "note": "Two ships sail from Shanghai to Europe: one through the Suez Canal, one along the coast of Siberia.",
     "more": "On which days was that northern road free of ice this year, and since when? We looked at the ice of every summer since 1979: before 2000 the road was open in only four of them, since 2005 in every one. The line on the map is worked out from the ice of that day and the depth of the sea. You also see who sails there, who doesn't want to, and why it is so different on the other side, past Canada.",
