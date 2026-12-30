@@ -4,7 +4,7 @@
   "items": [
    {
     "what": "The globe in three folders of the menu",
-    "note": "\"Our tiny blue ball\" stands on top of Sea ice, Weather and Climate now, and each one opens on its own side.",
+    "note": "\"Our tiny blue dot\" stands on top of Sea ice, Weather and Climate now, and each one opens on its own side.",
     "more": "It was only under Climate, and people who looked for the ice could not find it. It is one and the same globe: from any side you can go to the others in its menu. The Map of the Arctic is first again under More.",
     "page": "earth.html"
    },
@@ -195,7 +195,7 @@
    },
    {
     "what": "One globe for the ice and the weather",
-    "note": "The weather page now shows the same globe as \"Our tiny blue ball\", and the menu takes you from one side to the other.",
+    "note": "The weather page now shows the same globe as \"Our tiny blue dot\", and the menu takes you from one side to the other.",
     "more": "The weather opens on the weather, the globe on the ice, and one click takes you to the other side. New: the real ice lies under every weather map as a white veil, measured every day by the University of Bremen, so you see where the storm meets the ice. In the menu, under \"On the map\", you can switch it off or take the pink line of the ice edge. Old links to the weather map keep working.",
     "page": "weather.html"
    },
@@ -383,7 +383,7 @@
     "page": "earth.html"
    },
    {
-    "what": "The globe has a name and a picture: Our tiny blue ball",
+    "what": "The globe has a name and a picture: Our tiny blue dot",
     "note": "With Earthrise behind the title, the photo that Apollo 8 brought home.",
     "more": "Bill Anders took it on 24 December 1968, on the way round the Moon. It is the real picture of NASA, only a little darker behind the words. The address of the globe stays the same.",
     "page": "earth.html"
