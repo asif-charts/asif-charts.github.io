@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="How many days of this year the sea ice was the lowest, or the highest, for the date since satellite measurements began: Arctic, Antarctic and global, from JAXA and NSIDC, against every earlier year.">
 <meta name="twitter:image" content="https://asif-charts.github.io/assets/cards/home.jpg?v=4">
 <!-- /preview -->
-<link rel="stylesheet" href="style.css?v=20261333">
+<link rel="stylesheet" href="style.css?v=20261334">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=4"></script>
 </head>
@@ -57,7 +57,7 @@
   <div class="suggest">Ideas, requests or corrections? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Discuss them in the ASIG thread on the forum →</a></div>
 </footer>
 
-<script src="rows.js?v=5"></script>
+<script src="rows.js?v=6"></script>
 <script>
   const ord = n => n + (n % 100 >= 11 && n % 100 <= 13 ? "th" : ({1: "st", 2: "nd", 3: "rd"})[n % 10] || "th");
   const place = (rank, of) => rank === 1 ? "lowest" : rank === of ? "highest" : rank <= of / 2 ? ord(rank) + " lowest" : ord(of - rank + 1) + " highest";
@@ -137,7 +137,7 @@
     if (hit) document.getElementById("rc-thread").href = `https://forum.arctic-sea-ice.net/index.php/topic,${hit[0]}.0.html`;
   }).catch(() => {});
 </script>
-<script src="lightbox.js?v=24"></script>
+<script src="lightbox.js?v=25"></script>
 <script data-goatcounter="https://freegrass.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

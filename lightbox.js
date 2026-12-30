@@ -28,12 +28,17 @@
   }
   function render() {
     const it = list[pos];
+    const ready = q => q.src ? Promise.resolve() : q.busy = q.busy || q.make().then(src => { q.src = src; });
+    if (!it.src && it.make) { hint.textContent = "One moment…"; setTimeout(() => ready(it).then(() => { if (list[pos] === it && box.classList.contains("open")) render(); }), 30); return; }
+    if (it.make) setTimeout(() => { const q = list[(pos + 1) % list.length]; if (q && q.make && box.classList.contains("open")) ready(q); }, 400);      // a picture that the page draws itself, only when somebody wants to see it
     img.onerror = () => { if (it.small && img.src !== it.small) { img.onerror = null; img.src = open.href = it.small; } };      // no large version yet: the small one
     img.src = it.src; open.href = it.src;
     hint.textContent = (list.length > 1 ? `${pos + 1} / ${list.length} · ` : "") + (it.caption || "").trim();
     zoom(0);
     prev.hidden = next.hidden = list.length < 2;
   }
+  // for pictures that are not a file, but drawn in the page (masks.js): asifLarge([{ src or make: () => a promise of an address, caption }], which one)
+  window.asifLarge = (items, n = 0) => { list = items; pos = n; box.classList.add("open"); document.body.style.overflow = "hidden"; render(); };
   function show(t) {
     list = sequence(t);
     const src = t.dataset.full || t.currentSrc || t.src;
