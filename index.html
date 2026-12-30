@@ -184,8 +184,10 @@
     const lines = Object.fromEntries(((d.words || {}).arctic || { lines: [] }).lines), el = document.getElementById("glance-new");
     const say = [lines["Pressure and wind"], lines["How sure is it?"]].filter(Boolean);
     if (!lines["Pressure and wind"]) return;
-    el.innerHTML = '<span class="hl-cat">The weather ahead, north of 70°N</span><p></p><a href="weather.html#words">The whole forecast in words →</a>';
+    el.innerHTML = '<span class="hl-cat">The weather ahead, north of 70°N</span><p></p><a href="weather.html#words" style="margin-right:1.4em">The whole forecast in words →</a>';
     el.querySelector("p").textContent = say.join(" "); el.hidden = false;
+    // the same forecast as a story on the globe, only when there is one of today (Freegrass, 30 December 2026: "they can also watch the forecast")
+    fetch("https://freegrasss.github.io/asif-globe/arctic.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { if (j?.lines?.length && Date.now() - Date.parse(j.made) < 1296e5) el.insertAdjacentHTML("beforeend", '<a href="earth.html?story=forecast">▶ Watch the forecast</a>'); }).catch(() => {});
   }).catch(() => {});
 </script>
 <script src="rows.js?v=6"></script>
