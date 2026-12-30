@@ -3,6 +3,18 @@
   "date": "2026-12-30",
   "items": [
    {
+    "what": "Where electricity comes from",
+    "note": "A new map on the globe, under Climate: every country in the colour of its largest source, and a click opens its whole mix since 2000.",
+    "more": "The map before it only showed the sun and the wind, so Norway, with its water power, and France, with its nuclear power, looked as if they did nothing. Now you can choose: the largest source, all clean power together, or water, wind, sun, nuclear, and coal, gas and oil one by one. The numbers are from Ember, by way of Our World in Data. It is about the electricity that a country makes itself.",
+    "page": "earth.html?side=climate"
+   },
+   {
+    "what": "Maps without a time stand still",
+    "note": "The dial of the IPCC, the sea floor and the map of the rising sea no longer play by themselves on the globe.",
+    "more": "They have no days or years to show, so there was nothing to watch. The dial opens at the warming of today, and you can still pull the slider to turn it up. The sea floor opens with all its water. Two years side by side have no play button any more either.",
+    "page": "earth.html"
+   },
+   {
     "what": "The globe in three folders of the menu",
     "note": "\"Our tiny blue dot\" stands on top of Sea ice, Weather and Climate now, and each one opens on its own side.",
     "more": "It was only under Climate, and people who looked for the ice could not find it. It is one and the same globe: from any side you can go to the others in its menu. The Map of the Arctic is first again under More.",
