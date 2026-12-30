@@ -3,6 +3,18 @@
   "date": "2026-12-30",
   "items": [
    {
+    "what": "See the ice move",
+    "note": "On the globe, under Ice, the ice of the Arctic now moves the way it really does, with its openings, two days back and almost a week ahead.",
+    "more": "The maps come from the Alfred Wegener Institute (AWI), 3 km a point. We measure ourselves how far the ice went, by looking for the same pattern a day later, and we laid that beside the drifting buoys. In the days to come the wind of the forecast carries the ice on. Mind you: the openings (leads) in the forecast are the last ones that were measured, moved along. New ones are not in it. Zoom in on Fram Strait, next to Greenland, to see it best.",
+    "page": "earth.html"
+   },
+   {
+    "what": "The wind on or off",
+    "note": "A small button on the bar of the globe switches the wind lines off, to look at the ice in peace.",
+    "more": "It works on every map with moving lines, also the currents. The globe remembers what you chose.",
+    "page": "earth.html"
+   },
+   {
     "what": "See the photo behind the title",
     "note": "Click the name of the photo, at the bottom right of the title, and it opens large.",
     "more": "Every page has its own photo behind the title, all of them by NASA. The menu and the title used to stand in front of it.",

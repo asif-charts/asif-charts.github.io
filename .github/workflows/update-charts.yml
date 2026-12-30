@@ -6,6 +6,8 @@ on:
     # update is less than six hours old. That gives three or four updates a day.
     - cron: "17 * * * *"
   workflow_dispatch:
+    inputs:
+      clock: { description: "Started by the clock: only when there is something to do", type: boolean, default: false }
   push:
     branches: [main]
     paths:
@@ -26,7 +28,7 @@ jobs:
       - id: age
         run: |
           git fetch -q --depth 1 origin site; last=$(date -u -d "$(git show FETCH_HEAD:charts/updated.txt)" +%s || echo 0); age=$(( $(date -u +%s) - last )); echo "the last update is $((age / 60)) minutes old"
-          if [ "${{ github.event_name }}" != "schedule" ] || [ "$age" -gt 21600 ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ github.event_name }}" = "workflow_dispatch" -a "${{ inputs.clock }}" != "true" ] || [ "$age" -gt 21600 ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo "go=false" >> "$GITHUB_OUTPUT"; fi
   update:
     needs: due
     if: needs.due.outputs.go == 'true'

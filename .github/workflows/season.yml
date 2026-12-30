@@ -3,7 +3,7 @@ name: Season charts, as soon as there is new data
 # one of them has a new day: a few minutes, against twenty for the big update (update-charts.yml), which does everything.
 # When each day came out is kept in data/arrivals.json (scripts/arrivals.py).
 # The clock: GitHub starts planned jobs hours late and skips most of them. Counted from 26 to 30 December 2026: every LINE of a plan is started
-# three to five times a day, however often it asks. So eight lines, and a look after every run of the news and the big update too.
+# three to five times a day, however often it asks. So eight lines, and a look after every run of the news and the big update too. That did not help either: clock.yml keeps the time now.
 on:
   schedule:
     - cron: "1 * * * *"
@@ -16,6 +16,8 @@ on:
     - cron: "53 * * * *"
   workflow_run: { workflows: ["News and forum", "Update charts"], types: [completed] }
   workflow_dispatch:
+    inputs:
+      clock: { description: "Started by the clock: only when there is something to do", type: boolean, default: false }
 permissions:
   contents: write
 concurrency: { group: season, cancel-in-progress: false }
@@ -31,7 +33,7 @@ jobs:
         run: python3 scripts/arrivals.py --check >> "$GITHUB_OUTPUT"
   charts:
     needs: look
-    if: needs.look.outputs.go == 'true' || github.event_name == 'workflow_dispatch'
+    if: needs.look.outputs.go == 'true' || (github.event_name == 'workflow_dispatch' && !inputs.clock)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
