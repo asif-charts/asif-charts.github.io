@@ -3,6 +3,12 @@
   "date": "2026-12-30",
   "items": [
    {
+    "what": "The ice of Greenland, from top to ground",
+    "note": "Put your mouse on Greenland on the Map of the Arctic, and it says how high the ice is, how thick, and where the ground lies.",
+    "more": "The map only gave a height, and that was the top of the ice. A forum member asked whether it was the ground under it. Now you see both. In the middle of the island the ground lies below the level of the sea. The numbers come from NOAA's ETOPO 2022, a fixed map: it does not change from day to day. Between the lines that planes flew with their radar the ground is an estimate.",
+    "page": "map.html"
+   },
+   {
     "what": "See the ice move",
     "note": "On the globe, under Ice, the ice of the Arctic now moves the way it really does, with its openings, two days back and almost a week ahead.",
     "more": "The maps come from the Alfred Wegener Institute (AWI), 3 km a point. We measure ourselves how far the ice went, by looking for the same pattern a day later, and we laid that beside the drifting buoys. In the days to come the wind of the forecast carries the ice on. Mind you: the openings (leads) in the forecast are the last ones that were measured, moved along. New ones are not in it. Zoom in on Fram Strait, next to Greenland, to see it best.",
