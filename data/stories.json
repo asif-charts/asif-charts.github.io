@@ -2,6 +2,15 @@
  "front": "elnino",
  "stories": [
   {
+   "key": "whirl",
+   "group": "Sea",
+   "title": "The whirlpool that never goes away",
+   "say": "West of the Lofoten islands the sea has been turning since at least the 1970s. Look inside, and see it swallow another whirl",
+   "time": "3 minutes",
+   "href": "earth.html?story=whirl",
+   "date": "2026-12-30"
+  },
+  {
    "key": "tides",
    "group": "Sea",
    "title": "The sea in two thousand years",

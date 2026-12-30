@@ -2,25 +2,107 @@
  {
   "date": "2026-12-30",
   "items": [
-  {"what": "The Map of the Arctic is lighter for your computer", "note": "The currents ran slow on an older computer. They keep their speed now.", "more": "Two things made it heavy. The whole sea with its colours was painted again for every step of the moving lines; now the graphics card does that work. And the rings that beat round the story points made the browser paint all the names again, sixty times a second. The map looks the same as before.", "page": "map.html"}
+   {
+    "what": "A new story: the whirlpool that never goes away",
+    "note": "West of the Lofoten islands of Norway the sea has been turning since at least the 1970s.",
+    "more": "Satellites measure how high the water stands. We laid the days on top of each other until only one spot was left, and did that for every year since 1993: it is always there. Then we look at it from the side, a bowl of warm water almost a kilometre deep, and you see how it swallowed another whirl in April 2023.",
+    "page": "earth.html?story=whirl"
+   },
+   {
+    "what": "A story plays like a film now",
+    "note": "One click stops it or lets it go on; a double click is full screen, and it plays on.",
+    "more": "Until now a double click made the picture large but stopped the story, and only the small play button could start it again. Drag the globe to look around: the story waits, and one click brings you back. The title of the story now stands above the text.",
+    "page": "stories.html"
+   },
+   {
+    "what": "No more long lines across the maps",
+    "note": "For a few hours lines shot across the globe and the Map of the Arctic when you moved them. That was a mistake of ours.",
+    "more": "The lines of the wind and the water are drawn by the graphics card since 29 December. Lines that were born while the map moved had no beginning, so their first piece ran from where another line had been. Now there is a test that moves the map before anything goes live.",
+    "page": "earth.html"
+   },
+   {
+    "what": "The Map of the Arctic is lighter for your computer",
+    "note": "The currents ran slow on an older computer. They keep their speed now.",
+    "more": "Two things made it heavy. The whole sea with its colours was painted again for every step of the moving lines; now the graphics card does that work. And the rings that beat round the story points made the browser paint all the names again, sixty times a second. The map looks the same as before.",
+    "page": "map.html"
+   }
   ]
  },
  {
   "date": "2026-12-29",
   "items": [
-  {"what": "The ice today is higher on the front page", "note": "The numbers of the five institutes now stand right under Today at a glance; the stories come after the maps.", "more": "Every new part of the front page pushed the ice a little further down, and on a site about ice it should be the first thing you see.", "page": "index.html#ice-today"},
-  {"what": "The globe is much faster, also on an older computer", "note": "About twice as fast, and with the icebergs on more than ten times.", "more": "All 1,500 icebergs were drawn line by line in every picture, and the wind slowed down with them. Now each one is a stamp, and the Earth under the moving lines is painted once for every two pictures. A computer that still can't keep up gets fewer lines and a slightly softer map by itself; the wind keeps its speed. Nothing is gone from the map. We measured it on an older computer without a separate graphics card.", "page": "earth.html"},
-  {"what": "The globe has a new menu", "note": "Four sides on top (Ice, Weather, Sea, Climate), the maps of one of them, and four quiet lines for the rest.", "more": "The old menu had sixteen headings and was three times as long as the globe. Now it is never longer than the globe: \"On the map\", \"Stories\", \"Fly to\" and \"Settings\" each open a page of their own, and the arrow brings you back. \"Nothing\", \"Calm\" and \"Lots\" change everything on the map in one click. The days moved to the bar under the globe, beside the slider: there you also look back, up to three months. After a story you come back to the map you had.", "page": "earth.html"},
-  {"what": "A story card that you close stays closed", "note": "When you closed a card on the globe, the next one popped up at once.", "more": "One click on the cross is enough now, also for your next visit. The glowing points and the names in bold still open when you click them. Do you want the cards back? In the menu, under \"On the map\", switch on \"Pop-up cards\".", "page": "earth.html"},
-  {"what": "The short report puts \"No data\" at the bottom", "note": "An institute without a new day now stands under the numbers of the others, not between them.", "more": "On days when NSIDC is late, its line stood in the middle of the list and was easy to miss.", "page": "index.html"},
-  {"what": "One globe for the ice and the weather", "note": "The weather page now shows the same globe as \"Our tiny blue ball\", and the menu takes you from one side to the other.", "more": "The weather opens on the weather, the globe on the ice, and one click takes you to the other side. New: the real ice lies under every weather map as a white veil, measured every day by the University of Bremen, so you see where the storm meets the ice. In the menu, under \"On the map\", you can switch it off or take the pink line of the ice edge. Old links to the weather map keep working.", "page": "weather.html"},
-  {"what": "A map that falls asleep says so", "note": "When many maps are open at once, a browser stops drawing the oldest ones; that looked like a crash.", "more": "The globe and the film of El Niño now tell you what happened and give you a button to start again. Closing tabs with maps that you don't use helps too.", "page": "earth.html"},
-  {"what": "One way to move the globe and the weather map", "note": "Drag to move, hold the right mouse button to turn, and the compass puts it back.", "more": "There were five ways to choose from, and that was four too many. What stays is our own: you push the map around and it never turns by itself. The right mouse button, or Shift with the left one, turns it like a steering wheel; on a phone you turn two fingers. A click on the compass puts Greenland down again in the Arctic and north up elsewhere.", "page": "earth.html"},
-  {"what": "The Lofoten Basin Eddy has a name on the map", "note": "The big whirlpool west of Norway is real: it never goes away, and it reaches deeper than a kilometre.", "more": "A visitor saw it on the Map of the Arctic, from the surface down to 1000 metres, and asked what it was. It was first seen in the 1970s; ships, gliders and floats have followed it since. Click its name for the story.", "page": "map.html"},
-  
-  {"what": "Eight stories on the Map of the Arctic", "note": "Glowing points show where the stories of the globe happen; click one and the globe tells it.", "more": "From the Bering Strait to the land under the North Sea. The names in bold keep their own short stories. Don't want the points? Switch off Stories under \"Choose yourself\".", "page": "map.html"},
-  {"what": "The globe shows you around, and it opens calm", "note": "A tour of two and a half minutes, and one click for more or less on the map.", "more": "Press \"Show me around\" and the globe flies along everything it can do: the names, the radar, two years side by side, the icebergs, the weather, the sea, the warming and the stories. \"On the map\" in the menu has ready choices, from Nothing to Lots, and the single ones under them. From far away you see only the next story that you haven't seen; come closer and the others appear. The Map of the Arctic has the same kind of choices now, and opens as it always did.", "page": "earth.html"},
-  {"what": "Moving lines don't stay in a knot any more", "note": "After zooming in and out again, the lines of the small piece stayed together in the middle of the map.", "more": "On the Map of the Arctic this made a white spot that took seconds to go away. The lines are now shared out again over the whole picture as soon as you zoom out. The globe and the weather map had the same mistake, only shorter, and are repaired too.", "page": "map.html"},
+   {
+    "what": "The ice today is higher on the front page",
+    "note": "The numbers of the five institutes now stand right under Today at a glance; the stories come after the maps.",
+    "more": "Every new part of the front page pushed the ice a little further down, and on a site about ice it should be the first thing you see.",
+    "page": "index.html#ice-today"
+   },
+   {
+    "what": "The globe is much faster, also on an older computer",
+    "note": "About twice as fast, and with the icebergs on more than ten times.",
+    "more": "All 1,500 icebergs were drawn line by line in every picture, and the wind slowed down with them. Now each one is a stamp, and the Earth under the moving lines is painted once for every two pictures. A computer that still can't keep up gets fewer lines and a slightly softer map by itself; the wind keeps its speed. Nothing is gone from the map. We measured it on an older computer without a separate graphics card.",
+    "page": "earth.html"
+   },
+   {
+    "what": "The globe has a new menu",
+    "note": "Four sides on top (Ice, Weather, Sea, Climate), the maps of one of them, and four quiet lines for the rest.",
+    "more": "The old menu had sixteen headings and was three times as long as the globe. Now it is never longer than the globe: \"On the map\", \"Stories\", \"Fly to\" and \"Settings\" each open a page of their own, and the arrow brings you back. \"Nothing\", \"Calm\" and \"Lots\" change everything on the map in one click. The days moved to the bar under the globe, beside the slider: there you also look back, up to three months. After a story you come back to the map you had.",
+    "page": "earth.html"
+   },
+   {
+    "what": "A story card that you close stays closed",
+    "note": "When you closed a card on the globe, the next one popped up at once.",
+    "more": "One click on the cross is enough now, also for your next visit. The glowing points and the names in bold still open when you click them. Do you want the cards back? In the menu, under \"On the map\", switch on \"Pop-up cards\".",
+    "page": "earth.html"
+   },
+   {
+    "what": "The short report puts \"No data\" at the bottom",
+    "note": "An institute without a new day now stands under the numbers of the others, not between them.",
+    "more": "On days when NSIDC is late, its line stood in the middle of the list and was easy to miss.",
+    "page": "index.html"
+   },
+   {
+    "what": "One globe for the ice and the weather",
+    "note": "The weather page now shows the same globe as \"Our tiny blue ball\", and the menu takes you from one side to the other.",
+    "more": "The weather opens on the weather, the globe on the ice, and one click takes you to the other side. New: the real ice lies under every weather map as a white veil, measured every day by the University of Bremen, so you see where the storm meets the ice. In the menu, under \"On the map\", you can switch it off or take the pink line of the ice edge. Old links to the weather map keep working.",
+    "page": "weather.html"
+   },
+   {
+    "what": "A map that falls asleep says so",
+    "note": "When many maps are open at once, a browser stops drawing the oldest ones; that looked like a crash.",
+    "more": "The globe and the film of El Niño now tell you what happened and give you a button to start again. Closing tabs with maps that you don't use helps too.",
+    "page": "earth.html"
+   },
+   {
+    "what": "One way to move the globe and the weather map",
+    "note": "Drag to move, hold the right mouse button to turn, and the compass puts it back.",
+    "more": "There were five ways to choose from, and that was four too many. What stays is our own: you push the map around and it never turns by itself. The right mouse button, or Shift with the left one, turns it like a steering wheel; on a phone you turn two fingers. A click on the compass puts Greenland down again in the Arctic and north up elsewhere.",
+    "page": "earth.html"
+   },
+   {
+    "what": "The Lofoten Basin Eddy has a name on the map",
+    "note": "The big whirlpool west of Norway is real: it never goes away, and it reaches deeper than a kilometre.",
+    "more": "A visitor saw it on the Map of the Arctic, from the surface down to 1000 metres, and asked what it was. It was first seen in the 1970s; ships, gliders and floats have followed it since. Click its name for the story.",
+    "page": "map.html"
+   },
+   {
+    "what": "Eight stories on the Map of the Arctic",
+    "note": "Glowing points show where the stories of the globe happen; click one and the globe tells it.",
+    "more": "From the Bering Strait to the land under the North Sea. The names in bold keep their own short stories. Don't want the points? Switch off Stories under \"Choose yourself\".",
+    "page": "map.html"
+   },
+   {
+    "what": "The globe shows you around, and it opens calm",
+    "note": "A tour of two and a half minutes, and one click for more or less on the map.",
+    "more": "Press \"Show me around\" and the globe flies along everything it can do: the names, the radar, two years side by side, the icebergs, the weather, the sea, the warming and the stories. \"On the map\" in the menu has ready choices, from Nothing to Lots, and the single ones under them. From far away you see only the next story that you haven't seen; come closer and the others appear. The Map of the Arctic has the same kind of choices now, and opens as it always did.",
+    "page": "earth.html"
+   },
+   {
+    "what": "Moving lines don't stay in a knot any more",
+    "note": "After zooming in and out again, the lines of the small piece stayed together in the middle of the map.",
+    "more": "On the Map of the Arctic this made a white spot that took seconds to go away. The lines are now shared out again over the whole picture as soon as you zoom out. The globe and the weather map had the same mistake, only shorter, and are repaired too.",
+    "page": "map.html"
+   },
    {
     "what": "More than 220 new names and stories",
     "note": "Iceland, the Faroe Islands, Svalbard, Lapland, the Russian islands, Alaska and Labrador, on the Map of the Arctic and on the globe: glaciers, volcanoes, fjords, waterfalls, islands and towns, each with a story.",
