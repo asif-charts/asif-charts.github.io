@@ -1,6 +1,23 @@
 [
  {
   "date": "2026-12-30",
+  "where": "The weather ahead, in words",
+  "what": "“The deepest low” could be a low that was already gone.",
+  "found": "By ourselves, when we added a link beside it",
+  "why": "The words were taken from the whole run of the weather model, from its first hour. A run is half a day old when we get it, so on 30 December the text told about a low of the night before.",
+  "effect": "Only the sentences about pressure and wind, on the front page and the weather page. The numbers themselves were right, and so were the maps.",
+  "fix": "The words now only look at the hours that are still to come.",
+  "page": [
+   "Weather",
+   "weather.html#words"
+  ],
+  "code": [
+   "words.py",
+   "https://github.com/FreeGrasss/asif-gifs/commit/cad7aa2"
+  ]
+ },
+ {
+  "date": "2026-12-30",
   "where": "The globe, sea ice and wind",
   "what": "For a few hours the moving ice showed ice on the Great Lakes in October and November, where there was none.",
   "found": "By ourselves, while testing the new GIF",
