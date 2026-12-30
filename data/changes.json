@@ -10,8 +10,8 @@
    },
    {
     "what": "The daily report says the lowest what",
-    "note": "It now names the extent or the area in every sentence, and says what the word means.",
-    "more": "The report said \"The lowest until now was 2024\", and not everyone knows that this is about the sea ice extent. Extent is all the sea where ice covers at least 15%. Area is only the ice itself, without the open water between it. The numbers are the same as before.",
+    "note": "It now says whether it is about the extent or the area of the sea ice.",
+    "more": "The report said \"The lowest until now was 2024\", and not everyone knows that this is about the sea ice extent. The numbers are the same as before.",
     "page": "charts.html"
    },
    {

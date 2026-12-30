@@ -266,7 +266,6 @@ def write(r, x):
     old = next((k for n, k in r["compare"] if n.startswith("1980s")), None)
     if old:
         lead += f" The {metric} now is {km(old)} {'less' if old < 0 else 'more'} than in the 1980s{near(old) if old < 0 else ''}."
-    lead += " Extent means: all the sea where ice covers at least 15%." if metric == "extent" else " Area means: only the ice itself, without the open water between it."
     parts = [("Special on this day", x["special"])] if x.get("special") else []
     t = f"The ice {grew(r['day'])} {km(r['day'])} on the last day. "
     t += f"The average for this date is {'a growth' if r['day_avg'] >= 0 else 'a loss'} of {km(r['day_avg'])} (last ten years)."
