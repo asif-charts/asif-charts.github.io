@@ -1,5 +1,22 @@
 [
  {
+  "date": "2026-12-31",
+  "where": "The ice forecast on Our tiny blue dot",
+  "what": "The forecast expected 1.3 million km² more ice in five days, with 470,000 km² in Hudson Bay alone. It should have been about 440,000 km² for all seas together.",
+  "found": "By ourselves, when we checked the film of the day",
+  "why": "The first satellite map of 30 December had no data for a large part of the American side. The map on the globe fills such holes from the days around it, but the new forecast took the nearest water instead. So it saw open sea where there was ice, and let all of that ice grow again.",
+  "effect": "Only “Watch the forecast” and the turquoise ice on the globe, on 31 December from 04:24 to 06:44 UTC. The measured maps and all other numbers on the site were right.",
+  "fix": "Places without data now keep the ice of the day before, a better file is fetched as soon as the institute has one, and when the ice of a sea seems to disappear in a day, no new forecast is shown.",
+  "page": [
+   "Our tiny blue dot",
+   "earth.html"
+  ],
+  "code": [
+   "newice.py",
+   "https://github.com/FreeGrasss/asif-globe/commit/2ed2466"
+  ]
+ },
+ {
   "date": "2026-12-30",
   "where": "The weather ahead, in words",
   "what": "“The deepest low” could be a low that was already gone.",
