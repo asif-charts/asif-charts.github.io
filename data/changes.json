@@ -3,6 +3,18 @@
   "date": "2026-12-31",
   "items": [
    {
+    "what": "The ice forecast: new ice, sea by sea",
+    "note": "“Watch the forecast” on Our tiny blue dot goes round the Arctic now, to the seas that will gain or lose the most ice in the next five days.",
+    "more": "The measured ice stays white. New ice that we expect is turquoise, ice that will go is orange, and the yellow line is the edge on the last map. The forecast is our own. It learned from the ice and the weather of the years since 2021, and we tried it on 241 forecasts that it had never seen: after five days the amount of ice was about 80,000 km² off. If you say that nothing changes, you are 280,000 off. Every forecast is kept, so we can see how close it was. You can switch the new ice off under “On the map”.",
+    "page": "earth.html"
+   },
+   {
+    "what": "How warm and how salty the sea is, down to 5.5 kilometres",
+    "note": "The temperature of the sea has eight depths on Our tiny blue dot, and salt is a new map.",
+    "more": "Under Sea, “Temperature” and “Salt”, then choose how deep. Look at the Arctic at 400 metres: under the ice and the cold water lies warmer water from the Atlantic. At a kilometre deep you can see the salty water of the Mediterranean flow out past Gibraltar. The numbers come from NOAA’s ocean model, which is corrected every day with satellites, ships and the diving robots of Argo.",
+    "page": "earth.html?side=sea"
+   },
+   {
     "what": "Zoom in on the buoys",
     "note": "The film of the drifting buoys can be zoomed and dragged now. Click a buoy and a small card opens on the map with its numbers.",
     "more": "Zoom with the buttons, two fingers, or the wheel after a click on the map (in full screen the wheel works straight away). Close by, the buoys get their names. The card shows temperature, air pressure, speed and place, and the whole way of that buoy lights up. “Details” goes to the list with everything we have about it, and “Back to the map” brings you back. The small map of one buoy in the list can be zoomed too.",
