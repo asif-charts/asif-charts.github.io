@@ -3,6 +3,12 @@
   "date": "2026-12-31",
   "items": [
    {
+    "what": "Zoom in on the buoys",
+    "note": "The film of the drifting buoys can be zoomed and dragged now, and so can the small map of every single buoy.",
+    "more": "Use the buttons, two fingers, or the wheel after a click on the map (in full screen the wheel works straight away). Close by, the buoys get their names. The house brings back the whole map. In the table below, click a buoy: its own map has the same buttons.",
+    "page": "buoys.html#film"
+   },
+   {
     "what": "The real picture from space",
     "note": "Our tiny blue dot shows what NASA’s satellite really saw, every day of the past month, at both poles. Also in the polar night.",
     "more": "It’s under Ice, “Real picture”. Where the sun is up you see the real colours: ice, open water, clouds. In the dark the satellite looks at the warmth. Cold is white and warm is dark, so the leads show as dark lines in the ice, even in the middle of winter. The pictures come straight from NASA, the same ones as in Worldview. Zoom in and they get sharper. Clouds are in the way in both, that’s why our other ice maps use instruments that look through them.",

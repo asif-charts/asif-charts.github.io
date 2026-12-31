@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="Drifting buoys on the Arctic sea ice: where they are, where they drifted in the last 30 and 90 days, and the temperature and pressure they report.">
 <meta name="twitter:image" content="https://asif-charts.github.io/assets/cards/home.jpg?v=5">
 <!-- /preview -->
-<link rel="stylesheet" href="style.css?v=20261338">
+<link rel="stylesheet" href="style.css?v=20261339">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=4"></script>
 </head>
@@ -49,7 +49,7 @@
 
   <div class="night">
   <div class="panel-head with-full" id="film"><h2>Where the ice is going</h2><button class="tc-full" type="button" data-large=".night [data-a=full]">Full screen</button><span class="src">Source: IABP, University of Washington</span></div>
-  <p class="intro">Every dot is a buoy that is frozen into the ice, with its way of the last month behind it. The colour is the temperature it measures. Point at a buoy for its speed, or click it for its whole story.</p>
+  <p class="intro">Every dot is a buoy that is frozen into the ice, with its way of the last month behind it. The colour is the temperature it measures. Point at a buoy for its speed, or click it for its whole story. Zoom in with the buttons, with two fingers, or with the wheel after a click on the map, and the buoys get their names.</p>
   <div id="by-film"></div>
   </div>
 
@@ -79,7 +79,7 @@
 </footer>
 
 <script src="rows.js?v=6"></script>
-<script src="drift.js?v=2"></script>
+<script src="drift.js?v=3"></script>
 <script>
   fetch("charts/buoys/buoys.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     const set = (id, v) => document.getElementById(id).textContent = v, s = d.status, rows = d.buoys, U = window.asifUnits || { T: v => v }, mile = v => v == null ? v : U.us ? Math.round(v / 1.609344) : v, KMS = U.us ? "miles" : "km", num = (v, n) => v == null ? "" : (v < 0 && +v.toFixed(n) ? "−" : "") + Math.abs(v).toFixed(n);
@@ -172,7 +172,7 @@
       if (was) return;
       row.classList.add("open");
       row.insertAdjacentHTML("afterend", `<tr class="detail"><td colspan="8"><p class="note">Loading the track…</p></td></tr>`);
-      loadTracks().then(tr => { const cell = body.querySelector("tr.detail td"); if (cell && open === id) cell.innerHTML = detail(rows.find(b => b.id === id), tr); })
+      loadTracks().then(tr => { const cell = body.querySelector("tr.detail td"); if (cell && open === id) { cell.innerHTML = detail(rows.find(b => b.id === id), tr); window.asifBuoyMap?.(cell.querySelector(".buoy-map")); } })
         .catch(() => { const cell = body.querySelector("tr.detail td"); if (cell) cell.innerHTML = '<p class="note">The track could not be loaded.</p>'; });
     };
     body.addEventListener("click", e => { const row = e.target.closest("tr.pick"); if (row) toggle(row); });
