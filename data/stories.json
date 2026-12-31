@@ -2,6 +2,15 @@
  "front": "elnino",
  "stories": [
   {
+   "key": "acid",
+   "group": "Sea",
+   "title": "The sea is turning sour",
+   "say": "More than a quarter of our carbon dioxide goes into the sea. Forty years on a map, and who notices it",
+   "time": "3 minutes",
+   "href": "earth.html?story=acid",
+   "date": "2026-12-31"
+  },
+  {
    "key": "out",
    "group": "Ice",
    "title": "The way out",

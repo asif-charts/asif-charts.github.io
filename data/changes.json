@@ -3,6 +3,12 @@
   "date": "2026-12-31",
   "items": [
    {
+    "what": "New story: The sea is turning sour",
+    "note": "Forty years of the acid in the sea, on Our tiny blue dot. The sea takes more than a quarter of our carbon dioxide, and that changes the water.",
+    "more": "A map for every year since 1985, from Copernicus Marine: the pH of the surface went from 8.11 to 8.04, and that is 16% more acid. You see where the water is most acid and why, what happens to shells, and how the growers of oysters in Oregon saved theirs. The map is also in the menu, under Sea, “Acid”. The Baltic and the Black Sea are left out, because the way it is counted is made for the ocean.",
+    "page": "earth.html?story=acid"
+   },
+   {
     "what": "The ice forecast: new ice, sea by sea",
     "note": "“Watch the forecast” on Our tiny blue dot goes round the Arctic now, to the seas that will gain or lose the most ice in the next five days.",
     "more": "The measured ice stays white. New ice that we expect is turquoise, ice that will go is orange, and the yellow line is the edge on the last map. The forecast is our own. It learned from the ice and the weather of the years since 2021, and we tried it on 241 forecasts that it had never seen: after five days the amount of ice was about 80,000 km² off. If you say that nothing changes, you are 280,000 off. Every forecast is kept, so we can see how close it was. You can switch the new ice off under “On the map”.",
