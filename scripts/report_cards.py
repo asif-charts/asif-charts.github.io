@@ -345,7 +345,8 @@ def summary(done):
     n = first[2].get("shift")
     if n and abs(n) >= 2:
         out += ["", f"The {'melting' if first[1]['melting'] else 'freezing'} season is {abs(n)} days {'ahead of' if n > 0 else 'behind'} the average of the 2010s."]
-    return "\n".join(out + ["", f"[url={SITE}charts.html#season]All charts, tables and the full report[/url]", ""])
+    # the ice of the last two weeks with the wind, on the globe (Freegrass, 31 December 2026: "A link that says something like: watch the ice move")
+    return "\n".join(out + ["", f"[url={SITE}earth.html#ice/-45,90,1.7/w2/air]Watch the ice move[/url]", f"[url={SITE}charts.html#season]All charts, tables and the full report[/url]", ""])
 
 
 def lines(fig, text, size, width):
