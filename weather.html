@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="style.css?v=20261340">
 <link rel="stylesheet" href="https://freegrasss.github.io/asif-globe/test/globe.css">
 <script src="nice.js?v=2"></script>
-<script src="units.js?v=4"></script>
+<script src="units.js?v=5"></script>
 </head>
 <body>
 
@@ -167,15 +167,15 @@
 <script src="https://freegrasss.github.io/asif-globe/test/globe.js"></script>
 <script src="https://freegrasss.github.io/asif-globe/test/story.js"></script>
 <script>
-  // The forecast in words: from forecast.py in the asif-gifs repository.
-  fetch("https://freegrasss.github.io/asif-gifs/forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+  // The forecast in words: from forecast.py in the asif-gifs repository. The whole Arctic has the words of "Watch the forecast" (arctic.py in asif-globe), when they are of today
+  Promise.all([fetch("https://freegrasss.github.io/asif-gifs/forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()), fetch("https://freegrasss.github.io/asif-globe/arctic.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null)]).then(([d, now]) => {
     // an old forecast is worse than none: after a day and a half without a new one it stays hidden
     if (Date.now() - new Date(d.updated.replace(" UTC", ":00Z").replace(" ", "T")).getTime() > 36 * 3600 * 1000) return;
     const esc = t => String(t || "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    const short = { arctic: "Arctic", atlantic: "Greenland Sea to Barents Sea", pacific: "Beaufort to Bering Sea", siberia: "Siberian seas", canada: "Canada and Greenland", nhem: "Northern hemisphere", antarctic: "Antarctic" }, W = d.words || {}, keys = Object.keys(short).filter(k => W[k]);
+    const short = { arctic: "Arctic", atlantic: "Greenland Sea to Barents Sea", pacific: "Beaufort to Bering Sea", siberia: "Siberian seas", canada: "Canada and Greenland", nhem: "Northern hemisphere", antarctic: "Antarctic" }, W = d.words || {}; if (now?.words?.length && Date.now() - Date.parse(now.made) < 1296e5) W.arctic = { area: "the whole Arctic", lines: now.words.map(([a, b]) => [a, asifUnits.fill(b)]), from: `The past day: measured by ${now.stations} airports and weather stations. What is still to come: between the lowest and the highest of ${now.models.length} weather models (${now.models.join(", ")}).` }; const keys = Object.keys(short).filter(k => W[k]);
     if (keys.length) { const tabs = document.getElementById("fc-tabs"), body = document.getElementById("fc-body");
       const show = k => { const w = W[k]; tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === k));
-        body.innerHTML = `<section class="card fc-words"><p class="feed-src">For ${esc(w.area)}. European model, run of ${esc(d.runs.ECMWF)}.</p><dl>${w.lines.map(l => `<dt>${esc(l[0])}</dt><dd>${esc(l[1])}</dd>`).join("")}</dl><p class="feed-src">Written by a script straight from the numbers of the models. Nobody edits it, and it is no official forecast: don't use it for travel or safety.</p></section>`; };
+        body.innerHTML = `<section class="card fc-words"><p class="feed-src">${w.from ? esc(w.from) : `For ${esc(w.area)}. European model, run of ${esc(d.runs.ECMWF)}.`}</p><dl${w.from ? " data-metric" : ""}>${w.lines.map(l => `<dt>${esc(l[0])}</dt><dd>${esc(l[1])}</dd>`).join("")}</dl><p class="feed-src">Written by a script straight from the numbers of the models. Nobody edits it, and it is no official forecast: don't use it for travel or safety.</p></section>`; };
       tabs.innerHTML = keys.map(k => `<button class="tab" role="tab" data-k="${k}">${short[k]}</button>`).join(""); tabs.onclick = e => { const b = e.target.closest("[data-k]"); if (b) show(b.dataset.k); };
       const old = location.hash.match(/^#fc-(\w+)/); show(old && W[old[1]] ? old[1] : keys[0]); document.getElementById("words").hidden = false; if (old || location.hash === "#words") document.getElementById("words").scrollIntoView(); }
     document.getElementById("fc-runs").textContent = "ECMWF and NOAA GFS";

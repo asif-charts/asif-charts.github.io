@@ -23,7 +23,7 @@
 <!-- /preview -->
 <link rel="stylesheet" href="style.css?v=20261340">
 <script src="nice.js?v=2"></script>
-<script src="units.js?v=4"></script>
+<script src="units.js?v=5"></script>
 <script>
   // the parts that had their place on this page until 24 December 2026 have a page of their own; old links from the forum go there by themselves
   { const to = { season: "charts.html#season", "hycom-head": "hycom.html", hycom: "hycom.html", "weather-head": "weather.html", "weather-anim": "weather.html", leads: "maps.html#leads", shared: "news.html#shared", live: "maps.html#institutes" }[location.hash.slice(1)] || (/^#(jaxa|nsidc|osisaf)-/.test(location.hash) ? "charts.html" + location.hash : ""); if (to) location.replace(to); }
@@ -178,17 +178,14 @@
   })();
 </script>
 <script>
-  // The Arctic weather ahead, in words: written by words.py in the asif-gifs repository from the forecast models. Left out when it is more than a day and a half old.
-  fetch("https://freegrasss.github.io/asif-gifs/forecast.json", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).then(d => {
-    if (Date.now() - new Date(d.updated.replace(" UTC", ":00Z").replace(" ", "T")).getTime() > 36 * 3600 * 1000) return;
-    const lines = Object.fromEntries(((d.words || {}).arctic || { lines: [] }).lines), el = document.getElementById("glance-new");
-    const say = [lines["Pressure and wind"], lines["How sure is it?"]].filter(Boolean);
-    if (!lines["Pressure and wind"]) return;
-    el.innerHTML = '<span class="hl-cat">The weather ahead, north of 70°N</span><p></p><a href="weather.html#words" style="margin-right:1.4em">The whole forecast in words →</a>';
-    el.querySelector("p").textContent = say.join(" "); el.hidden = false;
-    // the same forecast as a story on the globe, only when there is one of today (Freegrass, 30 December 2026: "they can also watch the forecast")
-    fetch("https://freegrasss.github.io/asif-globe/arctic.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null).then(j => { if (j?.lines?.length && Date.now() - Date.parse(j.made) < 1296e5) el.insertAdjacentHTML("beforeend", '<a href="earth.html?story=forecast">▶ Watch the forecast</a>'); }).catch(() => {});
-  }).catch(() => {});
+  // The Arctic weather ahead, in words. Since 31 December 2026 the same words as in "Watch the forecast" (arctic.py in asif-globe: the next three days, always between this and that); when those are missing or older than a day and a half: the words of words.py in asif-gifs
+  (async () => {
+    const get = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null), young = t => Date.now() - Date.parse(t) < 1296e5, j = await get("https://freegrasss.github.io/asif-globe/arctic.json"), watch = j?.lines?.length && young(j.made); let say = watch && j.front && asifUnits.fill(j.front), ours = !!say;
+    if (!say) { const d = await get("https://freegrasss.github.io/asif-gifs/forecast.json"), lines = Object.fromEntries((d?.words?.arctic || { lines: [] }).lines); if (d && lines["Pressure and wind"] && young(d.updated.replace(" UTC", ":00Z").replace(" ", "T"))) say = [lines["Pressure and wind"], lines["How sure is it?"]].filter(Boolean).join(" "); }
+    if (!say) return; const el = document.getElementById("glance-new");
+    el.innerHTML = '<span class="hl-cat">The Arctic weather, the next three days</span><p></p><a href="weather.html#words" style="margin-right:1.4em">The whole forecast in words →</a>' + (watch ? '<a href="earth.html?story=forecast">▶ Watch the forecast</a>' : "");      // Freegrass, 30 December 2026: "they can also watch the forecast"
+    if (ours) el.querySelector("p").dataset.metric = ""; el.querySelector("p").textContent = say; el.hidden = false;
+  })();
 </script>
 <script src="rows.js?v=6"></script>
 <script src="icetoday.js?v=5"></script>
