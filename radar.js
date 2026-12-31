@@ -8,7 +8,8 @@
     fram: "The main way out of the Arctic, between Greenland and Svalbard. The ice drifts to the bottom right, out into the Atlantic, where it melts. Play the film to see it go.",
     nares: "The narrow channel between Greenland, at the bottom right, and Ellesmere Island in Canada, at the top left. Thick old ice escapes from the Arctic through here. In some winters an arch of ice shuts the door, in others it stays open.",
     petermann: "One of the last glaciers in Greenland with a long tongue that floats on the sea. In 2010 and 2012 two huge pieces broke off. The tongue is the long grey strip in the middle, with its cracks across.",
-    north: "The place where the oldest and thickest ice of the Arctic is pushed against the land. Dark lines are leads: open water, or water that has just frozen over."
+    north: "The place where the oldest and thickest ice of the Arctic is pushed against the land. Dark lines are leads: open water, or water that has just frozen over.",
+    shackleton: "Iceberg C-41 broke off here between 24 and 26 December 2026: the end of the tongue of Scott Glacier, in the middle of the picture, about 33 by 20 km. The open sea is on the right, because north is on the right here. The long wrinkled stream above it is Denman Glacier, the smooth white dome at the bottom is Mill Island. Put the line on it and see it come loose."
   };
   const pad = n => `${n}`.padStart(2, "0"), when = n => new Date(Date.UTC(+n.slice(0, 4), n.slice(4, 6) - 1, +n.slice(6, 8), +n.slice(8, 10), +n.slice(10, 12))), say = n => when(n).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   let J, place, L = [], left, right, line = .5, V = { x: .5, y: .5, z: 1 }, film = null, busy = false, S = 0, W = 0, H = 0, seen = "";
