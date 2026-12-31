@@ -1,5 +1,16 @@
 [
  {
+  "date": "2026-12-31",
+  "items": [
+   {
+    "what": "A new story: the way out",
+    "note": "How much ice leaves the Arctic through Fram Strait, between Greenland and Svalbard? Our tiny blue dot shows it, and counts it for every winter since 2012.",
+    "more": "On an ordinary winter day about 2,900 km² goes out, more than the whole of Luxembourg. From October to April it becomes about 600,000 km². No institute gives this number every winter, so it is our own count: from the ice that we saw move from day to day, and from the radar of Sentinel-1 on the days that it looked. We laid it beside the radar count of Norwegian researchers for 2012 to 2014: the months go up and down together, and ours is 8% lower. One winter can be 12% off.",
+    "page": "earth.html?story=out"
+   }
+  ]
+ },
+ {
   "date": "2026-12-30",
   "items": [
    {
