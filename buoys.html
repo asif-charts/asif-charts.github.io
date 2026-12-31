@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="Drifting buoys on the Arctic sea ice: where they are, where they drifted in the last 30 and 90 days, and the temperature and pressure they report.">
 <meta name="twitter:image" content="https://asif-charts.github.io/assets/cards/home.jpg?v=5">
 <!-- /preview -->
-<link rel="stylesheet" href="style.css?v=20261339">
+<link rel="stylesheet" href="style.css?v=20261340">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=4"></script>
 </head>
@@ -49,7 +49,7 @@
 
   <div class="night">
   <div class="panel-head with-full" id="film"><h2>Where the ice is going</h2><button class="tc-full" type="button" data-large=".night [data-a=full]">Full screen</button><span class="src">Source: IABP, University of Washington</span></div>
-  <p class="intro">Every dot is a buoy that is frozen into the ice, with its way of the last month behind it. The colour is the temperature it measures. Point at a buoy for its speed, or click it for its whole story. Zoom in with the buttons, with two fingers, or with the wheel after a click on the map, and the buoys get their names.</p>
+  <p class="intro">Every dot is a buoy that is frozen into the ice, with its way of the last month behind it. The colour is the temperature it measures. Point at a buoy for its speed, or click it for its numbers. Zoom in with the buttons, with two fingers, or with the wheel after a click on the map, and the buoys get their names.</p>
   <div id="by-film"></div>
   </div>
 
@@ -79,7 +79,7 @@
 </footer>
 
 <script src="rows.js?v=6"></script>
-<script src="drift.js?v=3"></script>
+<script src="drift.js?v=4"></script>
 <script>
   fetch("charts/buoys/buoys.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     const set = (id, v) => document.getElementById(id).textContent = v, s = d.status, rows = d.buoys, U = window.asifUnits || { T: v => v }, mile = v => v == null ? v : U.us ? Math.round(v / 1.609344) : v, KMS = U.us ? "miles" : "km", num = (v, n) => v == null ? "" : (v < 0 && +v.toFixed(n) ? "−" : "") + Math.abs(v).toFixed(n);
@@ -99,7 +99,7 @@
     // a barometer far from what the five nearest buoys say is probably broken, the same as the thermometers (scripts/buoys.py)
     rows.forEach(b => { if (b.pressure == null || b.lat == null) return; const q = Math.PI / 180, near = rows.filter(o => o !== b && o.pressure != null && o.active).map(o => [Math.acos(Math.min(1, Math.sin(o.lat * q) * Math.sin(b.lat * q) + Math.cos(o.lat * q) * Math.cos(b.lat * q) * Math.cos((o.lon - b.lon) * q))), o.pressure]).sort((x, y) => x[0] - y[0]).slice(0, 5).map(x => x[1]).sort((x, y) => x - y); if (b.active && near.length === 5 && Math.abs(near[2] - b.pressure) > 20) b.oddP = true; });
     // --- one buoy: its track on a small map and what it measured, from the daily positions the site keeps
-    let tracks = null, open = null;
+    let tracks = null, open = null, from = null;      // from: the buoy whose details were opened from the map
     const loadTracks = () => tracks ? Promise.resolve(tracks) : fetch("charts/buoys/tracks.csv", { cache: "no-store" }).then(r => r.text()).then(t => {
       tracks = {};
       t.trim().split("\n").slice(1).forEach(l => { const p = l.split(","); (tracks[p[1]] = tracks[p[1]] || []).push({ date: p[0], lat: +p[2], lon: +p[3],
@@ -147,7 +147,7 @@
           <figcaption>Open circle: ${day(g[0].date)}. Red dot: ${day(g[g.length - 1].date)}. Grey dots: the other buoys. Thin circles: every five degrees of latitude. The picture is ${mile(Math.round(size * 25))} ${KMS} wide; Greenland is towards the bottom.</figcaption></figure>`;
       }
       const temp = g.map(p => [p.date, p.ta != null ? p.ta : p.ts]);
-      return `<div class="buoy-detail">${map}<div>
+      return `${b.ice !== false ? `<button type="button" class="tab by-map" data-map="${esc(b.id)}">${from === b.id ? "↑ Back to the map" : "Show it on the map"}</button>` : ""}<div class="buoy-detail">${map}<div>
         <p class="note"><b>${esc(b.name || "Buoy " + b.id)}</b> · number ${esc(b.id)}${b.type ? " · " + esc(b.type) : ""}${b.owner ? " · " + esc(b.owner) : ""}<br>
           ${g.length} daily positions from ${day(g[0].date)} to ${day(g[g.length - 1].date)}: ${mile(Math.round(total))} ${KMS} travelled, ${mile(Math.round(dist(g[0], g[g.length - 1])))} ${KMS} from where it started.
           ${b.active ? "" : `<br><span class="dot off"></span>Not heard from since ${day(b.last)}.`}</p>
@@ -193,7 +193,13 @@
       dir = key === th.dataset.k ? -dir : (["name", "owner"].includes(th.dataset.k) ? 1 : -1); key = th.dataset.k; show(); }));
     show();
     // the film; a click on a buoy opens its row in the table
-    loadTracks().then(tr => window.asifDrift(document.getElementById("by-film"), rows, tr, s.through, id => { all = true; const b = rows.find(q => q.id === id); if (b && b.ice === false) document.getElementById("by-ice").checked = false; open = null; show(); const row = body.querySelector(`tr.pick[data-id="${CSS.escape(id)}"]`); if (row) { toggle(row); row.scrollIntoView({ block: "start", behavior: "smooth" }); } })).catch(e => { console.error(e); document.getElementById("film").closest(".night").hidden = true; });
+    loadTracks().then(tr => window.asifDrift(document.getElementById("by-film"), rows, tr, s.through, id => {
+      all = true; const b = rows.find(q => q.id === id); if (b && b.ice === false) document.getElementById("by-ice").checked = false; if (b && !b.active) document.getElementById("by-silent").checked = true; open = null; show(); const row = body.querySelector(`tr.pick[data-id="${CSS.escape(id)}"]`);
+      if (row) { history.pushState({ buoy: id }, "", "#by-table"); from = id; toggle(row); row.scrollIntoView({ block: "start", behavior: "smooth" }); } })).catch(e => { console.error(e); document.getElementById("film").closest(".night").hidden = true; });
+    // back to the map: the button in the open row, or the back button of the browser
+    const toMap = () => { from = null; document.getElementById("film").scrollIntoView({ block: "start", behavior: "smooth" }); };
+    addEventListener("popstate", () => { if (from) setTimeout(toMap, 0); });
+    body.addEventListener("click", e => { const b = e.target.closest("[data-map]"); if (!b) return; if (from === b.dataset.map && history.state?.buoy) return history.back(); if (window.asifDriftShow?.(b.dataset.map)) toMap(); });
   }).catch(e => { console.error(e); document.getElementById("by-status").remove(); });
 </script>
 <script src="lightbox.js?v=27"></script>

@@ -4,8 +4,8 @@
   "items": [
    {
     "what": "Zoom in on the buoys",
-    "note": "The film of the drifting buoys can be zoomed and dragged now, and so can the small map of every single buoy.",
-    "more": "Use the buttons, two fingers, or the wheel after a click on the map (in full screen the wheel works straight away). Close by, the buoys get their names. The house brings back the whole map. In the table below, click a buoy: its own map has the same buttons.",
+    "note": "The film of the drifting buoys can be zoomed and dragged now. Click a buoy and a small card opens on the map with its numbers.",
+    "more": "Zoom with the buttons, two fingers, or the wheel after a click on the map (in full screen the wheel works straight away). Close by, the buoys get their names. The card shows temperature, air pressure, speed and place, and the whole way of that buoy lights up. “Details” goes to the list with everything we have about it, and “Back to the map” brings you back. The small map of one buoy in the list can be zoomed too.",
     "page": "buoys.html#film"
    },
    {
