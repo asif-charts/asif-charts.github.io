@@ -3,6 +3,12 @@
   "date": "2026-12-31",
   "items": [
    {
+    "what": "The forecast in words looks five days ahead, not ten",
+    "note": "It is about the next three days now. Day four and five are only told when something stronger may come, and always as less sure.",
+    "more": "Nobody knows what the weather of the Arctic does in ten days, so we don’t pretend to any more. The lows, the highs, the wind and the snow are those of the next three to five days, and the text still says until which day the European and the American model agree.",
+    "page": "weather.html#words"
+   },
+   {
     "what": "New story: The sea is turning sour",
     "note": "Forty years of the acid in the sea, on Our tiny blue dot. The sea takes more than a quarter of our carbon dioxide, and that changes the water.",
     "more": "A map for every year since 1985, from Copernicus Marine: the pH of the surface went from 8.11 to 8.04, and that is 16% more acid. You see where the water is most acid and why, what happens to shells, and how the growers of oysters in Oregon saved theirs. The map is also in the menu, under Sea, “Acid”. The Baltic and the Black Sea are left out, because the way it is counted is made for the ocean.",
