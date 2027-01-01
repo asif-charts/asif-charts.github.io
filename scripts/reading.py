@@ -113,7 +113,9 @@ def same_story(a, b):
 
 
 # Noise that matches the search words but isn't news about the subject
-BLOCK_SOURCES = {"maxpreps", "fws.gov", "zillow", "tripadvisor", "eventbrite", "yelp", "etsy", "amazon.com", "ebay", "change.org", "britannica", "howl.link", "notrickszone", "wattsupwiththat", "climatedepot", "infomance", "newscord", "tradingview", "newsbreak", "biggo"}
+BLOCK_SOURCES = {"maxpreps", "fws.gov", "zillow", "tripadvisor", "eventbrite", "yelp", "etsy", "amazon.com", "ebay", "change.org", "britannica", "howl.link", "notrickszone", "wattsupwiththat", "climatedepot", "infomance", "newscord", "tradingview", "newsbreak", "biggo",
+                 # posts on social networks are not news: on 31 December 2026 a joke from Facebook ("an invented Wyoming impoundment") stood among the top stories
+                 "facebook", "instagram", "tiktok", "reddit", "linkedin", "youtube", "pinterest", "twitter", "threads", "bluesky", "quora", "substack", "medium.com"}
 BLOCK_WORDS = {"basketball", "football", "soccer", "volleyball", "hockey", "baseball", "softball", "wrestling",
                "obituary", "obituaries", "real estate", "for sale", "coupon", "horoscope", "recipe", "national park lodge",
                "glacier national park hotel", "wolfpack", "varsity", "playoff"}
@@ -150,7 +152,7 @@ def is_noise(it):
     src = it.get("source", "").lower()
     title = it.get("title", "").lower().strip()
     return (any(b in src for b in BLOCK_SOURCES) or any(w in title for w in BLOCK_WORDS)
-            or title.startswith(BLOCK_STARTS) or "letters to the editor" in title)
+            or title.startswith(BLOCK_STARTS) or "letters to the editor" in title or len(title) > 260)      # a whole post as a title: not a newspaper
 
 
 def cluster(items):
