@@ -1,4 +1,3 @@
-# Works once the site has its own address (a robots.txt counts only at the top of a domain).
 # Search engines are welcome. Please leave out the big data files: they are for people. All data comes from the institutes named on data.html.
 User-agent: *
 Disallow: /charts/stations/full/
@@ -16,3 +15,5 @@ User-agent: AhrefsBot
 User-agent: PetalBot
 Disallow: /charts/
 Disallow: /data/
+
+Sitemap: https://asif-charts.github.io/sitemap.xml
