@@ -1,0 +1,18 @@
+name: Tell the search engines
+# After a change in a page: Bing and others hear it from us (tools/tell.py). By hand ("Run workflow"): every page of the sitemap.
+on:
+  push: { branches: [main], paths: ["*.html"] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: tell, cancel-in-progress: false }
+jobs:
+  tell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 100 }
+      - run: sleep 240      # first the website itself has to be live
+        if: github.event_name == 'push'
+      - env: { SINCE: "${{ github.event_name == 'push' && github.event.before || 'all' }}" }
+        run: python3 tools/tell.py "$SINCE"

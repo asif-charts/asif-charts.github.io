@@ -3,6 +3,8 @@ User-agent: *
 Disallow: /charts/stations/full/
 Disallow: /charts/hycom/
 Disallow: /data/
+# the texts of the pages (stories, glossary, news) stand in these lists: without them a search engine sees empty pages
+Allow: /data/*.json
 
 User-agent: GPTBot
 User-agent: CCBot
