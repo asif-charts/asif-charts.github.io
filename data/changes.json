@@ -1,5 +1,16 @@
 [
  {
+  "date": "2027-01-01",
+  "items": [
+   {
+    "what": "The daily report looks further back",
+    "note": "It says how many days the ice is behind the 2000s, the 1990s and the 1980s too, not only the 2010s.",
+    "more": "On 30 December the ice was as large as it usually was on 14 December in the 2010s: 16 days late. For the 2000s that is 21 days, for the 1990s 30 and for the 1980s 36 (NSIDC extent). It is the same sum for every decade: on which day did the average of those ten years have as much ice as there is now? In summer it works the other way round, and then it says how many days the melt is ahead.",
+    "page": "charts.html"
+   }
+  ]
+ },
+ {
   "date": "2026-12-31",
   "items": [
    {

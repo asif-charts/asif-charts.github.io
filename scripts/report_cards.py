@@ -188,6 +188,13 @@ def events(s, r):
 BIG = (2020, 2016, 2012)        # 2012 and 2020: the two lowest minimums; 2016: a very low winter and a low summer
 
 
+def decades(x):
+    """", 21 days behind the 2000s, 30 behind the 1990s and 36 behind the 1980s", after the sentence about the 2010s"""
+    L = x.get("older") or []; w = "ahead of" if x["shift"] > 0 else "behind"
+    L = [f"{n}{' days' if k == 0 else ''} {w} the {ten}s" for k, (ten, n) in enumerate(L)]
+    return "" if not L else ", and " + L[0] if len(L) == 1 else ", " + ", ".join(L[:-1]) + " and " + L[-1]
+
+
 def extras(csv, r):
     """What the text does not say, from the daily values. Left out when it does not agree with the text."""
     d = pd.read_csv(csv, parse_dates=["date"]).dropna()
@@ -238,6 +245,21 @@ def extras(csv, r):
             if (lead[0] > now and v <= now) or (lead[0] <= now and v >= now):
                 x["shift"] = n * want
                 break
+    # and the decades before that (Freegrass, 1 January 2027: "It's the truth. Why not talk about it?"). Nine of the ten years are enough, because the winter of 1987 has a hole.
+    # A decade that never had so little ice at that time of the year is left out
+    if x.get("shift"):
+        x["older"] = []
+        for ten in (2000, 1990, 1980):
+            for n in range(0, 121):
+                dt = date + pd.Timedelta(days=n * (1 if x["shift"] > 0 else -1))
+                v = [q for q in (at(y + dt.year - date.year, dt) for y in range(ten, ten + 10)) if q is not None and pd.notna(q)]
+                if len(v) < 9:
+                    break
+                v = sum(v) / len(v)
+                if (v <= now) if (lead[0] > now) else (v >= now):
+                    if n > abs(x["shift"]):
+                        x["older"].append((ten, n))
+                    break
     # what each of the last ten years still added (or lost) from this date to its maximum (minimum)
     ends = []
     for y in range(date.year - 10, date.year):
@@ -288,7 +310,7 @@ def write(r, x):
     n = x.get("shift")
     if n and abs(n) >= 2:
         that = r["date"] + pd.Timedelta(days=n)
-        t += f" In the 2010s the ice was on average this large on {day(that)}, so this season is {abs(n)} days {'ahead of' if n > 0 else 'behind'} those years."
+        t += f" In the 2010s the ice was on average this large on {day(that)}, so this season is {abs(n)} days {'ahead of' if n > 0 else 'behind'} those years{decades(x)}."
     parts.append(("This season", t))
     if r["days_to"] > 0:
         what, mon = ("minimum", "September") if r["melting"] else ("maximum", "March")
@@ -344,7 +366,7 @@ def summary(done):
         out += ["", first[2]["where"]]
     n = first[2].get("shift")
     if n and abs(n) >= 2:
-        out += ["", f"The {'melting' if first[1]['melting'] else 'freezing'} season is {abs(n)} days {'ahead of' if n > 0 else 'behind'} the average of the 2010s."]
+        out += ["", f"The {'melting' if first[1]['melting'] else 'freezing'} season is {abs(n)} days {'ahead of' if n > 0 else 'behind'} the average of the 2010s{decades(x=first[2])}."]
     # the ice of the last two weeks with the wind, on the globe (Freegrass, 31 December 2026: "A link that says something like: watch the ice move")
     return "\n".join(out + ["", f"[url={SITE}earth.html#ice/-45,90,1.7/w2/air]Watch the ice move[/url]", f"[url={SITE}charts.html#season]All charts, tables and the full report[/url]", ""])
 
