@@ -1,5 +1,22 @@
 [
  {
+  "date": "2027-01-01",
+  "where": "News & research, top stories",
+  "what": "One of the top stories was a joke: a post on Facebook about a sheet of ice that stood up beside a lake in Wyoming. The lake doesn't exist, and the post said so itself.",
+  "found": "By ourselves, when we looked through the site after midnight on New Year's Eve",
+  "why": "The news is collected automatically by its words, and the post had the right ones. Posts on social networks came in with the newspapers.",
+  "effect": "Only the news page, from the afternoon of 31 December 2026 until the night.",
+  "fix": "Posts on social networks don't count as news any more, and a title as long as a whole story is left out.",
+  "page": [
+   "News & research",
+   "news.html"
+  ],
+  "code": [
+   "reading.py",
+   "https://github.com/asif-charts/asif-charts.github.io/commit/1be72c5"
+  ]
+ },
+ {
   "date": "2026-12-31",
   "where": "The ice forecast on Our tiny blue dot",
   "what": "The forecast expected 1.3 million km² more ice in five days, with 470,000 km² in Hudson Bay alone. It should have been about 440,000 km² for all seas together.",
