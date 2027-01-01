@@ -110,6 +110,7 @@ header .credit a { color: #fff; }
 .zoom-stage img { position: absolute; max-width: none; max-height: none; background: #fff; border-radius: 6px; user-select: none; -webkit-user-select: none; } .zoom.zoomed img { cursor: grab; } .zoom.zoomed img:active { cursor: grabbing; } .zoom .hy-zoom { left: .8rem; top: 4rem; transform: none; z-index: 3; }
 .suggest { margin-top: 1rem; font-weight: 600; }
 .suggest a { color: var(--accent); }
+.suggest a[href^="mailto"] { white-space: nowrap; }
 .post-title { color: var(--ink); text-decoration: none; }
 .post-title:hover { color: var(--accent); }
 .post-actions { display: flex; gap: .5rem; margin-top: auto; padding-top: .5rem; }
