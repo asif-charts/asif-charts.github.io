@@ -59,7 +59,7 @@ MENU = [
 ]
 
 # pages that get the menu but are not in it
-HIDDEN = []
+HIDDEN = ["404.html"]
 
 
 def href(page):
