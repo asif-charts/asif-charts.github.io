@@ -3,6 +3,12 @@
   "date": "2027-01-02",
   "items": [
    {
+    "what": "The Earth in your browser tab",
+    "note": "Every page has our tiny blue dot as its little picture now, not only the page of the globe.",
+    "more": "It is our own Earth, with the sea ice of 29 December 2026 on top. The old one, a white circle with a red line through it, needed an explanation, and a picture that needs an explanation isn't a good one. Your browser can keep showing the old one for a while.",
+    "page": "earth.html"
+   },
+   {
     "what": "You can write to us",
     "note": "At the bottom of every page is an email address now, for everybody who isn't a member of the forum.",
     "more": "Questions, corrections, or a story you would like to use in your class or your newspaper: asif-charts@outlook.com. Members can still find everything about the website in the ASIG thread on the forum, and that stays the best place for ideas, because others can join in there.",

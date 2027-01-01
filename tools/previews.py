@@ -54,7 +54,7 @@ for s in L:
 <title>{html.escape(s['title'])} | ASIF Charts</title>
 <meta name="description" content="{html.escape(s['say'], quote=True)}">
 {lines('story/' + s['key'], s['title'], s['say'], s['key'])}
-<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../dot.ico" sizes="any">
 <script>location.replace({json.dumps(to)});</script>
 </head>
 <body style="background:#07131f;color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:4rem 1rem"><p><a style="color:#ff9b6b" href="{to}">{html.escape(s['title'])}</a></p></body>
