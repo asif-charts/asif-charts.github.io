@@ -1,6 +1,23 @@
 [
  {
   "date": "2027-01-01",
+  "where": "Our tiny blue dot, ice thickness",
+  "what": "The thickness of the ice could stand under the wrong date. Who looked back a week and then chose the thickness, saw the oldest map we had, of 29 or 30 December, under every earlier date.",
+  "found": "By ourselves, when we laid our map beside the one of Copernicus",
+  "why": "We keep only the last days and the forecast of the two models of the thickness. The button for looking back knew that, but the map didn't when it was chosen the other way round, or opened with a link. Then it took the nearest map it had.",
+  "effect": "Only the two maps of the thickness, and only for who looked back. The maps of the last two days and of the forecast had the right date.",
+  "fix": "The thickness now starts on the first day that has a map and stops on the last one. Who comes from an earlier week gets the forecast, and the page says so.",
+  "page": [
+   "Our tiny blue dot",
+   "earth.html"
+  ],
+  "code": [
+   "globe.js",
+   "https://github.com/FreeGrasss/asif-globe/commit/166950e"
+  ]
+ },
+ {
+  "date": "2027-01-01",
   "where": "News & research, top stories",
   "what": "One of the top stories was a joke: a post on Facebook about a sheet of ice that stood up beside a lake in Wyoming. The lake doesn't exist, and the post said so itself.",
   "found": "By ourselves, when we looked through the site after midnight on New Year's Eve",
