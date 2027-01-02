@@ -1,0 +1,31 @@
+[b]NSIDC Arctic sea ice area: 10,135,114 km²[/b]
+1 January 2027 (5-Day Trailing Average)
+
+[b]The lowest sea ice area of the 48 years with a measurement on this date. Until now the lowest sea ice area for this date was that of 2017: 540,000 km² more than now. The area now is 2.26 million km² less than in the 1980s.[/b]
+
+[b]Special on this day[/b]
+It is the 21st day in a row with the lowest area for the date.
+
+[b]The last day and week[/b]
+The ice grew by 48,000 km² on the last day. The average for this date is a growth of 43,000 km² (last ten years). In a week it grew by 169,000 km², 53% less than usual.
+
+[b]Where[/b]
+In the last week most ice was gained in the Bering Sea (132,000 km²) and the Sea of Okhotsk (50,000 km²). It shrank in Hudson Bay (64,000 km²) and the Kara Sea (32,000 km²). Compared with the 2010s most is missing in Hudson Bay: 511,000 km².
+
+[b]This season[/b]
+Since the minimum in September the ice has grown by 7.40 million km²: 812,000 km² (10%) less than usual by now. That is 74% of what a whole winter usually adds. In the 2010s the ice was on average this large on 11 December, so this season is 21 days behind those years, 27 days behind the 2000s, 37 behind the 1990s and 41 behind the 1980s.
+
+[b]What comes next[/b]
+The maximum usually comes around 9 March, in 67 days. If the ice grows as it did on average in the last ten years, it will end at 11.98 million km²: the lowest maximum ever measured, 350,000 km² below the one of 2025. With the growth of each of those years it ends between 11.51 and 12.20.
+
+[b]On the same date[/b]
+2026: 563,000 km² less now
+2020: 1.30 million km² less now
+2017 (also low): 540,000 km² less now
+2016: 1.01 million km² less now
+2012: 1.41 million km² less now
+1980s average: 2.26 million km² less now
+2010s average: 1.12 million km² less now
+2020 to 2026 average: 1.05 million km² less now
+
+[url=https://asif-charts.github.io/charts.html#nsidc-area]The charts and tables on ASIF Charts[/url]

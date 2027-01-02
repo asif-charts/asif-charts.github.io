@@ -1,0 +1,16 @@
+[b]Arctic sea ice, 1 January 2027[/b]
+
+JAXA extent: [b]11.62 million km²[/b] (+80,000 in a day), lowest for the date
+NSIDC extent: [b]12.28 million km²[/b] (+108,000 in a day), lowest for the date
+OSI SAF extent: [b]12.27 million km²[/b] (+139,000 in a day), lowest for the date
+NSIDC area: [b]10.14 million km²[/b] (+48,000 in a day, 5-day average), lowest for the date
+OSI SAF area: [b]10.76 million km²[/b] (+122,000 in a day), lowest for the date
+
+Special on this day: It is the 7th day in a row with the lowest extent for the date. (NSIDC extent)
+
+In the last week most ice was gained in the Bering Sea (146,000 km²) and the Sea of Okhotsk (100,000 km²). It shrank in the Greenland Sea (49,000 km²). Compared with the 2010s most is missing in Hudson Bay: 320,000 km².
+
+The freezing season is 12 days behind the average of the 2010s, 19 days behind the 2000s, 30 behind the 1990s and 33 behind the 1980s.
+
+[url=https://asif-charts.github.io/earth.html#ice/-45,90,1.7/w2/air]Watch the ice move[/url]
+[url=https://asif-charts.github.io/charts.html#season]All charts, tables and the full report[/url]

@@ -1,0 +1,32 @@
+{
+ "nsidc": {
+  "date": "2027-01-01",
+  "extent_mkm2": 12.21,
+  "week_gained_kkm2": 660,
+  "week_lost_kkm2": 328,
+  "vs_last_year_more_kkm2": 857,
+  "vs_last_year_less_kkm2": 899
+ },
+ "osi_type": {
+  "date": "2027-01-01",
+  "myi_mkm2": 2.851,
+  "fyi_mkm2": 6.346
+ },
+ "osi_drift": {
+  "date": "2027-01-01",
+  "mean_speed_km_day": 8.2,
+  "max_speed_km_day": 30.2
+ },
+ "past_years": {
+  "date": "2027-01-01",
+  "maps": 9
+ },
+ "ims": {
+  "date": "2027-01-01"
+ },
+ "buoys": {
+  "date": "2027-01-01",
+  "count": 141,
+  "coldest": -27.8
+ }
+}
