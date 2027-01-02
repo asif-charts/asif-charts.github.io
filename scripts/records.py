@@ -384,30 +384,31 @@ def main():
         for key in [k for k in ORDER if k in series]:
             s = series[key]
             try:
-                res = analyse(s, year)
+                mine = int(s.dropna().index[-1].year)        # in the first days of January one institute is in the new year and another still on 31 December: each keeps its own year (2 January 2027)
+                res = analyse(s, mine)
                 if res is None:
                     continue
                 info, low, high, n = res
                 source, metric = key.rsplit(" ", 1)
                 date_text = pd.Timestamp(info["last_date"]).strftime("%-d %B")
-                info.update({"key": key, "source": source, "metric": metric, "chart": f"{names[region]} {key} days.png"})
-                fig = bars(info, f"{names[region]} sea ice {metric}, {source}: days that were the lowest or highest for the date", key, year, date_text)
+                info.update({"year": mine, "key": key, "source": source, "metric": metric, "chart": f"{names[region]} {key} days.png"})
+                fig = bars(info, f"{names[region]} sea ice {metric}, {source}: days that were the lowest or highest for the date", key, mine, date_text)
                 fig.savefig(os.path.join(OUT, info["chart"]), dpi=150, facecolor="white")
                 plt.close(fig)
-                if pd.Timestamp(info["last_date"]).dayofyear < 32 and (old := analyse(s[: f"{year - 1}-12-31"], year - 1)):
+                if pd.Timestamp(info["last_date"]).dayofyear < 32 and (old := analyse(s[: f"{mine - 1}-12-31"], mine - 1)):
                     low, high, n = old[1:]               # in January the strip still shows the whole year before
                 ranks[key] = (low.to_dict(), high.to_dict(), n)
                 last_dates.append(info["last_date"])
                 block["series"].append(info)
-                print(f"[records] {region} {key}: {info['low'][0]} days lowest, {info['high'][0]} highest of {info['days']} in {year}; last value {info['last_value']} is {info['last_rank']} lowest of {info['years']}")
+                print(f"[records] {region} {key}: {info['low'][0]} days lowest, {info['high'][0]} highest of {info['days']} in {mine}; last value {info['last_value']} is {info['last_rank']} lowest of {info['years']}")
             except Exception as e:
                 print(f"[records] {region} {key} failed: {e!r}")
         if not block["series"]:
             continue
         try:
             block["strip"] = f"{names[region]} this year.png"
-            early = pd.Timestamp(max(last_dates)).dayofyear < 32; block["strip_year"] = int(year - early)
-            fig = strip(ranks, names[region], year - early, "31 December" if early else pd.Timestamp(max(last_dates)).strftime("%-d %B"))
+            newest = pd.Timestamp(max(last_dates)); early = newest.dayofyear < 32; block["strip_year"] = int(newest.year - early)
+            fig = strip(ranks, names[region], newest.year - early, "31 December" if early else newest.strftime("%-d %B"))
             fig.savefig(os.path.join(OUT, block["strip"]), dpi=150, facecolor="white")
             plt.close(fig)
         except Exception as e:

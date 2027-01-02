@@ -147,11 +147,13 @@
       return l.length === 2 && Date.parse(l[1][0]) - Date.parse(l[0][0]) === 864e5 ? { date: l[1][0], k: Math.round((l[1][1] - l[0][1]) / 1000) } : null; };
     Promise.all([json("charts/records/records.json"), text("charts/JAXA_Extent.csv"), json("charts/ERA5_Arctic_status.json"),
       json("charts/stations/stations.json"), json("charts/other/status.json"), json("charts/climate/climate_status.json"), json("charts/climate/ocean_enso_status.json"),
-      text("charts/volume/hycom_volume_all.csv")])
-    .then(([rec, jaxa, era, st, other, clim, enso, vol]) => {
+      text("charts/volume/hycom_volume_all.csv"), json("charts/today.json")])
+    .then(([rec, jaxa, era, st, other, clim, enso, vol, now]) => {
       const U = asifUnits, tiles = [], add = (link, head, big, unit, line, date) => tiles.push(`<a class="card" href="${link}"><span class="hl-cat">${head}</span><strong>${big}<small> ${unit}</small></strong><span class="post-text">${line}</span><span class="gl-date">${date}</span></a>`);
       const ice = (region, source, head, link, csv) => {
-        const g = rec && rec.regions.find(r => r.key === region), s = g && g.series.find(x => x.source === source && x.metric === "extent"); if (!s) return;
+        const g = rec && rec.regions.find(r => r.key === region); let s = g && g.series.find(x => x.source === source && x.metric === "extent"); if (!s) return;
+        const n = region === "arctic" && now && now.sources.find(x => x.name === source);      // a new day is in "The ice today" within the hour, in the counts only after the big update: the newest of the two
+        if (n && n.date > s.last_date) s = { ...s, last_date: n.date, last_value: n.value, last_rank: n.place, years: n.years, first_year: n.since };
         const d = csv ? step(csv) : null;
         add(link, head, s.last_value.toFixed(2), "million km²", place(s.last_rank, s.years, "lowest", "highest") + " for the date since " + s.first_year
           + (d && d.date === s.last_date ? `<br>${sign(d.k, 0)},000 km² in a day` : ""), `${source} · ${day(s.last_date)}`); };

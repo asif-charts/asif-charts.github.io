@@ -65,18 +65,18 @@
   const img = (file, alt) => `<figure class="card wide" style="margin:0"><img src="charts/records/${encodeURIComponent(file)}" alt="${alt}" loading="lazy" onerror="this.closest('figure').remove()"></figure>`;
   const fmt = v => v.toFixed(2);
   function series(s, d, region) {
-    const y = d.year, cur = s.per_year[s.per_year.length - 1];
+    const y = s.year || d.year, cur = s.per_year[s.per_year.length - 1];
     const best = [...s.per_year].sort((a, b) => b.low_ytd - a.low_ytd).slice(0, 8);
     if (!best.includes(cur)) best.push(cur);
     const rows = best.map(r => `<tr${r.low_m ? ` class="pick${r.year === y ? " now" : ""}" data-y="${r.year}" tabindex="0" title="Click: in which months"` : r.year === y ? ' class="now"' : ""}><td>${r.year}</td><td class="num">${r.low_ytd}</td><td class="num">${r.year === y ? "…" : r.low}</td><td class="num">${r.high_ytd}</td><td class="num">${r.year === y ? "…" : r.high}</td></tr>`).join("");
-    const months = s.months.map(m => `<tr${m.all ? ` class="pick" data-m="${m.month}" tabindex="0" title="Click: this month in every year"` : ""}><td>${m.month}${m.so_far ? ` <span class="sub">so far, ${m.days} days</span>` : ""}</td><td class="num">${fmt(m.mean)}</td><td>${place(m.rank, m.of)} of ${m.of}</td><td class="num">${fmt(m.low)} <span class="sub">${m.low_year}</span></td><td class="num">${fmt(m.high)} <span class="sub">${m.high_year}</span></td></tr>`).join("");
+    const months = s.months.map(m => `<tr${m.all ? ` class="pick" data-m="${m.month}" tabindex="0" title="Click: this month in every year"` : ""}><td>${m.month}${m.so_far ? ` <span class="sub">so far, ${m.days} ${m.days === 1 ? "day" : "days"}</span>` : ""}</td><td class="num">${fmt(m.mean)}</td><td>${place(m.rank, m.of)} of ${m.of}</td><td class="num">${fmt(m.low)} <span class="sub">${m.low_year}</span></td><td class="num">${fmt(m.high)} <span class="sub">${m.high_year}</span></td></tr>`).join("");
     const hold = list => list.map(h => `<li><b>${h[0]}</b> <span>${h[1]} days</span></li>`).join("");
     const mlow = s.monthly_lows.find(m => m[0] === y);
     const when = new Date(s.last_date + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
     return `
     <div class="panel-head" style="margin-top:.5rem"><h2>${region} ${s.metric}, ${s.source}</h2><span class="src">Up to ${when} ${y}</span></div>
     <section class="card enso-status ${s.low[0] >= s.high[0] ? "warm" : "cold"}">
-      <div class="enso-big"><span class="hl-cat">${y} so far</span><strong>${s.low[0]} ${s.low[0] === 1 ? "day" : "days"} lowest for the date</strong></div>
+      <div class="enso-big"><span class="hl-cat">${y}${s.last_date.endsWith("12-31") ? "" : " so far"}</span><strong>${s.low[0]} ${s.low[0] === 1 ? "day" : "days"} lowest for the date</strong></div>
       <div class="enso-nums">
         <div><b>${s.low[1]}</b><span>days second lowest</span></div>
         <div><b>${s.low[2]}</b><span>days third lowest</span></div>
@@ -86,7 +86,7 @@
     </section>
     <p class="intro">${s.low[0] ? `The last day that was the lowest for its date: ${s.last_low}. The longest unbroken run this year: ${s.run} ${s.run === 1 ? "day" : "days"}${s.run > 1 ? `, ${s.run_from} to ${s.run_to}` : ""}.` : `No day of ${y} has been the lowest for its date.`}
       ${s.high[0] ? ` Highest for the date: ${s.high[0]} days, the last on ${s.last_high}.` : ""}
-      ${mlow ? ` Whole months with the lowest average for that month: ${mlow[1]} of ${s.whole_months}.` : ` No whole month of ${y} had the lowest average for that month.`}</p>
+      ${mlow ? ` Whole months with the lowest average for that month: ${mlow[1]} of ${s.whole_months}.` : s.whole_months ? ` No whole month of ${y} had the lowest average for that month.` : ""}</p>
     <div class="grid">
       ${img(s.chart, `${region} ${s.metric}, ${s.source}: days lowest or highest for the date, per year`)}
       <div class="card"><div class="table-wrap"><table class="data plain">
@@ -124,7 +124,7 @@
         if (row.dataset.y) { const q = s.per_year.find(x => x.year === +row.dataset.y), n = q.low_m.reduce((a, b) => a + b, 0), top = q.low_m.indexOf(Math.max(...q.low_m)), any = q.high_m.some(v => v);
           return `<p class="df-lead"><b>${q.year}: the months of those days.</b> ${n ? `Most of them were in ${LONG[top]}: ${q.low_m[top]} days.` : "It had no day that was the lowest for its date."}</p>${[["Lowest", q.low_m, "225,6,0"], ...(any ? [["Highest", q.high_m, "47,111,168"]] : [])].map(([w, v, c]) => `${any ? `<p class="rc-w">${w} for the date</p>` : ""}<div class="rc-months">${v.map((x, i) => `<span style="background:rgba(${c},${(x / 31 * .55 + .04).toFixed(2)})">${M[i]}<b>${x || "·"}</b></span>`).join("")}</div>`).join("")}<p class="note">Days in every month that were ${any ? "lower or higher" : "lower"} than the same date in all the years before ${q.year}. ${q.year === d.year ? "This year up to now." : "The whole year."}</p>`; }
         const m = s.months.find(x => x.month === row.dataset.m), order = [...m.all].sort((a, b) => a[1] - b[1]), name = LONG[M.indexOf(m.month)];
-        return `<p class="df-lead"><b>${name}${m.so_far ? `, the first ${m.days} days` : ""}, in every year.</b> The five lowest: ${order.slice(0, 5).map(q => `${q[0]} (${q[1].toFixed(2)})`).join(", ")}.</p>${yearChart([{ name: "", points: m.all }], { unit: "million km²", trend: 1, now: d.year, label: name + " in every year" })}<p class="note">Mean ${s.metric} of the month. Red: ${d.year}. The broken line is the straight line through all years.</p>`; }));
+        return `<p class="df-lead"><b>${name}${m.so_far ? `, the first ${m.days === 1 ? "day" : m.days + " days"}` : ""}, in every year.</b> The five lowest: ${order.slice(0, 5).map(q => `${q[0]} (${q[1].toFixed(2)})`).join(", ")}.</p>${yearChart([{ name: "", points: m.all }], { unit: "million km²", trend: 1, now: s.year || d.year, label: name + " in every year" })}<p class="note">Mean ${s.metric} of the month. Red: ${s.year || d.year}. The broken line is the straight line through all years.</p>`; }));
       history.replaceState(null, "", "#" + r.key + "/" + slug(s.key));
     };
     tabs.innerHTML = d.regions.map(r => `<button class="tab" role="tab" data-k="${r.key}">${r.name}</button>`).join("");
