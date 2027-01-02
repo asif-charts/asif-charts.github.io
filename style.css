@@ -1007,3 +1007,15 @@ header.photo { background: linear-gradient(180deg, rgba(4, 14, 26, calc(.4 * var
 header .credit button { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .1rem; border: 0; background: none; color: inherit; font: inherit; text-align: right; cursor: pointer; } header .credit button:hover span { text-decoration: underline; text-underline-offset: 3px; } header .credit:hover { opacity: 1; } header .credit svg { flex: none; }
 /* the menu on a phone: two rows (30 December 2026) */
 @media (max-width: 480px) { .nv-w { display: none; } .site-nav a, .nav-group summary { padding: .45rem .66rem; } }
+
+/* The list of buoys on a phone: every buoy a block of its own, the name on one line (2 January 2027) */
+.by-sort, .by-at { display: none !important; }
+@media (max-width: 760px) {
+  .by-sort { display: block !important; margin: 0 0 .7rem; font-size: .92rem; } .by-sort select { font: inherit; padding: .35rem .5rem; border: 1px solid var(--line); border-radius: .5rem; background: #fff; color: inherit; margin-left: .3rem; }
+  .by-at { display: block !important; }
+  #by-table, #by-table tbody, #by-table tr.detail, #by-table tr.detail td { display: block; } #by-table thead, .by-wide { display: none; } #by-table tr.pick.open { background: #e6f0f6; }
+  #by-table tr.pick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: .7rem 0; border-bottom: 1px solid var(--line); }
+  #by-table tr.pick td { padding: 0 .2rem; border: 0; } #by-table tr.pick td:nth-child(1), #by-table tr.pick td:nth-child(2) { grid-column: 1 / -1; } #by-table tr.pick td:nth-child(1) { font-weight: 600; } #by-table tr.pick td:nth-child(1) .sub { font-weight: 400; }
+  #by-table tr.pick td:nth-child(2) { font-size: .8rem; color: var(--ink-soft); } #by-table tr.pick td:nth-child(3), #by-table tr.pick td:nth-child(4) { display: none; }
+  #by-table tr.pick .num { text-align: left; padding-top: .45rem; } #by-table tr.pick .num::before { content: attr(data-l); display: block; font-size: .7rem; font-weight: 400; color: var(--ink-soft); white-space: nowrap; }
+}

@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Drifting buoys on the Arctic sea ice: where they are, where they drifted in the last 30 and 90 days, and the temperature and pressure they report.">
 <meta name="twitter:image" content="https://asif-charts.github.io/assets/cards/home.jpg?v=5">
 <!-- /preview -->
-<link rel="stylesheet" href="style.css?v=20261341">
+<link rel="stylesheet" href="style.css?v=20261342">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=5"></script>
 </head>
@@ -61,11 +61,12 @@
   </div>
 
   <div class="panel-head" style="margin-top:2rem"><h2>Every buoy, one by one</h2><span class="src" id="by-date">Source: IABP</span></div>
-  <p class="intro"><b>Click a buoy</b> to see where it has been and what it measured in the last 100 days. Click a column to sort. "Travelled" is the whole path of the last 30 days, "moved" the straight line from start to end: a buoy that went round in circles travelled far and moved little.
+  <p class="intro"><b>Click a buoy</b> to see where it has been and what it measured in the last 100 days.<span class="by-wide"> Click a column to sort.</span> "Travelled" is the whole path of the last 30 days, "moved" the straight line from start to end: a buoy that went round in circles travelled far and moved little.
     <span class="dot on"></span>heard from in the last two days · <span class="dot off"></span>silent since then (it reported in the last 30 days).<br>
     <label style="white-space:nowrap"><input type="checkbox" id="by-ice" checked> only buoys with ice under them</label> (the others float in open water or sit on a ship) ·
     <label style="white-space:nowrap"><input type="checkbox" id="by-silent" checked> also the silent ones</label> ·
     <button class="linkbtn" id="by-download">Download all the data (CSV)</button></p>
+  <label class="by-sort">Sort by <select id="by-sort"><option value="name 1">name</option><option value="owner 1">owner</option><option value="lat -1">furthest north</option><option value="path_km -1">travelled most</option><option value="net_km -1">moved most</option><option value="temp 1">coldest</option><option value="temp -1">warmest</option><option value="pressure 1">lowest pressure</option><option value="pressure -1">highest pressure</option></select></label>
   <div class="card table-wrap"><table class="data" id="by-table"><thead><tr>
     <th data-k="name">Buoy</th><th data-k="owner">Owner</th><th data-k="lat" class="num">Latitude</th><th data-k="lon" class="num">Longitude</th>
     <th data-k="path_km" class="num">Travelled (km)</th><th data-k="net_km" class="num">Moved (km)</th><th data-k="temp" class="num">Temp. (°C)</th><th data-k="pressure" class="num">Pressure (hPa)</th>
@@ -155,15 +156,16 @@
         <div class="sparks">${chart("Temperature", "°C", temp, "#f0502d")}${chart("Air pressure", "hPa", g.map(p => [p.date, p.bp]), "#1d4f91")}${chart("Drift", "km a day", steps, "#2a7f62")}</div>
       </div></div>`;
     };
+    const place = b => b.lat == null ? "" : `${Math.abs(b.lat).toFixed(1)}° ${b.lat < 0 ? "S" : "N"}, ${Math.abs(b.lon).toFixed(1)}° ${b.lon < 0 ? "W" : "E"}`;      // on a phone, in place of two columns
     const show = () => {
       const pool = (document.getElementById("by-ice").checked ? rows.filter(b => b.ice !== false) : rows).filter(b => b.active || document.getElementById("by-silent").checked);
       const sorted = pool.slice().sort((a, b) => { const x = a[key], y = b[key];
         if (key === "name") return (!x - !y) || String(x || a.id).localeCompare(String(y || b.id), "en", { numeric: true, sensitivity: "base" }) * dir;
         if (x == null || x === "") return 1; if (y == null || y === "") return -1;
         return (typeof x === "string" ? x.localeCompare(y) : x - y) * dir; });
-      const some = all || open ? sorted : sorted.slice(0, 25); more.hidden = some.length === sorted.length; more.textContent = `Show all ${sorted.length} buoys`; body.innerHTML = some.map(b => `<tr class="pick" data-id="${esc(b.id)}" tabindex="0" title="Click for the track and the measurements"><td><span class="dot ${b.active ? "on" : "off"}" title="${b.active ? "Heard from in the last two days" : "Silent"}"></span>${esc(b.name || b.id)}<span class="sub">${esc(b.type)}${b.active ? "" : (b.type ? " · " : "") + "silent since " + day(b.last)}</span></td><td>${esc(b.owner)}</td>
-        <td class="num">${num(b.lat, 2)}</td><td class="num">${num(b.lon, 2)}</td><td class="num">${mile(b.path_km)}</td><td class="num">${mile(b.net_km)}</td>
-        <td class="num">${b.odd != null ? `<span class="odd" title="Far from what the buoys around it measure: the thermometer is probably broken">${num(U.T(b.odd), 1)}?</span>` : num(b.temp == null ? null : U.T(b.temp), 1)}</td><td class="num">${b.oddP ? `<span class="odd" title="Far from what the buoys around it measure: the barometer is probably broken">${num(b.pressure, 1)}?</span>` : num(b.pressure, 1)}</td></tr>`).join("");
+      const some = all || open ? sorted : sorted.slice(0, 25); more.hidden = some.length === sorted.length; more.textContent = `Show all ${sorted.length} buoys`; body.innerHTML = some.map(b => `<tr class="pick" data-id="${esc(b.id)}" tabindex="0" title="Click for the track and the measurements"><td><span class="dot ${b.active ? "on" : "off"}" title="${b.active ? "Heard from in the last two days" : "Silent"}"></span>${esc(b.name || b.id)}<span class="sub">${esc(b.type)}${b.active ? "" : (b.type ? " · " : "") + "silent since " + day(b.last)}</span><span class="sub by-at">${place(b)}</span></td><td>${esc(b.owner)}</td>
+        <td class="num">${num(b.lat, 2)}</td><td class="num">${num(b.lon, 2)}</td><td class="num" data-l="Travelled, ${KMS}">${mile(b.path_km) ?? "–"}</td><td class="num" data-l="Moved, ${KMS}">${mile(b.net_km) ?? "–"}</td>
+        <td class="num" data-l="Temp., ${U.us ? "°F" : "°C"}">${b.odd != null ? `<span class="odd" title="Far from what the buoys around it measure: the thermometer is probably broken">${num(U.T(b.odd), 1)}?</span>` : num(b.temp == null ? null : U.T(b.temp), 1)}</td><td class="num" data-l="hPa">${b.oddP ? `<span class="odd" title="Far from what the buoys around it measure: the barometer is probably broken">${num(b.pressure, 1)}?</span>` : num(b.pressure, 1)}</td></tr>`).join("");
       if (open) { const row = body.querySelector(`tr.pick[data-id="${CSS.escape(open)}"]`); open = null; if (row) toggle(row); }
     };
     const toggle = row => {
@@ -192,6 +194,7 @@
     document.getElementById("by-ice").addEventListener("change", show);
     document.querySelectorAll("#by-table th").forEach(th => th.addEventListener("click", () => {
       dir = key === th.dataset.k ? -dir : (["name", "owner"].includes(th.dataset.k) ? 1 : -1); key = th.dataset.k; show(); }));
+    document.getElementById("by-sort").addEventListener("change", e => { const v = e.target.value.split(" "); key = v[0]; dir = +v[1]; show(); });      // on a phone the head of the table is gone
     show();
     // the film; a click on a buoy opens its row in the table
     loadTracks().then(tr => window.asifDrift(document.getElementById("by-film"), rows, tr, s.through, id => {

@@ -37,6 +37,24 @@
     "note": "In the first days of January every institute keeps its own newest day, also when one is already in the new year and another is not.",
     "more": "JAXA brings out its numbers some hours before the others. On New Year's Day that would have taken the other institutes off the page until their first day of 2027 came in. The Arctic number at the top of the front page is now also as new as the table of the institutes below it.",
     "page": "records.html"
+   },
+   {
+    "what": "The list of buoys on a phone",
+    "note": "Every buoy is a block of its own now, with its whole name on one line.",
+    "more": "The table had eight columns, and on a phone the names broke in four pieces. Now the numbers stand under the name, each with its own label, and a list above the buoys sorts them: the coldest, the furthest north, the one that travelled most.",
+    "page": "buoys.html#by-table"
+   },
+   {
+    "what": "Mountain maps: five days",
+    "note": "The maps of snow and thaw on the glaciers look five days ahead, no longer ten.",
+    "more": "After five days a forecast for a mountain range says very little. The forecast in words on this page already stopped there, and now the maps do too, and the map with all the snow and rain together.",
+    "page": "glaciers.html#forecast"
+   },
+   {
+    "what": "Webcams in the dark",
+    "note": "When it is night in the Alps, those cameras go to the bottom of the page.",
+    "more": "The page works out how high the sun stands over the Alps. When it is dark there, it also says around what time it gets light again.",
+    "page": "webcams.html"
    }
   ]
  },

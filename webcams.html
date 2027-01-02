@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="Live webcams from the South Pole, Antarctica, the Arctic and the glaciers of the Alps, on one page.">
 <meta name="twitter:image" content="https://asif-charts.github.io/assets/cards/home.jpg?v=5">
 <!-- /preview -->
-<link rel="stylesheet" href="style.css?v=20261341">
+<link rel="stylesheet" href="style.css?v=20261342">
 <script src="nice.js?v=2"></script>
 <script src="units.js?v=5"></script>
 </head>
@@ -52,6 +52,7 @@
     <section class="card"><h2>Himalaya</h2><ul class="feed">
       <li><a href="https://www.skylinewebcams.com/webcam/nepal/khumbu-pasanglhamu/khumjung/mount-everest.html">Mount Everest, live video</a><span>From 3,800 metres, with Lhotse and Ama Dablam</span></li></ul></section>
   </div>
+  <div id="cams-dark"></div>
   <p class="intro" style="margin-top:1.4rem">Do you know a webcam that belongs here, above all one with sea ice? <a href="https://forum.arctic-sea-ice.net/index.php/topic,1841.0.html">Tell us in the ASIG thread →</a></p>
 </main>
 
@@ -65,14 +66,20 @@
   // what to expect of the light, by month
   const mo = new Date().getMonth() + 1;
   document.getElementById("cam-sun").textContent = [11, 12, 1].includes(mo) ? "Around the South Pole the sun doesn't set now. In northern Alaska it is polar night, so those stay dark for the time being." : [5, 6, 7].includes(mo) ? "In northern Alaska the sun doesn't set now. In Antarctica it is winter: the South Pole is dark until September, and some cameras there are switched off." : "In the Alps you see most in the middle of the day.";
+  // how high the sun stands over the Alps (47 N, 11 E). Below -6 degrees it is dark, and those cameras go to the bottom of the page (Freegrass, 2 January 2027)
+  const sunAlps = t => { const q = Math.PI / 180, n = t / 864e5 + 2440587.5 - 2451545, g = (357.529 + .98560028 * n) * q, l = (280.459 + .98564736 * n + 1.915 * Math.sin(g) + .02 * Math.sin(2 * g)) * q, e = 23.439 * q, dec = Math.asin(Math.sin(e) * Math.sin(l)), ra = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l)), h = (280.46062 + 360.98564737 * n + 11) * q - ra;
+    return Math.asin(Math.sin(47 * q) * Math.sin(dec) + Math.cos(47 * q) * Math.cos(dec) * Math.cos(h)) / q; };
+  const ALPS = "Glaciers in the Alps", dark = sunAlps(Date.now()) < -6; let dawn = Date.now(); while (dark && sunAlps(dawn) < -6) dawn += 3e5;
   const PARTS = ["Antarctica", "Arctic", "Glaciers in the Alps"];
   const ago = t => { const m = Math.max(0, Math.round((Date.now() - new Date(t)) / 6e4)); return m < 90 ? m + " min ago" : m < 2160 ? Math.round(m / 60) + " hours ago" : Math.round(m / 1440) + " days ago"; };
   fetch("data/webcams.json", { cache: "no-store" }).then(r => r.json()).then(d => {
     const good = d.cams.filter(c => c.image && c.time), live = c => Date.now() - new Date(c.time) < 36 * 36e5;      // older than a day and a half: only named, never shown as live
     const card = c => `<figure class="card cam"><a href="${esc(c.page)}" target="_blank" rel="noopener"><img src="${esc(c.image)}" alt="Webcam: ${esc(c.name)}" loading="lazy" onerror="this.closest('figure').remove()"></a>
       <figcaption><b>${esc(c.name)}</b> <span class="cam-age">${/foto-webcam/.test(c.image) ? "every 10 minutes" : ago(c.time)}</span><br>${esc(c.what)}. <a href="${esc(c.page)}" target="_blank" rel="noopener">${c.owner === "foto-webcam.eu" ? "www.foto-webcam.eu" : esc(c.owner)}</a></figcaption></figure>`;
-    document.getElementById("cams").innerHTML = PARTS.map(p => { const all = good.filter(c => c.part === p), on = all.filter(live), off = all.filter(c => !live(c));
-      return `<div class="panel-head" style="margin-top:1.8rem" id="${p.split(" ")[0].toLowerCase()}"><h2>${p === "Antarctica" ? "Antarctica and South Georgia" : p}</h2><span class="src">${on.length} live</span></div><div class="cams">${on.map(card).join("")}</div>${off.length ? `<p class="feed-src">Silent at the moment: ${off.map(c => `<a href="${esc(c.page)}">${esc(c.name)}</a> (last picture ${ago(c.time)})`).join(", ")}.</p>` : ""}`; }).join("");
+    const block = p => { const all = good.filter(c => c.part === p), on = all.filter(live), off = all.filter(c => !live(c));
+      return `<div class="panel-head" style="margin-top:1.8rem" id="${p.split(" ")[0].toLowerCase()}"><h2>${p === "Antarctica" ? "Antarctica and South Georgia" : p}</h2><span class="src">${on.length} live</span></div>${p === ALPS && dark ? `<p class="intro">It is dark in the Alps now. It gets light there around ${new Date(dawn).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Vienna" })}, local time, and then these cameras move up again.</p>` : ""}<div class="cams">${on.map(card).join("")}</div>${off.length ? `<p class="feed-src">Silent at the moment: ${off.map(c => `<a href="${esc(c.page)}">${esc(c.name)}</a> (last picture ${ago(c.time)})`).join(", ")}.</p>` : ""}`; };
+    document.getElementById("cams").innerHTML = PARTS.filter(p => !(dark && p === ALPS)).map(block).join("");
+    if (dark) document.getElementById("cams-dark").innerHTML = block(ALPS);
   }).catch(() => document.getElementById("cams").innerHTML = '<p class="feed-src">The webcams could not be loaded.</p>');
 </script>
 <script src="lightbox.js?v=27"></script>
