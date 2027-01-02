@@ -599,6 +599,7 @@ def main():
         info = {}
     newest = obs["time"].max()
     today = newest.normalize()
+    shown = today if today.day >= 4 else today - pd.Timedelta(days=today.day)          # the month in the table: on the first three days of a month there is no mean yet, so then the whole month before it
     # our own daily means, built up run by run: whole days with reports in at least 12 different hours
     dpath = os.path.join(OUT, "daily.csv")
     try:
@@ -662,7 +663,7 @@ def main():
             row["normal"] = round(nn, 1)
             if "mean24" in row:
                 row["anomaly24"] = round(row["mean24"] - nn, 1)
-            month = days[(days.index.year == today.year) & (days.index.month == today.month)]
+            month = days[(days.index.year == shown.year) & (days.index.month == shown.month)]
             if len(month) >= 3:
                 mn = float(np.mean([norm.loc[doy_of(d), "mean"] for d in month.index]))
                 row.update({"month_mean": round(float(month.mean()), 1), "month_days": int(len(month)), "month_anomaly": round(float(month.mean()) - mn, 1)})
@@ -710,7 +711,7 @@ def main():
     reporting = [r for r in rows if "now" in r]
     with open(os.path.join(OUT, "stations.json"), "w") as f:
         json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "newest_report": newest.strftime("%Y-%m-%d %H:%M"),
-                   "month": today.strftime("%B"), "stations": rows}, f, indent=1)
+                   "month": shown.strftime("%B"), **({"month_over": shown.day} if shown < today else {}), "stations": rows}, f, indent=1)
     cold = min(reporting, key=lambda r: r["now"]) if reporting else None
     log(f"{len(reporting)} of {len(STATIONS) - len(LATE)} stations reporting, {n_new} new reports; coldest now: {cold['name']} {cold['now']} °C" if cold else "no station reporting")
 

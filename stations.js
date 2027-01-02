@@ -29,7 +29,7 @@
     if (warm) { document.getElementById("st-warm").textContent = sign(warm.anomaly24) + " " + DEG; document.getElementById("st-warm-name").innerHTML = nameOf("furthest above normal", warm); }
     if (below) { document.getElementById("st-below").textContent = sign(below.anomaly24) + " " + DEG; document.getElementById("st-below-name").innerHTML = nameOf("furthest below normal", below); }
     document.querySelectorAll(".st-updated").forEach(x => x.textContent = "Latest report " + niceTime(d.newest_report) + " UTC · NOAA");
-    document.querySelectorAll(".st-month").forEach(x => x.innerHTML = `${d.month} so far<span class="sub">average</span>`);
+    document.querySelectorAll(".st-month").forEach(x => x.innerHTML = `${d.month}${d.month_over ? "" : " so far"}<span class="sub">average</span>`);
     document.querySelectorAll(".st-deg").forEach(x => x.textContent = DEG);
     document.getElementById("st-many").textContent = all.length;
     let key = "lat", dir = -1, lateKey = "last_day", lateDir = -1, open = null;      // the late stations have an order of their own: newest day first
@@ -40,7 +40,7 @@
         const x = a[k], y = b[k];
         if (x == null || y == null) return (x == null) - (y == null) || b.lat - a.lat;
         return (typeof x === "string" ? x.localeCompare(y) : x - y) * way || b.lat - a.lat; });
-      const past = +d.newest_report.slice(8, 10) - 1;      // days of this month that are over
+      const past = d.month_over || +d.newest_report.slice(8, 10) - 1;      // days of this month that are over
       const rows = order(key, dir), lateRows = order(lateKey, lateDir);
       body.querySelectorAll("table[data-region]").forEach(tb => tb.tBodies[0].innerHTML = rows.filter(s => !s.late && s.region === tb.dataset.region).map(s => `<tr class="pick" data-id="${s.icao}" tabindex="0" title="Click for the measurements of this station"><td>${silent(s) ? '<span class="dot off" title="Silent"></span>' : ""}<b>${s.name}</b><span class="sub">${s.place}${silent(s) ? " · " + since(s) : ""}</span></td>
         <td class="num">${Math.abs(s.lat).toFixed(1)}° ${s.lat >= 0 ? "N" : "S"}</td>

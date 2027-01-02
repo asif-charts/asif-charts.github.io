@@ -8,7 +8,7 @@ Extent: the cells with at least 15% ice, and the hole around the Pole. Area: tho
 Masks: data/masks/index25.npz, made by tools/masks/ (see there; index.py last): every mask on NSIDC's 25 km grid, all with the same numbers for the seas. A cell that a mask gives to no sea is left out.
 
 Run from inside charts/. Writes masks/now.json (every day of this year). `--history` reads all years once (15,000 small files, in the test lane) and writes
-masks/history/<mask>/<sea>.json; do that again in January, when a year is complete, with `--history 2026` for that year only."""
+masks/history/<mask>/<sea>.json. A year that is over goes there by itself (close_year); `--history 2026` counts one year once more."""
 import concurrent.futures as cf
 import csv
 import datetime as dt
@@ -97,6 +97,22 @@ def history(only=None):
             f.write_text(json.dumps(old, separators=(",", ":")))
 
 
+def close_year(days, where, kinds):
+    """A year that is over goes to the history by itself (2 January 2027: on New Year's Day the page lost the whole of 2026, until somebody ran --history). days: {day: {mask: numbers}}, kinds: "ea", or "e" when there is no area."""
+    for y in sorted({d[:4] for d in days if d[:4] < str(dt.date.today().year)}):
+        mine = {d: v for d, v in days.items() if d[:4] == y}
+        for k in KEYS:
+            for i, s in enumerate(SEAS):
+                f = where / k / f"{s}.json"
+                if not f.exists(): continue
+                h = json.loads(f.read_text())
+                if y not in h and len(mine) < 300: continue          # never a year of a few weeks
+                row = {q: list(h[y][q]) for q in kinds} if y in h else {q: [None] * 366 for q in kinds}          # the last days of December come in when January has begun
+                for d, v in mine.items():
+                    for w, q in enumerate(kinds): row[q][nth(d)] = v[k][2 * i + w]
+                if h.get(y) != row: h[y] = row; f.write_text(json.dumps(h, separators=(",", ":")))
+
+
 def places(keep):
     """Today among all years since 1979, and the average of 2010-2019: per mask and sea, for extent and area: place, ties, years, average."""
     day = max(keep); n = (dt.date(2000, int(day[5:7]), int(day[8:])) - dt.date(2000, 1, 1)).days; place = {}          # today among all years, and the average of 2010-2019
@@ -117,6 +133,7 @@ def recent():
     new = [(d, v) for d, v in sorted(own.items()) if d >= start and (d not in have or abs(was.get(d, 0) - v) > .5)]          # new days, and days that NSIDC has changed
     days, out = many(new) if new else ({}, {}); days = {**{d: v for d, v in have.items() if d >= start and d in own and d not in dict(new)}, **days}
     if not days: raise OSError(f"no days: {out}")
+    close_year({**have, **days}, OUT / "history", "ea")
     days = dict(sorted(days.items())); f.parent.mkdir(exist_ok=True)
     f.write_text(json.dumps({"source": "G02135", "place": places(days), "own": {d: own[d] for d in days}, "days": days}, separators=(",", ":"))); print(f"[masks] {len(new)} days read, newest {max(days)}, left out {out}")
 

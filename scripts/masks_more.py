@@ -13,7 +13,7 @@ JAXA: its server for the maps (G-Portal) does not answer GitHub's machines.
 
 Run from inside charts/, after masks.py, regional.py and more_ice.py. Writes masks/now-<source>.json (this year, every day) and masks/glance/<source>-<mask>.json (lowest, highest and the
 average of the 2010s for every day of the year; changes once a year). `--history bremen` or `--history masie` reads all earlier years once, in the test lane
-(4 GB each), and writes masks/<source>/<mask>/<sea>.json, like masks/history/; in January `--history bremen 2026` for one year."""
+(4 GB each), and writes masks/<source>/<mask>/<sea>.json, like masks/history/. A year that is over goes there by itself (close_year in masks.py); `--history bremen 2026` counts one year once more."""
 import base64
 import concurrent.futures as cf
 import datetime as dt
@@ -27,7 +27,7 @@ import netCDF4
 import numpy as np
 from scipy.ndimage import distance_transform_edt
 
-from masks import KEYS, OUT, SEAS, TMP, get
+from masks import KEYS, OUT, SEAS, TMP, close_year, get
 
 FILE = np.load(Path(__file__).resolve().parent.parent / "data/masks/masks25.npz")
 MASKS = {k: FILE[k] for k in FILE.files}          # read it once, before the work is shared out over several hands: they cannot read one file together
@@ -185,7 +185,7 @@ def recent(src, all_=False):
         try: have.update({d: u for d, u in listing(src, y).items() if d >= start})
         except OSError as e: print("[masks]", e)
     new = [d for d in sorted(have) if d not in days or d == max(days)]                                          # the newest day once more: it is sometimes improved
-    new = new if all_ else new[-40:]; days.update(many(src, {d: have[d] for d in new}, 3)); days = {d: days[d] for d in sorted(days) if d >= start}
+    new = new if all_ else new[-40:]; days.update(many(src, {d: have[d] for d in new}, 3)); close_year(clean(days), OUT / src, "ea" if src == "bremen" else "e"); days = {d: days[d] for d in sorted(days) if d >= start}
     days = clean(days)
     if not days: raise OSError("no days")
     day, n, place = max(days), nth(max(days)), {}
@@ -233,19 +233,19 @@ def glance(src):
     """Lowest, highest and the average of the 2010s for every day of the year, all seas of a mask in one file. Written again only when it changes."""
     own = official(src) if src in OFFICIAL else None
     for k in [OFFICIAL[src][1]] if own else KEYS:
-        out, span = {}, None
+        out, span, last, was = {}, None, {}, str(dt.date.today().year - 1)          # last: the whole of last year, for the first weeks of a new one
         for q in "ea":
-            rows = []
+            rows = []; last[q] = []
             for s in SEAS:
                 h = {y: {q: own[y][q][s - 1]} for y in own} if own else json.loads((OUT / ("history" if src == "cdr" else src) / k / f"{s}.json").read_text()); ys = [y for y in h if "1978" < y < str(dt.date.today().year) and q in h[y] and (src != "mas" or q == "e")]
                 if not ys: continue
-                span = [min(ys), max(ys)]
+                span = [min(ys), max(ys)]; last[q].append(h[was][q] if was in ys else None)
                 a = np.array([h[y][q] for y in ys], float); a[:, 59] = np.where(np.isnan(a[:, 59]), (a[:, 58] + a[:, 60]) / 2, a[:, 59])                  # 29 February: in other years the middle of its neighbours
                 few = np.isfinite(a).sum(0) < 3; ten = a[[("2010" <= y <= "2019") for y in ys]]
                 with np.errstate(all="ignore"):
                     import warnings; warnings.simplefilter("ignore"); rows.append([[None if few[i] or np.isnan(v[i]) else int(round(v[i])) for i in range(366)] for v in (np.nanmin(a, 0), np.nanmax(a, 0), np.nanmean(ten, 0))])
             if rows: out[q] = rows
-        text = json.dumps({"years": span, **out}, separators=(",", ":")); f = OUT / "glance" / f"{src}-{k}.json"; f.parent.mkdir(exist_ok=True)
+        text = json.dumps({"years": span, **out, **({"last": {"year": int(was), **{q: v for q, v in last.items() if any(v)}}} if any(any(v) for v in last.values()) else {})}, separators=(",", ":")); f = OUT / "glance" / f"{src}-{k}.json"; f.parent.mkdir(exist_ok=True)
         if not f.exists() or f.read_text() != text: f.write_text(text)
 
 
