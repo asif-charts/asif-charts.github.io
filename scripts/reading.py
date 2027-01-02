@@ -113,12 +113,12 @@ def same_story(a, b):
 
 
 # Noise that matches the search words but isn't news about the subject
-BLOCK_SOURCES = {"maxpreps", "fws.gov", "zillow", "tripadvisor", "eventbrite", "yelp", "etsy", "amazon.com", "ebay", "change.org", "britannica", "howl.link", "notrickszone", "wattsupwiththat", "climatedepot", "infomance", "newscord", "tradingview", "newsbreak", "biggo",
+BLOCK_SOURCES = {"maxpreps", "fws.gov", "zillow", "immigration-analytics", "tripadvisor", "eventbrite", "yelp", "etsy", "amazon.com", "ebay", "change.org", "britannica", "howl.link", "notrickszone", "wattsupwiththat", "climatedepot", "infomance", "newscord", "tradingview", "newsbreak", "biggo",
                  # posts on social networks are not news: on 31 December 2026 a joke from Facebook ("an invented Wyoming impoundment") stood among the top stories
                  "facebook", "instagram", "tiktok", "reddit", "linkedin", "youtube", "pinterest", "twitter", "threads", "bluesky", "quora", "substack", "medium.com"}
 BLOCK_WORDS = {"basketball", "football", "soccer", "volleyball", "hockey", "baseball", "softball", "wrestling",
                "obituary", "obituaries", "real estate", "for sale", "coupon", "horoscope", "recipe", "national park lodge",
-               "glacier national park hotel", "wolfpack", "varsity", "playoff"}
+               "glacier national park hotel", "wolfpack", "varsity", "playoff", "skaters", "ice skating", "skating rink"}
 
 
 # readers' letters and the like: local newspaper chains print the same page in many editions, which made one
@@ -145,7 +145,9 @@ def about(it, kind):
 
 def weight(x):
     """how much a story belongs at the top of this site: the ice first, then the climate, and a story that many outlets tell counts more"""
-    t = x.get("title", ""); return (4 if ICE_TITLE.search(t) else 0) + (2 if CLIMATE_TITLE.search(t) else 0) + 1.5 * (min(x.get("outlets", 1), 6) - 1)
+    t = x.get("title", ""); own = (4 if ICE_TITLE.search(t) else 0) + (2 if CLIMATE_TITLE.search(t) else 0)
+    # many outlets only lift a story that is about the ice or the climate itself: on 2 January 2027 a law about coffee and cocoa stood at the top, and second too
+    return own + (1.5 if own else .5) * (min(x.get("outlets", 1), 6) - 1)
 
 
 def is_noise(it):
