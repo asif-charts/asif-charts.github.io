@@ -44,6 +44,7 @@ def lines(url, title, say, pic):
 for n, v in CARDS.items(): card(n, *v)
 L = json.loads((R / "data/stories.json").read_text())["stories"]
 L.append({"key": "tour", "title": "Let the globe show you around", "say": "Two and a half minutes: everything you can do with our tiny blue dot", "href": "earth.html?story=tour", "pic": "assets/earthrise-card.webp"})      # the tour is no story, but it has a short link
+for k, t in (("forecast", "The Arctic weather forecast"), ("forecastlong", "The Arctic forecast, in detail")): L.append({"key": k, "title": t, "say": "What it did, what we expect in the next three days, and what it does to the ice. New every day", "href": f"earth.html?story={k}", "pic": "assets/stories/forecast.webp"})      # the share button of the forecast gives these links (2 January 2027: before that they went nowhere)
 for s in L:
     card(s["key"], s.get("pic", f"assets/stories/{s['key']}.webp"), s["title"], s["say"], True); to = "../" + s["href"]
     (R / f"story/{s['key']}.html").write_text(f"""<!DOCTYPE html>

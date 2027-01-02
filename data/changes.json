@@ -3,6 +3,12 @@
   "date": "2027-01-02",
   "items": [
    {
+    "what": "Download and share the forecast",
+    "note": "At the end of the Arctic forecast you can download the film now, and share it. All the other stories got a share button too.",
+    "more": "The film is the forecast in detail: full HD, about three and a half minutes, 70 to 90 MB, and a new one is made twice a day. On a phone the share button opens your own apps, on a computer it copies the link, and that link shows a picture of a storm on Twitter, Facebook and WhatsApp. The small share button in the corner of the forecast gave a link that didn't work. That is fixed.",
+    "page": "earth.html?story=forecastlong"
+   },
+   {
     "what": "The Earth in your browser tab",
     "note": "Every page has our tiny blue dot as its little picture now, not only the page of the globe.",
     "more": "It is our own Earth, with the sea ice of 29 December 2026 on top. The old one, a white circle with a red line through it, needed an explanation, and a picture that needs an explanation isn't a good one. Your browser can keep showing the old one for a while.",
