@@ -19,18 +19,19 @@ sys.path.insert(0, str(Path(__file__).parent))
 from ocean_enso import weekly_regions
 
 OUT, PAST = Path("climate/elnino"), [1982, 1997, 2015]
-BASE = "https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr"
+# NOAA's own copy for programs at Amazon, and for the newest days, which come late there, NCEI's data service. Never www.ncei.noaa.gov/data: its robots.txt asks robots to stay out (found on 2 January 2027)
+BASES = ["https://noaa-cdr-sea-surface-temp-optimum-interpolation-pds.s3.amazonaws.com/data/v2.1/avhrr", "https://www.ncei.noaa.gov/thredds/fileServer/OisstBase/NetCDF/V2.1/AVHRR"]
 STEP, NEAR, T0 = 10, (-2, 2), time.time()      # a map every ten days, the mean of two days around it
 
 
 def day(d):
     for tail in (["_preliminary", ""] if (dt.date.today() - d).days < 20 else ["", "_preliminary"]):
-        for k in range(2):
+        for base in [b for b in BASES for _ in range(2)]:
             try:
-                with urllib.request.urlopen(urllib.request.Request(f"{BASE}/{d:%Y%m}/oisst-avhrr-v02r01.{d:%Y%m%d}{tail}.nc", headers={"User-Agent": "ASIF Charts (forum.arctic-sea-ice.net)"}), timeout=90) as r:
+                with urllib.request.urlopen(urllib.request.Request(f"{base}/{d:%Y%m}/oisst-avhrr-v02r01.{d:%Y%m%d}{tail}.nc", headers={"User-Agent": "ASIF Charts (forum.arctic-sea-ice.net)"}), timeout=90) as r:
                     return r.read()
             except urllib.error.HTTPError:
-                break
+                continue
             except Exception:
                 time.sleep(4)
 

@@ -41,7 +41,7 @@ AGENT = "ASIF Charts (forum.arctic-sea-ice.net companion site)"
 METAR = "https://tgftp.nws.noaa.gov/data/observations/metar/cycles/{:02d}Z.TXT"
 GHCNH = "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/"
 GHCN_LIST = "https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt"
-GHCN = "https://www.ncei.noaa.gov/data/global-historical-climatology-network-daily/access/{}.csv"
+GHCN = "https://www.ncei.noaa.gov/pub/data/ghcn/daily/by_station/{}.csv.gz"      # not the folder /data: its robots.txt asks robots to stay out of that one (2 January 2027)
 KEEP_DAYS = 400                   # daily values are kept this long, so the pictures can show a whole year
 KEEP_HOURLY = 5                   # the hourly reports themselves only a few days: enough to make the daily means
 VERSION = 9                       # raise it to have the normals made again at the next run
@@ -385,6 +385,14 @@ def save_record(icao, df):
     out.to_csv(os.path.join(OUT, "full", icao + ".csv"), index=False)
 
 
+def long_record(gid):
+    """The whole daily record of a station: a row per day, a column per measurement (tenths, as NOAA gives them). A value that failed one of NOAA's checks is left out."""
+    want = ("TMAX", "TMIN", "TAVG", "PRCP", "SNWD")
+    d = pd.read_csv(io.BytesIO(get(GHCN.format(gid), t=300)), compression="gzip", header=None, usecols=[1, 2, 3, 5], names=["ID", "DATE", "what", "value", "M", "flag", "S", "T"], dtype={"DATE": str, "what": str, "flag": str})
+    d = d[d["what"].isin(want) & d["flag"].fillna("").str.strip().eq("")].drop_duplicates(["DATE", "what"])
+    return d.pivot(index="DATE", columns="what", values="value").rename_axis(columns=None).reset_index()
+
+
 def build_normals():
     """Once a month: the normal for each day of the year and the latest daily values, from GHCN-Daily."""
     listing = get(GHCN_LIST, t=300).decode("latin-1").splitlines()
@@ -401,16 +409,13 @@ def build_normals():
             ids += [l[:11] for l in listing if hint in l[41:71].upper() and abs(float(l[12:20]) - lat) < 1.5 and l[:11] not in ids][:4]
         for gid in ids:
             try:
-                df = pd.read_csv(io.BytesIO(get(GHCN.format(gid), t=300)), usecols=lambda c: c == "DATE" or c.replace("_ATTRIBUTES", "") in ("TMAX", "TMIN", "TAVG", "PRCP", "SNWD"), low_memory=False)
+                df = long_record(gid)
             except Exception as e:
                 log(f"{name}: {gid} not read ({e})")
                 continue
-            df["DATE"] = pd.to_datetime(df["DATE"], errors="coerce")
+            df["DATE"] = pd.to_datetime(df["DATE"], format="%Y%m%d", errors="coerce")
             for c in ("TMAX", "TMIN", "TAVG", "PRCP", "SNWD"):   # tenths of a degree, tenths of a mm, snow depth in mm (so: cm)
                 df[c] = pd.to_numeric(df[c], errors="coerce") / 10 if c in df else np.nan
-                if c + "_ATTRIBUTES" in df:                 # second field: NOAA's quality flag; anything there means the value failed a check
-                    flag = df[c + "_ATTRIBUTES"].astype(str).str.split(",").str[1].fillna("")
-                    df.loc[flag.str.strip() != "", c] = np.nan
             df["mean"] = df["TAVG"].where(df["TAVG"].notna(), (df["TMAX"] + df["TMIN"]) / 2)
             s = df.dropna(subset=["DATE", "mean"]).set_index("DATE")["mean"]
             s = s[(s > -90) & (s < 50)]
