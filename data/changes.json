@@ -3,6 +3,18 @@
   "date": "2027-01-02",
   "items": [
    {
+    "what": "Heat in the sea",
+    "note": "A new map on our tiny blue dot: how much heat the sea has stored since 2005, a map a year, down to 2,000 metres.",
+    "more": "You find it on the side Sea, under Stored heat. The air gets the attention, but almost all the heat goes into the sea. The maps are made from the numbers of NOAA, measured mostly by the robots that dive. Their story got two new sentences about it: in 2025 the sea held 224 zettajoules more than in 2005, and every year that is about 19 times as much as all the energy that the whole world uses.",
+    "page": "earth.html?story=robots"
+   },
+   {
+    "what": "The whole of 2026 in the regional seas",
+    "note": "The line of 2026 is whole again in every sea, from January to December. Since New Year a large part of it was gone.",
+    "more": "A year that is over now goes to the history by itself. In the first months of a new year last year stays beside it, in gold, so you can compare the two. The story of this mistake stands on the page with checks and corrections.",
+    "page": "regional.html#seas"
+   },
+   {
     "what": "Download and share the forecast",
     "note": "At the end of the Arctic forecast you can download the film now, and share it. All the other stories got a share button too.",
     "more": "The film is the forecast in detail: full HD, about three and a half minutes, 70 to 90 MB, and a new one is made twice a day. On a phone the share button opens your own apps, on a computer it copies the link, and that link shows a picture of a storm on Twitter, Facebook and WhatsApp. The small share button in the corner of the forecast gave a link that didn't work. That is fixed.",

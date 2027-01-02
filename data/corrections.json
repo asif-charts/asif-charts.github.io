@@ -1,5 +1,22 @@
 [
  {
+  "date": "2027-01-02",
+  "where": "Regional seas, all seas at a glance and the masks",
+  "what": "Since New Year the line of 2026 began only in the middle of November. The ten months before it were gone from the charts.",
+  "found": "By ourselves, when we went through the whole site on the second day of the year",
+  "why": "The page keeps every day of this year, and all earlier years in a file of their own. On 1 January 2026 became an earlier year, but it only went to that file when somebody started a script by hand.",
+  "effect": "Only the lines of 2026. The newest numbers and the places among the years were right.",
+  "fix": "The whole of 2026 is back, 365 days, each one equal to the number of NSIDC. A year that is over now goes to the file by itself, and in the first months of a new year last year stays beside it, in gold.",
+  "page": [
+   "Regional seas",
+   "regional.html#seas"
+  ],
+  "code": [
+   "masks.py",
+   "https://github.com/asif-charts/asif-charts.github.io/commit/3dddfb1"
+  ]
+ },
+ {
   "date": "2027-01-01",
   "where": "Our tiny blue dot, ice thickness",
   "what": "The thickness of the ice could stand under the wrong date. Who looked back a week and then chose the thickness, saw the oldest map we had, of 29 or 30 December, under every earlier date.",
